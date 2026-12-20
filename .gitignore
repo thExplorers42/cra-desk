@@ -6,3 +6,4 @@ node_modules/
 /research/raw/
 /data/raw/
 /tmp/
+.forge/

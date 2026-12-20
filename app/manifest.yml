@@ -1,0 +1,34 @@
+modules:
+  jira:adminPage:
+    - key: cra-desk-admin
+      resource: admin
+      resolver:
+        function: resolver
+      render: native
+      title: CRA Desk
+  webtrigger:
+    - key: assets-spike
+      function: spike
+      urlFormat: v2
+      response:
+        type: dynamic
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: spike
+      handler: index.spike
+resources:
+  - key: admin
+    path: src/frontend/admin.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - read:servicedesk-request
+    - read:cmdb-schema:jira
+    - read:cmdb-object:jira
+    - read:cmdb-type:jira
+    - read:cmdb-attribute:jira
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/8b82e05d-d44b-4004-9b05-4ef5263cfb8c
