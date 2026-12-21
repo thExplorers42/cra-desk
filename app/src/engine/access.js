@@ -12,6 +12,8 @@ export const ACTION_NEEDS = {
   'draft-srp-fields': 'read-cases',
   'save-field-draft': 'edit-cases',
   'record-decision': 'edit-cases',
+  'link-evidence': 'edit-cases',
+  'plan-fix': 'edit-cases-and-plan',
 };
 
 const ONLY_WHAT_YOU_SEE = 'Early Warning answers only with what you can already see in Jira.';
@@ -19,7 +21,7 @@ export const NO_CALLER = 'Early Warning could not tell who is asking, so it shar
 
 /**
  * accountId: the person asking (null when the call carries none).
- * perms: { browseService, editService, browseFirmware } from Jira's permission check.
+ * perms: { browseService, editService, browseFirmware, createFirmware } from Jira's permission check.
  * projects: { service, firmware } project keys, for the messages.
  * Returns { allow, caseData, reason }. caseData false: answer from firmware data only, without cases.
  */
@@ -27,7 +29,10 @@ export function accessVerdict(name, accountId, perms, projects) {
   const need = ACTION_NEEDS[name] || 'read-cases';
   if (!accountId) return { allow: false, caseData: false, reason: NO_CALLER };
   const p = perms || {};
-  if (need === 'edit-cases') {
+  if (need === 'edit-cases' || need === 'edit-cases-and-plan') {
+    if (p.editService && need === 'edit-cases-and-plan' && !p.createFirmware) {
+      return { allow: false, caseData: false, reason: `You need permission to create work items in ${projects.firmware || 'the firmware project'} for this. ${ONLY_WHAT_YOU_SEE}` };
+    }
     if (p.editService) return { allow: true, caseData: true };
     return { allow: false, caseData: false, reason: `You need permission to edit work items in ${projects.service} for this. ${ONLY_WHAT_YOU_SEE}` };
   }

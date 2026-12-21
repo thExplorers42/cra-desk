@@ -283,7 +283,7 @@ export function useTour(screen, steps, onStep) {
   const step = at === null ? null : steps[at];
   return {
     start: () => go(0),
-    button: <Button appearance="subtle" spacing="compact" onClick={() => go(0)}>Take the tour</Button>,
+    button: <Button appearance="subtle" onClick={() => go(0)}>Take the tour</Button>,
     card: step ? (
       <Box xcss={tourCard}>
         <Stack space="space.150">

@@ -40,6 +40,8 @@ const ACTIONS = {
   'draft-srp-fields': actions.draftFields,
   'save-field-draft': actions.saveFieldDraft,
   'record-decision': actions.recordDecision,
+  'link-evidence': actions.linkEvidenceAction,
+  'plan-fix': actions.planFixAction,
 };
 
 const OPS = {

@@ -259,7 +259,7 @@ function ProductLineTab({ status, busy, onStart, adding, setAdding }) {
             { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.identified, coverage: 'Checked' },
             { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.total - f.sbomStats.identified, coverage: 'No identifier' },
           ])}
-          xAccessor="firmware" yAccessor="packages" colorAccessor="coverage" colorPalette={[{ key: 'Checked', value: '#1868DB' }, { key: 'No identifier', value: '#B7B9BE' }]} /></Box>
+          xAccessor="firmware" yAccessor="packages" colorAccessor="coverage" colorPalette={[{ key: 'Checked', value: '#357DE8' }, { key: 'No identifier', value: '#B7B9BE' }]} /></Box>
       ) : null}
       <ModalTransition>{adding ? <AddFirmwareModal status={status} onClose={() => setAdding(false)} onStart={onStart} /> : null}</ModalTransition>
     </Stack>

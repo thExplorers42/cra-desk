@@ -96,13 +96,13 @@ modules:
   rovo:agent:
     - key: cra-desk-analyst
       name: Early Warning analyst
-      description: Explains exposure cases, checks whether your firmware is affected by a CVE, and drafts CRA Article 14 notification text with sources.
+      description: Works an exposure case with you, from evidence and decisions to the fix task and CRA Article 14 notification drafts. It names its sources and changes nothing until you confirm.
       icon: resource:icons;cra-desk.svg
       prompt: resource:prompts;analyst-prompt.md
       conversationStarters:
+        - Work this case with me, step by step
         - Which CRA notification deadlines are due next?
         - Is Edge Gateway 4.1 affected by CVE-2026-52910?
-        - Explain this exposure case
         - Draft the narrative fields of the vulnerability notification
       actions:
         - check-exposure
@@ -113,11 +113,26 @@ modules:
         - draft-srp-fields
         - save-field-draft
         - record-decision
+        - link-evidence
+        - plan-fix
       skills:
+        - work-exposure-case
         - cra-article-14-triage
       followUpPrompt: Suggest up to three short follow-up questions about the case, its deadlines or the firmware it affects.
 
   rovo:skill:
+    - key: work-exposure-case
+      source:
+        dir: skills/work-exposure-case
+      dependencies:
+        tools:
+          - find-cases
+          - get-case
+          - link-evidence
+          - record-decision
+          - plan-fix
+          - draft-srp-fields
+          - save-field-draft
     - key: cra-article-14-triage
       source:
         dir: skills/cra-article-14-triage
@@ -310,13 +325,13 @@ modules:
         product:
           title: Product
           type: string
-          required: true
-          description: The product name, for example Branch Router.
+          required: false
+          description: The product name, for example Branch Router. Leave empty when the same decision applies to every product on the case.
         versions:
           title: Firmware versions
           type: string
           required: false
-          description: Comma-separated firmware versions. Leave empty for every shipped version of the product on the case.
+          description: Comma-separated firmware versions. Leave empty for every shipped version in range.
         status:
           title: Status
           type: string
@@ -332,6 +347,55 @@ modules:
           type: string
           required: false
           description: Optional reason, in a sentence.
+
+    - key: link-evidence
+      name: Link a report as evidence
+      function: act-link-evidence
+      actionVerb: UPDATE
+      description: >-
+        Link a customer or researcher report to an exposure case as evidence, after
+        the person confirms it is about this vulnerability. It starts no legal clock.
+        Returns the steps still open on the case.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key, for example CRA-5. Leave empty to use the work item in context.
+        reportKey:
+          title: Report key
+          type: string
+          required: true
+          description: The key of the customer report, for example CRA-6.
+    - key: plan-fix
+      name: Plan the fix
+      function: act-plan-fix
+      actionVerb: CREATE
+      description: >-
+        Create the fix task and its firmware version in Jira for one affected product,
+        linked to the exposure case, after the person confirms. Releasing that version
+        records the fix as available. Returns the task key and the steps still open.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key. Leave empty to use the work item in context.
+        product:
+          title: Product
+          type: string
+          required: true
+          description: The affected product, for example Branch Router.
+        firmwareVersion:
+          title: Firmware version
+          type: string
+          required: false
+          description: The version that will contain the fix. Leave empty to use the build in development that already contains it.
+        summary:
+          title: Task summary
+          type: string
+          required: false
+          description: Optional. Leave empty for a summary that names the fixed component version.
 
   webtrigger:
     # Development test harness (src/backend/harness.js): answers 404 unless CRA_HARNESS_KEY is set,
@@ -371,6 +435,10 @@ modules:
       handler: index.actSaveFieldDraft
     - key: act-record-decision
       handler: index.actRecordDecision
+    - key: act-link-evidence
+      handler: index.actLinkEvidence
+    - key: act-plan-fix
+      handler: index.actPlanFix
     - key: harness
       handler: index.harness
 

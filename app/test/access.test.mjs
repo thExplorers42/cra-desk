@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { accessVerdict, ACTION_NEEDS, NO_CALLER } from '../src/engine/access.js';
 
 const projects = { service: 'CRA', firmware: 'CRA2' };
-const agent = { browseService: true, editService: true, browseFirmware: true };
+const agent = { browseService: true, editService: true, browseFirmware: true, createFirmware: true };
 const viewer = { browseService: true, editService: false, browseFirmware: false };
 const buildEngineer = { browseService: false, editService: false, browseFirmware: true };
 const outsider = { browseService: false, editService: false, browseFirmware: false };
 
 test('every Rovo action and MCP tool has an access rule', () => {
-  assert.deepEqual(Object.keys(ACTION_NEEDS).sort(), ['check-exposure', 'draft-srp-fields', 'find-cases', 'get-case', 'list-deadlines', 'record-decision', 'release-gate', 'save-field-draft']);
+  assert.deepEqual(Object.keys(ACTION_NEEDS).sort(), ['check-exposure', 'draft-srp-fields', 'find-cases', 'get-case', 'link-evidence', 'list-deadlines', 'plan-fix', 'record-decision', 'release-gate', 'save-field-draft']);
 });
 
 test('a call that carries no account gets nothing', () => {
@@ -47,4 +47,11 @@ test('someone with neither project is told which access they need', () => {
   assert.equal(v.allow, false);
   assert.match(v.reason, /^You need access to CRA or CRA2 in Jira for this\. Early Warning answers only with what you can already see in Jira\.$/);
   assert.equal(accessVerdict('get-case', 'a1', null, projects).allow, false);
+});
+
+test('planning a fix also needs permission to create work items in the firmware project', () => {
+  const v = accessVerdict('plan-fix', 'a1', { ...agent, createFirmware: false }, projects);
+  assert.equal(v.allow, false);
+  assert.match(v.reason, new RegExp(projects.firmware));
+  assert.equal(accessVerdict('link-evidence', 'a1', { ...agent, createFirmware: false }, projects).allow, true);
 });

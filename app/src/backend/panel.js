@@ -111,6 +111,8 @@ async function change({ issueKey, issueId }, fn, comment) {
 }
 
 const by = (accountId) => accountId || null;
+/** Said in the trail and the comment when an agent made the change for the person who confirmed it. */
+const via = (ctx) => (ctx.viaAgent ? ' through a Rovo agent' : '');
 const who = (accountId) => (accountId ? adf.mention(accountId) : 'Early Warning');
 
 export const decide = friendly((ctx) => {
@@ -172,9 +174,9 @@ export const planFix = friendly((ctx) => change(ctx, async (doc, cfg, issue) => 
     taskKey: task.key,
     taskId: String(task.id),
     componentVersion: candidate.candidate ? candidate.candidate.componentVersion : null,
-  }, { by: by(ctx.accountId), what: `Planned the fix for ${product}: ${task.key} "${summary}", fix version "${versionName}" in ${fw.key}.` });
+  }, { by: by(ctx.accountId), what: `Planned the fix for ${product}: ${task.key} "${summary}", fix version "${versionName}" in ${fw.key}${via(ctx)}.` });
   return { fix, task, versionName };
-}, (r, doc, cfg) => adf.doc(adf.p('Fix planned by ', who(ctx.accountId), ': ', adf.issue(cfg.siteUrl, r.task.key), ` in fix version "${r.versionName}". Releasing that version records that a corrective measure is available.`))));
+}, (r, doc, cfg) => adf.doc(adf.p('Fix planned by ', who(ctx.accountId), `${via(ctx)}: `, adf.issue(cfg.siteUrl, r.task.key), ` in fix version "${r.versionName}". Releasing that version records that a corrective measure is available.`))));
 
 /** Awareness: the person states when they became aware. Clocks start from that time, not from now. */
 export const recordAwareness = friendly((ctx) => change(ctx, async (doc, cfg, issue) => {
@@ -274,10 +276,10 @@ export const linkEvidence = friendly(async (ctx) => {
   const res = await change({ issueKey: caseRef.key, issueId: caseRef.id }, async (doc) => {
     if ((doc.evidence || []).some((e) => e.issueKey === report.key)) throw new CaseError(`${report.key} is already linked as evidence.`);
     doc.evidence = [...(doc.evidence || []), { issueKey: report.key, issueId: report.id, summary: report.summary, excerpt: report.excerpt, reportedAt: report.reportedAt, reporter: report.reporter, linkedAt: new Date().toISOString(), linkedBy: by(ctx.accountId) }];
-    addTrail(doc, by(ctx.accountId), `Linked ${report.key} "${report.summary}" as evidence.`);
+    addTrail(doc, by(ctx.accountId), `Linked ${report.key} "${report.summary}" as evidence${via(ctx)}.`);
     if (cfg.linkType) await jira('POST', route`/rest/api/3/issueLink`, { type: { name: cfg.linkType.name }, inwardIssue: { key: report.key }, outwardIssue: { key: caseRef.key } }).catch(warn('issue link'));
     return report;
-  }, (r) => adf.doc(adf.p(`${r.key} "${r.summary}" linked as evidence by `, who(ctx.accountId), '. If it shows exploitation in your product, record awareness in the CRA case panel.')));
+  }, (r) => adf.doc(adf.p(`${r.key} "${r.summary}" linked as evidence by `, who(ctx.accountId), `${via(ctx)}`, '. If it shows exploitation in your product, record awareness in the CRA case panel.')));
   if (res.error) return res;
   const marker = (await getIssueProperty(report.key, MARKER)) || { kind: 'report' };
   await setIssueProperty(report.key, MARKER, { ...marker, kind: 'report', linkedCase: caseRef.key, linkedAt: new Date().toISOString() });

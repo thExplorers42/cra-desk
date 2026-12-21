@@ -1,11 +1,14 @@
 // Rovo actions. The GET actions are also the MCP tools of the "Early Warning" MCP server.
-// Every answer names its sources. The two UPDATE actions only run after the person
-// confirms in Rovo, and what they record is labelled and reversible in the case panel.
+// Every answer names its sources. The writing actions only run after the person
+// confirms in Rovo. What they record is labelled as made through an agent, and a person can undo it.
 import { getConfig, loadFirmware, getFirmware, loadIndex, indexInfo, getCachedCve5, cacheCve5, getCaseKey } from './store.js';
 import { loadCase, saveCase, issueRef } from './cases.js';
 import { addComment, adf, jira, route } from './jira.js';
 import { getNvdCve, getCveRecord } from './sources.js';
 import { allCases, deadlinesOf, caseSummaries } from './overview.js';
+import { planFix, linkEvidence } from './panel.js';
+import { openSteps } from '../engine/nextsteps.js';
+import { planFixSummary } from '../engine/fixplan.js';
 import { firmwareKeyOf } from './productline.js';
 import { analyseCve, distinctProducts, FIRMWARE_STATUS } from '../engine/triage.js';
 import { parseSbom, SbomError } from '../engine/sbom.js';
@@ -38,10 +41,11 @@ async function permissionsOf(cfg, accountId) {
     projectPermissions: [
       { permissions: ['BROWSE_PROJECTS'], projects: [service, firmware].filter(Boolean).map((x) => Number(x.id)) },
       { permissions: ['EDIT_ISSUES'], projects: [Number(service.id)] },
+      ...(firmware ? [{ permissions: ['CREATE_ISSUES'], projects: [Number(firmware.id)] }] : []),
     ],
   });
   const has = (permission, project) => !!project && (r.projectPermissions || []).some((x) => x.permission === permission && (x.projects || []).map(String).includes(String(project.id)));
-  return { browseService: has('BROWSE_PROJECTS', service), editService: has('EDIT_ISSUES', service), browseFirmware: has('BROWSE_PROJECTS', firmware) };
+  return { browseService: has('BROWSE_PROJECTS', service), editService: has('EDIT_ISSUES', service), browseFirmware: has('BROWSE_PROJECTS', firmware), createFirmware: has('CREATE_ISSUES', firmware) };
 }
 
 /** For the log: which access the person has, never who they are. */
@@ -255,6 +259,7 @@ export const getCaseAction = action('get-case', async (p) => {
     notifications: view.notifications.map((n) => ({ product: n.productName, type: n.typeLabel, awareness: n.awarenessText, stages: n.stages.map((s) => ({ stage: s.label, due: s.dueText, waitingFor: s.waitingFor, state: s.state, timeLeft: s.left ? s.left.text : null, submitted: s.submissionText })) })),
     evidence: view.evidence.map((e) => ({ key: e.issueKey, summary: e.summary, excerpt: e.excerpt })),
     possibleEvidence: view.possibleEvidence.map((e) => ({ key: e.issueKey, summary: e.summary, reasons: e.reasons })),
+    openSteps: openSteps(view),
     recentHistory: view.trail.slice(0, 8).map((t) => ({ at: t.at, what: t.what })),
     sources: SOURCES_NOTE,
   };
@@ -349,7 +354,42 @@ export const recordDecision = action('record-decision', async (p, who) => {
   await saveCase(cfg, ref, doc);
   await addComment(ref.key, adf.doc(adf.p('Decision recorded through the Early Warning analyst agent', accountId ? [' for ', adf.mention(accountId)] : '', `: ${text}. Undo it in the CRA case panel if it is wrong.`))).catch((e) => console.warn(`comment: ${e.message}`));
   console.log(`record-decision ${ref.key}: ${text}`);
-  return { recorded: text, case: ref.key, note: 'Recorded and labelled as made through the agent. It can be undone in the CRA case panel.' };
+  return { recorded: text, case: ref.key, openSteps: openSteps(caseView(doc, { organisation: (await organisation()).organisation, includeDrafts: false })), note: 'Recorded and labelled as made through the agent. It can be undone in the CRA case panel.' };
+});
+
+/** Panel changes, run for an agent: the same rules, trail and internal comment as a click in the CRA case panel. */
+async function viaPanel(fn, ref, accountId, payload) {
+  const r = await fn({ issueKey: ref.key, issueId: String(ref.id), accountId, payload, viaAgent: true });
+  if (r && r.error) throw new CaseError(r.error);
+  return r.case;
+}
+
+export const linkEvidenceAction = action('link-evidence', async (p, who) => {
+  const ref = await caseRefFor(p);
+  const reportKey = String(p.reportKey || '').trim().toUpperCase();
+  if (!(await loadCase(ref))) throw new CaseError(`${ref.key} is not an Early Warning case.`);
+  const view = await viaPanel(linkEvidence, ref, who.accountId, { reportKey });
+  console.log(`link-evidence ${ref.key}: ${reportKey}`);
+  return { linked: reportKey, case: ref.key, openSteps: openSteps(view), note: 'Linking a report starts no clock. A person records awareness in the CRA case panel.' };
+});
+
+export const planFixAction = action('plan-fix', async (p, who) => {
+  const ref = await caseRefFor(p);
+  const doc = await loadCase(ref);
+  if (!doc) throw new CaseError(`${ref.key} is not an Early Warning case.`);
+  const { organisation: org } = await organisation();
+  const fixes = caseView(doc, { organisation: org, includeDrafts: false }).fixes;
+  const wanted = String(p.product || '').trim().toLowerCase();
+  const item = fixes.find((f) => f.product.toLowerCase() === wanted) || fixes.find((f) => wanted && f.product.toLowerCase().includes(wanted));
+  if (!item) throw new CaseError(fixes.length ? `Say which product: ${fixes.map((f) => f.product).join(', ')}.` : 'No shipped version is affected on this case, so there is nothing to fix.');
+  const building = item.candidate && item.candidate.firmwareStatus === 'in_development' ? item.candidate.version : '';
+  const version = String(p.firmwareVersion || building || '').trim();
+  if (!version) throw new CaseError(`Ask the person which ${item.product} firmware version will contain the fix.`);
+  const summary = String(p.summary || '').trim() || planFixSummary(item, version, doc.cveId);
+  const view = await viaPanel(planFix, ref, who.accountId, { product: item.product, firmwareVersion: version, summary });
+  const fix = view.fixes.find((f) => f.product === item.product).fix;
+  console.log(`plan-fix ${ref.key} ${item.product}: ${fix.taskKey}`);
+  return { task: fix.taskKey, fixVersion: fix.versionName, case: ref.key, openSteps: openSteps(view), note: 'Releasing that version in Jira records the fix as available on the case.' };
 });
 
 export async function exploitedIndexInfo() {
