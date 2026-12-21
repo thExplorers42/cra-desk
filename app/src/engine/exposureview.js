@@ -43,3 +43,11 @@ export function sharedCodeReason(rows) {
   const reasons = rows.map((r) => r.exposure && r.exposure.reasons && r.exposure.reasons[0]).filter(Boolean);
   return reasons.length > 1 && reasons.every((x) => x === reasons[0]) ? reasons[0] : null;
 }
+
+/** A quote that was cut off, ended at its last whole sentence. */
+export function wholeSentences(text) {
+  const t = String(text || '');
+  if (!/(\.\.\.|…)$/.test(t)) return t;
+  const whole = t.replace(/(\.\.\.|…)$/, '').match(/^[\s\S]*[.?!](?=\s)/);
+  return whole ? `${whole[0]} …` : t;
+}

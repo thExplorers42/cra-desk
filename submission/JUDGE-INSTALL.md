@@ -39,16 +39,16 @@ The case also shows JSM's own SLAs, which every new service project gets ("Time 
    - The **Exposure** tab starts with one line ("4 in range · 2 have the fix · 1 not shipped yet") and gives each firmware version a short verdict. Point at a verdict to read its rule and source.
    - The **Fix** tab shows that Branch Router 3.1 already contains the fix.
    - **History** shows that the check opened the case and that no legal clock has started.
-3. **The noise.** Open the case for **CVE-2026-53266** (CRA-1). It is "suggested not affected": the vulnerable code (ebtables) is not shipped in any of the firmware. The Exposure tab says so once, above the table, and names the kernel option to confirm.
+3. **The noise.** Open the case for **CVE-2026-53266** (CRA-1). It is "suggested not affected": the vulnerable code (ebtables) is not shipped in any of the firmware. The Exposure tab says so once, above the version map, and names the kernel option to confirm.
 4. **A customer report.** In the CRA project, click **Create**, choose the request type **Report a bug** (any request type works), and paste:
    - Summary: `Two Branch Router units on firmware 3.0 were rooted`
    - Description: `Two of our Branch Router units running firmware 3.0 were compromised last night. Our SOC found an unknown binary in /tmp running as root. The national CERT bulletin mentions a Linux kernel flaw that is being exploited (CVE-2026-52910). Is our firmware affected?`
 
    Within a few seconds, the CRA case panel on the new request says **May be evidence for** the CVE-2026-52910 case. Click **Link as evidence**.
 5. **Decide.** On that case, click **Review and confirm**, then **Record these decisions**. The case moves on to its next step.
-6. **Plan the fix.** Open the **Fix** tab, then **Plan fix in CRA2** (Branch Router, firmware 3.1), then **Create task in CRA2**. This creates a CRA2 version and a task.
+6. **Fix.** Open the **Fix** tab, then **Plan the fix** (Branch Router, firmware 3.1), then **Create task in CRA2**. This creates a CRA2 version and a task.
 7. **Start the clocks.** Click **Record awareness**. Branch Router is preselected because the report names it. Read the deadlines, then click **Record awareness and start the clocks**. The case now counts down ("Early warning: 23 h 59 min left") and shows a timeline of every deadline.
-8. **Prepare and record.** Open the **Notifications** tab, then **Early warning › Prepare**. The SRP fields come in the SRP's own order, drafted from the case, each with its source. Close the dialog, then use **Record** with any reference, for example `DEMO-EW-0001`.
+8. **Prepare and record.** Open the **Notifications** tab, then **Early warning › Prepare**. The SRP fields come in the SRP's own order, drafted from the case, each with its source. Close the dialog, then use **Record submission** with any reference, for example `DEMO-EW-0001`.
 9. **Release the fix.** Open **CRA2 › Releases › Branch Router 3.1 › Release**. Back on the case, the final report is now due 14 days after the release. The History tab shows every step, with who did it and when.
 
 Every consequential step asks for confirmation and can be undone: **Undo** a decision, **Withdraw** a notification, **Undo** a submission, **Revert** a field.

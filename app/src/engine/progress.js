@@ -65,12 +65,12 @@ export function standingOf(r) {
   return r.suggestion && r.suggestion.status === 'not_affected' ? 'likely_not' : 'in_range';
 }
 
-/** Products with their versions, for the exposure map: [{product, versions:[{key, version, standing, shipped}]}] */
+/** Products with their versions, for the exposure map: [{product, versions:[{key, version, standing, shipped, why}]}] */
 export function exposureMap(rows) {
   const out = new Map();
   for (const r of rows) {
     if (!out.has(r.product)) out.set(r.product, []);
-    out.get(r.product).push({ key: r.firmwareKey, version: r.version, standing: standingOf(r), shipped: r.shipped });
+    out.get(r.product).push({ key: r.firmwareKey, version: r.version, standing: standingOf(r), shipped: r.shipped, why: r.verdict.explanation });
   }
   return [...out].map(([product, versions]) => ({ product, versions }));
 }

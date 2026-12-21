@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { router } from '@forge/bridge';
 import ForgeReconcilerModule, {
-  Box, DynamicTable, EmptyState, Inline, Link, LoadingButton, Lozenge, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext, xcss,
+  Box, Button, ButtonGroup, DynamicTable, EmptyState, Inline, Link, LoadingButton, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, Stats, Timeline, useTour, waitForJob, fmtDay, ago, plural } from './common.jsx';
+import { call, Section, Muted, Lines, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, Stats, Timeline, useTour, waitForJob, fmtDay, ago, plural } from './common.jsx';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -19,8 +19,8 @@ const MATRIX_CASES = 6;
 
 const TOUR = [
   { title: 'Your vulnerability desk at a glance', text: 'Early Warning checks new exploited vulnerabilities against your firmware every night. The tiles show what needs you.' },
-  { title: 'Deadlines on one line', text: 'When a person records awareness on a case, its reporting deadlines appear here as a timeline.' },
-  { title: 'Cases and firmware', text: 'Open a case to decide, plan the fix and prepare notifications. The matrix shows which firmware each case touches.' },
+  { title: 'Deadlines on one line', text: 'Once a person records awareness on a case, its deadlines appear on a timeline above the cases.' },
+  { title: 'Cases and firmware', text: 'Open a case to decide, plan the fix and prepare notifications. The last table shows which firmware each case touches.' },
 ];
 
 function Headline({ data }) {
@@ -38,44 +38,21 @@ function Headline({ data }) {
   );
 }
 
-function Deadlines({ data }) {
-  const { due, waiting } = data.deadlines;
-  const lanes = data.timeline || [];
-  return (
-    <Stack space="space.150">
-      {lanes.length ? <Timeline lanes={lanes} timeZone={data.timeZone} now={data.now} showCase onOpen={(e) => router.navigate(`/browse/${e.caseKey}`)} /> : null}
-      {due.length ? (
-        <DynamicTable
-          head={{ cells: [{ key: 'left', content: 'Time left' }, { key: 'stage', content: 'Stage' }, { key: 'product', content: 'Product' }, { key: 'case', content: 'Case' }, { key: 'due', content: 'Due' }] }}
-          rows={due.map((d) => ({
-            key: `${d.caseKey}-${d.product}-${d.stage}`,
-            cells: [
-              { key: 'left', content: <Lozenge appearance={d.overdue ? 'removed' : 'inprogress'} isBold={d.overdue}>{d.left}</Lozenge> },
-              { key: 'stage', content: <Tooltip content={d.rule}><Text>{d.label}</Text></Tooltip> },
-              { key: 'product', content: d.product },
-              { key: 'case', content: <Link href={`/browse/${d.caseKey}`}>{d.caseKey}</Link> },
-              { key: 'due', content: d.dueText },
-            ],
-          }))}
-        />
-      ) : null}
-      {waiting.map((w) => (
-        <Text key={`${w.caseKey}-${w.product}-${w.stage}`}>
-          <Link href={`/browse/${w.caseKey}`}>{w.caseKey}</Link>{` ${w.label} for ${w.product}: waiting for ${w.waitingFor}`}
-        </Text>
-      ))}
-    </Stack>
-  );
+/** The case to open next: the one with the nearest deadline, else the first one that needs a decision. */
+function nextCase(data) {
+  const due = data.deadlines.due[0] || data.deadlines.waiting[0];
+  const open = data.cases.find((c) => c.state === 'needs_assessment') || data.cases.find((c) => c.state !== 'closed');
+  return due ? due.caseKey : open ? open.key : null;
 }
 
 function Cases({ data }) {
   return (
     <DynamicTable
-      head={{ cells: [{ key: 'case', content: 'Case', width: 46 }, { key: 'state', content: 'Status', width: 18 }, { key: 'next', content: 'Next deadline', width: 20 }, { key: 'listed', content: 'Exploited since', width: 16 }] }}
+      head={{ cells: [{ key: 'case', content: 'Case', width: 52 }, { key: 'state', content: 'Status', width: 16 }, { key: 'next', content: 'Next deadline', width: 17 }, { key: 'listed', content: 'Listed since', width: 15 }] }}
       rows={data.cases.map((c) => ({
         key: c.key,
         cells: [
-          { key: 'case', content: <Stack space="space.025"><Link href={`/browse/${c.key}`}>{c.key}</Link><Text size="small">{c.title}</Text></Stack> },
+          { key: 'case', content: <Text><Link href={`/browse/${c.key}`}>{c.key}</Link>{` ${c.title.replace(/ \([^)]*\)$/, '')}`}</Text> },
           { key: 'state', content: <StateLozenge state={c.state} /> },
           { key: 'next', content: c.nextDeadline ? <Tooltip content={c.nextDeadline.dueText}><Text>{c.nextDeadline.left}</Text></Tooltip> : '—' },
           { key: 'listed', content: c.dateAdded ? <Tooltip content={c.listedBy.join(', ')}><Text>{fmtDay(c.dateAdded)}</Text></Tooltip> : '—' },
@@ -97,7 +74,7 @@ function Matrix({ data }) {
         rows={data.firmware.map((f) => ({
           key: f.key,
           cells: [
-            { key: 'fw', content: <Stack space="space.025" alignInline="start"><Text><Strong>{`${f.product} ${f.version}`}</Strong></Text>{f.status === 'on_market' ? <Muted>{f.kernel ? `Linux ${f.kernel}` : ''}</Muted> : <FirmwareLozenge status={f.status} />}</Stack> },
+            { key: 'fw', content: <Lines space="space.025"><Text><Strong>{`${f.product} ${f.version}`}</Strong></Text>{f.status !== 'on_market' ? <FirmwareLozenge status={f.status} /> : f.kernel ? <Muted>{`Linux ${f.kernel}`}</Muted> : null}</Lines> },
             ...cols.map((c) => {
               const hit = f.cases.find((x) => x.caseKey === c.key);
               const s = hit && (STANDING[hit.standing] || STANDING.unknown);
@@ -107,7 +84,7 @@ function Matrix({ data }) {
         }))}
         emptyView={<EmptyState header="No firmware yet" description="Add your products in Jira settings › Marketplace apps › Early Warning." />}
       />
-      {open.length > cols.length ? <Muted>{`${plural(open.length - cols.length, 'more case')} in the table above.`}</Muted> : null}
+      {cols.length ? <Muted>{`A dash means the version is outside the affected range.${open.length > cols.length ? ` ${plural(open.length - cols.length, 'more case')} in the table above.` : ''}`}</Muted> : null}
     </Stack>
   );
 }
@@ -139,7 +116,7 @@ const App = () => {
     }
   };
 
-  if (error) return <ErrorBox error={error} title="CRA overview could not load" />;
+  if (error) return <ErrorBox error={error} title="CRA overview could not load" onRetry={() => { setError(null); load(); }} />;
   if (!data) return <Loading />;
   if (!data.setupDone) return <SectionMessage appearance="information" title="Early Warning is not set up yet"><Text>A Jira admin can set it up in Jira settings › Marketplace apps › Early Warning.</Text></SectionMessage>;
   const here = context && context.extension && context.extension.project && context.extension.project.key;
@@ -152,19 +129,22 @@ const App = () => {
   }
   const last = data.lastCheck;
   const running = job && (job.state === 'queued' || job.state === 'running');
+  const next = nextCase(data);
+  const lanes = data.timeline || [];
   return (
     <Stack space="space.300">
       <Inline spread="space-between" alignBlock="center">
         <Muted>{last ? `Last check ${ago(last.at)} · ${last.exploited.toLocaleString('en')} exploited CVEs read, ${last.candidates} added since ${fmtDay(last.since)}` : 'The first check runs tonight.'}</Muted>
-        <Inline space="space.100" alignBlock="center">
+        <ButtonGroup>
           {tour.button}
           <LoadingButton isLoading={running} onClick={checkNow}>Check now</LoadingButton>
-        </Inline>
+          {next ? <Button appearance="primary" onClick={() => router.navigate(`/browse/${next}`)}>{`Open ${next}`}</Button> : null}
+        </ButtonGroup>
       </Inline>
       {tour.card}
       <JobProgress job={job} />
       <Headline data={data} />
-      {data.deadlines.due.length || data.deadlines.waiting.length ? <Section title="Deadlines"><Deadlines data={data} /></Section> : null}
+      {lanes.length ? <Section title="Deadlines"><Timeline lanes={lanes} timeZone={data.timeZone} now={data.now} showCase onOpen={(e) => router.navigate(`/browse/${e.caseKey}`)} /></Section> : null}
       <Section title="Cases"><Cases data={data} /></Section>
       <Section title="Exposure by firmware"><Matrix data={data} /></Section>
       <Muted>Deadlines follow the awareness time recorded on each case. Not legal advice.</Muted>

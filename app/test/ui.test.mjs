@@ -154,7 +154,8 @@ test('case panel: a new case that needs assessment renders, and every button wor
   // The Exposure tab leads with one line, says the shared code-presence reason once, and keeps each verdict short.
   assert.ok(text.includes('4 in range · 2 have the fix · 1 not shipped yet'), 'the exposure summary line');
   assert.equal(text.split('net/core/filter.c is core networking').length - 1, 1, 'the code-presence reason is said once');
-  assert.ok(text.includes('Fixed in kernel 6.12.94') && text.includes('Includes the fix (kernel 6.6.143)'), 'short verdicts per version');
+  assert.ok(text.includes('Fixed in kernel 6.12.94'), 'a short finding per version in range');
+  assert.ok(!text.includes('No decision needed'), 'the table lists only versions a person decides');
 });
 
 test('case panel: awareness for another product does not offer a product whose clocks already run', async () => {
@@ -255,7 +256,7 @@ test('case panel and overview: a final report that waits for the fix says so in 
   const ov = fixture('overview-waiting');
   const invoke = async (name) => (name === 'overview' ? ov : { jobId: 'check-test' });
   const o = textOf((await render('overview', invoke, { extension: { project: { key: 'CRA' } } })).r.toJSON());
-  assert.ok(o.includes('Final report for Branch Router: waiting for a corrective or mitigating measure to become available'), 'the overview lists the waiting final report as one sentence');
+  assert.ok(ov.timeline.some((l) => l.marks.some((m) => m.key === 'final' && !m.at)) && o.includes('Deadlines'), 'the overview draws the waiting final report on the timeline');
 });
 
 /* ---------------------------------------------------------- CRA overview -- */

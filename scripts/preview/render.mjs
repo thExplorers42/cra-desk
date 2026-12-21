@@ -69,9 +69,9 @@ if (has('panel-assess')) {
 CASE_TABS.forEach((t, i) => shot(`panel-case-${t}`, 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: i }]));
 shot('panel-case-fields', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Prepare$/ }]);
 shot('panel-case-field-edit', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Prepare$/ }, { click: /^Edit$/ }]);
-shot('panel-case-record', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Record$/ }]);
+shot('panel-case-record', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Record submission$/ }]);
 shot('panel-case-awareness', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Record awareness/ }]);
-shot('panel-case-plan-fix', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 1 }, { click: /^Plan fix/ }]);
+shot('panel-case-plan-fix', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 1 }, { click: /^Plan the fix/ }]);
 if (has('panel-waiting')) {
   CASE_TABS.forEach((t, i) => shot(`panel-waiting-${t}`, 'panel', () => panelInvoke(fixture('panel-waiting')), [{ tab: i }]));
 }

@@ -14,6 +14,7 @@ const el = (tag, cls, parent, text) => {
 };
 const when = (iso, timeZone) => new Intl.DateTimeFormat('en-GB', { timeZone, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso));
 
+// Each lane is as tall as its lowest label, and the screen that holds the frame follows.
 function drawLane(lane, { timeZone, now }) {
   const box = el('div', 'lane', root);
   box.setAttribute('role', 'listitem');
@@ -36,7 +37,7 @@ function drawLane(lane, { timeZone, now }) {
   const next = dated.filter((m) => m.state === 'open').sort((a, b) => a.at.localeCompare(b.at))[0];
   const points = [
     { state: 'start', label: 'Aware', text: when(lane.start, timeZone), px: 0 },
-    ...dated.map((m) => ({ ...m, text: m.state === 'done' ? 'Submitted' : m.left || when(m.at, timeZone), title: `${m.label}: due ${when(m.at, timeZone)}`, px: x(Date.parse(m.at)), next: m === next })),
+    ...dated.map((m) => ({ ...m, text: m.state === 'done' ? 'Submitted' : m.left || when(m.at, timeZone), due: m.state === 'done' || !m.left ? '' : when(m.at, timeZone), title: `${m.label}: due ${when(m.at, timeZone)}`, px: x(Date.parse(m.at)), next: m === next })),
     ...waiting.map((m, i) => ({ ...m, text: /measure/.test(m.waitingFor || '') ? 'After the fix' : 'After the notification', title: `${m.label}: waiting for ${m.waitingFor || 'the previous stage'}`, px: width * (0.88 + 0.06 * i) })),
   ];
   // Labels keep their point's place; one that would touch its neighbour goes to the second row.
@@ -47,6 +48,7 @@ function drawLane(lane, { timeZone, now }) {
     const label = el(p.key ? 'button' : 'div', `label ${p.state}${p.next ? ' next' : ''}`, track);
     el('b', '', label, p.label);
     el('i', '', label, p.text);
+    if (p.due) el('i', 'due', label, p.due);
     if (p.title) label.title = p.title;
     if (p.key) label.addEventListener('click', () => events.emit('cra-timeline-open', { caseKey: lane.caseKey, notificationId: lane.notificationId, stage: p.key }));
     const w = label.offsetWidth;
@@ -54,10 +56,10 @@ function drawLane(lane, { timeZone, now }) {
     const row = left > rowEnd[0] ? 0 : 1;
     label.style.left = `${left}px`;
     if (row) {
-      label.style.top = '45px';
+      label.style.top = '61px';
       const stem = el('div', 'stem', track);
       stem.style.left = `${p.px}px`;
-      stem.style.height = '36px';
+      stem.style.height = '52px';
       track.insertBefore(stem, track.firstChild);
       if (next !== p) label.classList.add('second');
     }
@@ -66,6 +68,7 @@ function drawLane(lane, { timeZone, now }) {
   const line = el('div', `now${x(now) < 14 ? ' first' : ''}`, track);
   line.style.left = `${x(now)}px`;
   el('span', '', line, 'Now');
+  box.style.height = `${Math.ceil(Math.max(...[...track.querySelectorAll('.label')].map((l) => l.getBoundingClientRect().bottom)) - box.getBoundingClientRect().top) + 8}px`;
 }
 
 function draw() {
@@ -73,6 +76,7 @@ function draw() {
   document.documentElement.dataset.mode = state.mode === 'dark' ? 'dark' : 'light';
   root.replaceChildren();
   for (const lane of state.lanes) drawLane(lane, { timeZone: state.timeZone, now: Date.parse(state.now) });
+  events.emit('cra-timeline-height', root.offsetHeight);
 }
 
 let width = 0;

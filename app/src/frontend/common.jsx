@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { events, invoke } from '@forge/bridge';
-import { Box, Button, ButtonGroup, Frame, Inline, Lozenge, SectionMessage, Spinner, Stack, Text, Heading, useTheme, xcss } from '@forge/react';
+import { Box, Button, ButtonGroup, Frame, Inline, Lozenge, SectionMessage, SectionMessageAction, Spinner, Stack, Text, Heading, useTheme, xcss } from '@forge/react';
 
 /** Call a resolver; resolvers answer { error } for problems a person can act on. */
 export async function call(name, payload) {
@@ -31,7 +31,7 @@ export function ago(iso, now = Date.now()) {
 export function fmt(iso, timeZone = 'UTC') {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat('en-GB', { timeZone, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' }).format(new Date(iso));
+    return new Intl.DateTimeFormat('en-GB', { timeZone, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'short' }).format(new Date(iso)).replace(' at ', ', ');
   } catch (e) {
     return String(iso).replace('T', ' ').slice(0, 16);
   }
@@ -66,6 +66,20 @@ export const Section = ({ title, children, actions }) => (
   </Box>
 );
 
+/** Lines of text that belong together. The boxes keep UI Kit from adding a paragraph gap between them. */
+export const Lines = ({ children, space = 'space.050' }) => (
+  <Stack space={space} alignInline="start">
+    {React.Children.toArray(children).map((c, i) => <Box key={i}>{c}</Box>)}
+  </Stack>
+);
+
+/** Two form fields side by side, each half the width. */
+export const Pair = ({ children }) => (
+  <Inline space="space.200" alignBlock="start">
+    {React.Children.toArray(children).map((c, i) => <Box key={i} xcss={xcss({ width: '50%' })}>{c}</Box>)}
+  </Inline>
+);
+
 export const Muted = ({ children }) => <Text color="color.text.subtlest" size="small">{children}</Text>;
 
 export const Loading = ({ label = 'Loading' }) => (
@@ -75,18 +89,18 @@ export const Loading = ({ label = 'Loading' }) => (
   </Inline>
 );
 
-export const ErrorBox = ({ error, title = 'That did not work' }) =>
+export const ErrorBox = ({ error, title = 'That did not work', onRetry }) =>
   error ? (
-    <SectionMessage appearance="error" title={title}>
+    <SectionMessage appearance="error" title={title} actions={onRetry ? [<SectionMessageAction key="r" onClick={onRetry}>Try again</SectionMessageAction>] : undefined}>
       <Text>{String(error)}</Text>
     </SectionMessage>
   ) : null;
 
 export const CASE_STATE = {
-  needs_assessment: { label: 'Needs assessment', appearance: 'moved' },
+  needs_assessment: { label: 'Needs assessment', appearance: 'inprogress' },
   affected: { label: 'Affected', appearance: 'removed' },
   fix_planned: { label: 'Fix planned', appearance: 'inprogress' },
-  reporting: { label: 'Reporting', appearance: 'removed' },
+  reporting: { label: 'Reporting', appearance: 'moved' },
   not_affected: { label: 'Not affected', appearance: 'success' },
   closed: { label: 'Closed', appearance: 'default' },
 };
@@ -144,6 +158,13 @@ export const JOB_LABEL = {
   'add-firmware': 'Adding the firmware version',
 };
 
+const JOB_DONE = {
+  setup: 'Early Warning is ready',
+  demo: 'Example products loaded',
+  'refresh-index': 'Index refreshed',
+  'add-firmware': 'Firmware version added',
+};
+
 export const JobProgress = ({ job }) => {
   if (!job) return null;
   const label = JOB_LABEL[job.type] || 'Working';
@@ -160,7 +181,7 @@ export const JobProgress = ({ job }) => {
   }
   if (job.state === 'done') {
     return (
-      <SectionMessage appearance="success" title={`${label}: done`}>
+      <SectionMessage appearance="success" title={JOB_DONE[job.type] || 'Check finished'}>
         <Stack space="space.050">
           <Text>{(job.summary && job.summary.text) || 'Finished.'}</Text>
           {job.summary && job.summary.errors && job.summary.errors.length ? <Muted>{`${plural(job.summary.errors.length, 'warning')}: ${job.summary.errors.slice(0, 3).join(' · ')}`}</Muted> : null}
@@ -198,11 +219,11 @@ export const Stats = ({ items }) => (
   <Inline space="space.150" grow="fill">
     {items.map((s) => (
       <Box key={s.key} xcss={xcss({ width: `${100 / items.length}%`, padding: 'space.200', borderRadius: 'radius.large', backgroundColor: TILE_TONE[s.tone] || TILE_TONE.neutral })}>
-        <Stack space="space.050">
+        <Lines>
           <Text size="small" color="color.text.subtle">{s.label}</Text>
           <Heading as="h3" size="large">{String(s.value)}</Heading>
           {s.detail ? <Text size="small" color="color.text.subtle">{s.detail}</Text> : null}
-        </Stack>
+        </Lines>
       </Box>
     ))}
   </Inline>
@@ -210,24 +231,25 @@ export const Stats = ({ items }) => (
 
 /* -------------------------------------------------------------- timeline -- */
 
-const LANE_HEIGHT = 124;
+const LANE_HEIGHT = 152; // until the frame has measured itself
 
 /** Notification deadlines to scale, drawn in a Frame (src/timeline). onOpen gets the deadline a person clicks. */
 export function Timeline({ lanes, timeZone, now, showCase = false, onOpen }) {
   const theme = useTheme();
   const latest = useRef(null);
   const open = useRef(onOpen);
+  const [height, setHeight] = useState(lanes.length * LANE_HEIGHT);
   open.current = onOpen;
   latest.current = { lanes: lanes.map((l) => ({ ...l, showCase })), timeZone, now, mode: theme && theme.colorMode };
   const send = useCallback(() => events.emit('cra-timeline-data', latest.current), []);
   useEffect(() => {
-    const subs = [events.on('cra-timeline-ready', send), events.on('cra-timeline-open', (e) => open.current && open.current(e))];
+    const subs = [events.on('cra-timeline-ready', send), events.on('cra-timeline-open', (e) => open.current && open.current(e)), events.on('cra-timeline-height', (h) => setHeight(h))];
     return () => subs.forEach((s) => Promise.resolve(s).then((x) => x && x.unsubscribe && x.unsubscribe()).catch(() => {}));
   }, [send]);
   useEffect(() => {
     send();
   }, [JSON.stringify(latest.current)]);
-  return <Frame resource="timeline" width="100%" height={`${lanes.length * LANE_HEIGHT}px`} />;
+  return <Frame resource="timeline" width="100%" height={`${height}px`} />;
 }
 
 /* ------------------------------------------------------------------ tour -- */
@@ -265,10 +287,10 @@ export function useTour(screen, steps, onStep) {
     card: step ? (
       <Box xcss={tourCard}>
         <Stack space="space.150">
-          <Stack space="space.050">
+          <Lines>
             <Heading as="h3" size="small">{step.title}</Heading>
             <Text>{step.text}</Text>
-          </Stack>
+          </Lines>
           <Inline spread="space-between" alignBlock="center">
             <Inline space="space.050" alignBlock="center">
               {steps.map((s, i) => <Box key={s.title} xcss={dot(i === at)} />)}

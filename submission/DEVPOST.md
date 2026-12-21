@@ -95,7 +95,7 @@ flowchart TD
   - The **Early Warning analyst** Rovo agent drafts the narrative fields. Its drafts are labelled, editable and revertable.
   - A person submits on the SRP and records the reference. Early Warning never submits anything.
 - **The fix closes the loop.**
-  - "Plan fix" creates a version and a task in the firmware project.
+  - "Plan the fix" creates a version and a task in the firmware project.
   - Releasing that version in Jira records the fix as available and starts the final-report clock.
 - **A release gate.** Any SBOM, or a recorded firmware version, can be checked against every exploited CVE before release. It is available on the admin page, in Rovo, and as an MCP tool for build agents.
 - **History on every case.** Every suggestion, decision, deadline, draft and submission is recorded with who and when.

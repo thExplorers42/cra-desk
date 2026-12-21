@@ -80,7 +80,7 @@ Every night, Early Warning checks newly exploited vulnerabilities against the SB
 
 **Measured on our demo site, 21 Dec 2026:** five cases in under 7 s; in four, the vulnerable code isn't shipped or isn't reachable.
 
-![The CRA case panel's Exposure tab for CVE-2026-52910 on the demo site. The summary line reads "4 in range · 2 have the fix · 1 not shipped yet". A map shows each product's firmware versions: in range in red, not affected in green, not shipped yet with a dashed outline. The table below gives each version its kernel, verdict, fixed kernel version and suggested decision. net/core/filter.c is core networking, built into every Linux kernel.](devpost/gallery-1-answer-first.png)
+![The CRA case panel's Exposure tab for CVE-2026-52910 on the demo site. The summary line reads "4 in range · 2 have the fix · 1 not shipped yet". A map shows each product's firmware versions: in range in red, not affected in green, not shipped yet with a dashed outline. The table below lists the versions to decide, each with its kernel, the kernel version that has the fix and the suggested decision. net/core/filter.c is core networking, built into every Linux kernel.](devpost/gallery-1-answer-first.png)
 
 ![The CRA case panel for CVE-2026-53266. The version numbers are in range, but the vulnerable code is ebtables, and no ebtables module package is in any SBOM. Early Warning suggests "not affected" for every version in range and names the kernel option to confirm: CONFIG_BRIDGE_NF_EBTABLES is not built in.](devpost/gallery-2-noise-removed.png)
 

@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Select, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text,
   Textfield, UserPicker, RequiredAsterisk, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, JobProgress, Stats, useTour, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
+import { call, Section, Muted, Lines, Pair, card, Loading, ErrorBox, JobProgress, Stats, useTour, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
 import { parseSbom } from '../engine/sbom.js';
 
 // @forge/react is CommonJS; this works whichever way the bundler resolves the default import.
@@ -28,9 +28,9 @@ const PRODUCT_TYPES = ['Default', 'Important', 'Critical'].map((t) => ({ label: 
 
 const TOUR = [
   { title: 'Checks run every night', text: 'Early Warning reads the EU and CISA exploited lists and opens a case only when one touches your firmware.', tab: 0 },
-  { title: 'Your products', text: 'Add each firmware version with its SBOM. The chart shows how much of it can be matched.', tab: 1 },
+  { title: 'Your products', text: 'Add each firmware version with its SBOM. The chart shows how many of its packages can be checked.', tab: 1 },
   { title: 'Who reports', text: 'Set the time zone for deadlines and the people who submit to ENISA.', tab: 2 },
-  { title: 'Check before you ship', text: 'Drop a build here to see whether it carries a known exploited vulnerability.', tab: 3 },
+  { title: 'Check before you ship', text: 'Choose a build\'s SBOM to see whether it carries a known exploited vulnerability.', tab: 3 },
 ];
 
 const tabBody = xcss({ width: '100%', paddingBlock: 'space.200' });
@@ -50,7 +50,7 @@ function SetupCard({ busy, onStart }) {
         <ListItem><Text><Strong>Early Warning products</Strong>: an Assets schema for products, firmware and SBOM components</Text></ListItem>
         <ListItem><Text><Strong>CRA status</Strong> and <Strong>CRA next deadline</Strong>: fields for queues and JQL</Text></ListItem>
       </List>
-      <Inline space="space.200">
+      <Pair>
         <Stack space="space.050">
           <Label labelFor="serviceKey">Service project key</Label>
           <Textfield id="serviceKey" value={serviceKey} onChange={(e) => setServiceKey(e.target.value.toUpperCase())} />
@@ -59,7 +59,7 @@ function SetupCard({ busy, onStart }) {
           <Label labelFor="firmwareKey">Firmware project key</Label>
           <Textfield id="firmwareKey" value={firmwareKey} onChange={(e) => setFirmwareKey(e.target.value.toUpperCase())} />
         </Stack>
-      </Inline>
+      </Pair>
       <Inline>
         <LoadingButton appearance="primary" isLoading={busy} onClick={() => onStart('setup', { serviceKey, firmwareKey })}>Set up Early Warning</LoadingButton>
       </Inline>
@@ -102,8 +102,8 @@ function OverviewTab({ status, busy, onStart, goTo }) {
       ) : null}
       {last && last.errors && last.errors.length ? <Muted>{`${plural(last.errors.length, 'warning')}: ${last.errors.slice(0, 2).join(' · ')}`}</Muted> : null}
       {months ? (
-        <BarChart title="Exploited CVEs added per month" subtitle="EUVD and CISA KEV, last 12 months" height={260} showBorder={false} hideMenu
-          data={months.map((m) => ({ month: MONTH(m.month), cves: m.n }))} xAccessor="month" yAccessor="cves" />
+        <Box xcss={card}><BarChart title="Exploited CVEs added per month" subtitle="EUVD and CISA KEV, last 12 months" height={260} showBorder={false} hideMenu
+          data={months.map((m) => ({ month: MONTH(m.month), cves: m.n }))} xAccessor="month" yAccessor="cves" /></Box>
       ) : null}
       <Section title="Workspace">
         <List type="unordered">
@@ -170,7 +170,7 @@ function AddFirmwareModal({ status, onClose, onStart }) {
             <Select inputId="product" options={[...products, { label: 'New product…', value: '__new__' }]} value={product} onChange={setProduct} />
           </Stack>
           {isNew ? (
-            <Inline space="space.150">
+            <Pair>
               <Stack space="space.050">
                 <Label labelFor="newProduct">New product name<RequiredAsterisk /></Label>
                 <Textfield id="newProduct" value={newProduct} onChange={(e) => setNewProduct(e.target.value)} />
@@ -179,9 +179,9 @@ function AddFirmwareModal({ status, onClose, onStart }) {
                 <Label labelFor="productType">CRA product category</Label>
                 <Select inputId="productType" options={PRODUCT_TYPES} value={productType} onChange={setProductType} />
               </Stack>
-            </Inline>
+            </Pair>
           ) : null}
-          <Inline space="space.150">
+          <Pair>
             <Stack space="space.050">
               <Label labelFor="version">Firmware version<RequiredAsterisk /></Label>
               <Textfield id="version" value={version} onChange={(e) => setVersion(e.target.value)} placeholder="for example 4.2" />
@@ -190,7 +190,7 @@ function AddFirmwareModal({ status, onClose, onStart }) {
               <Label labelFor="fwStatus">Status</Label>
               <Select inputId="fwStatus" options={STATUS_OPTIONS} value={fwStatus} onChange={setFwStatus} />
             </Stack>
-          </Inline>
+          </Pair>
           <Stack space="space.050">
             <Label labelFor="markets">EU Member States where it is made available</Label>
             <Select inputId="markets" isMulti options={marketOptions} value={markets} onChange={(v) => setMarkets(v || [])} placeholder="Choose Member States" />
@@ -223,7 +223,6 @@ function ProductLineTab({ status, busy, onStart, adding, setAdding }) {
       { key: 'status', content: 'Status' },
       { key: 'markets', content: 'EU markets' },
       { key: 'kernel', content: 'Linux kernel' },
-      { key: 'sbom', content: 'Packages matched' },
       { key: 'assets', content: 'Assets' },
     ],
   };
@@ -235,8 +234,7 @@ function ProductLineTab({ status, busy, onStart, adding, setAdding }) {
       { key: 'status', content: <FirmwareLozenge status={f.status} /> },
       { key: 'markets', content: f.markets.length ? f.markets.join(', ') : '—' },
       { key: 'kernel', content: f.kernel || '—' },
-      { key: 'sbom', content: f.sbomStats ? `${f.sbomStats.identified} of ${f.sbomStats.total}` : '—' },
-      { key: 'assets', content: f.objectKey ? <Link href={`/jira/assets/object/${f.objectKey}`}>{f.objectKey}</Link> : '—' },
+      { key: 'assets', content: f.objectKey ? <Link href={`/jira/assets/object/${f.objectKey}`}>View</Link> : '—' },
     ],
   }));
   return (
@@ -248,19 +246,21 @@ function ProductLineTab({ status, busy, onStart, adding, setAdding }) {
           <Button appearance="primary" isDisabled={busy} onClick={() => setAdding(true)}>Add firmware version</Button>
         </ButtonGroup>
       </Inline>
+      <Section title="Firmware">
+        <DynamicTable
+          head={head}
+          rows={rows}
+          emptyView={<EmptyState header="No firmware yet" description="Add a firmware version with its SBOM." />}
+        />
+      </Section>
       {covered.length ? (
-        <HorizontalStackBarChart title="SBOM coverage" subtitle="Packages per firmware version that can be matched to vulnerability records" height={80 + covered.length * 34} showBorder={false} hideMenu
-          data={covered.flatMap((f) => [
-            { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.identified, coverage: 'Matched' },
+        <Box xcss={card}><HorizontalStackBarChart title="SBOM coverage" subtitle="Packages in each firmware version that Early Warning can check" height={80 + covered.length * 34} showBorder={false} hideMenu
+          data={[...covered].reverse().flatMap((f) => [
+            { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.identified, coverage: 'Checked' },
             { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.total - f.sbomStats.identified, coverage: 'No identifier' },
           ])}
-          xAccessor="firmware" yAccessor="packages" colorAccessor="coverage" colorPalette={[{ key: 'Matched', value: '#1868DB' }, { key: 'No identifier', value: '#B7B9BE' }]} />
+          xAccessor="firmware" yAccessor="packages" colorAccessor="coverage" colorPalette={[{ key: 'Checked', value: '#1868DB' }, { key: 'No identifier', value: '#B7B9BE' }]} /></Box>
       ) : null}
-      <DynamicTable
-        head={head}
-        rows={rows}
-        emptyView={<EmptyState header="No firmware yet" description="Add a firmware version with its SBOM." />}
-      />
       <ModalTransition>{adding ? <AddFirmwareModal status={status} onClose={() => setAdding(false)} onStart={onStart} /> : null}</ModalTransition>
     </Stack>
   );
@@ -303,7 +303,7 @@ function OrganisationTab({ status, onSaved }) {
           <Textfield id="manufacturer" value={manufacturer} onChange={(e) => setManufacturer(e.target.value)} />
           <Muted>Shown in notification drafts.</Muted>
         </Stack>
-        <Inline space="space.200">
+        <Pair>
           <Stack space="space.050">
             <Label labelFor="mainEstablishment">Main establishment (Member State)</Label>
             <Select inputId="mainEstablishment" options={memberStates} value={mainEstablishment} onChange={setMainEstablishment} placeholder="Choose a Member State" />
@@ -312,19 +312,19 @@ function OrganisationTab({ status, onSaved }) {
             <Label labelFor="timeZone">Time zone for deadlines</Label>
             <Select inputId="timeZone" options={TIME_ZONES} value={timeZone} onChange={setTimeZone} />
           </Stack>
-        </Inline>
+        </Pair>
         <Muted>Deadlines count clock hours, including weekends and holidays.</Muted>
       </Section>
       <Section title="SRP representatives">
         <Text>They submit notifications to ENISA. Cases with a running clock are assigned to the primary; reminders mention both.</Text>
-        <Inline space="space.200">
+        <Pair>
           <Box>
             <UserPicker label="Primary representative" name="primaryRep" defaultValue={org.primaryRep || undefined} onChange={(u) => setPrimaryRep(u ? u.id : null)} />
           </Box>
           <Box>
             <UserPicker label="Backup representative" name="backupRep" defaultValue={org.backupRep || undefined} onChange={(u) => setBackupRep(u ? u.id : null)} />
           </Box>
-        </Inline>
+        </Pair>
       </Section>
       <Section title="Check scope">
         <Stack space="space.050">
@@ -376,7 +376,7 @@ function GateResult({ gate }) {
       {gate.notChecked.packages ? (
         <Muted>{`Not checked (${gate.notChecked.packages} packages, no CPE in the SBOM): ${gate.notChecked.examples.join(', ')}${gate.notChecked.packages > gate.notChecked.examples.length ? ', …' : ''}`}</Muted>
       ) : null}
-      <Muted>{`Exploited-vulnerability data: ${gate.index.exploitedCves} CVEs, as of ${fmtDay(gate.index.builtAt)} (${gate.origin}).`}</Muted>
+      <Muted>{`Exploited-vulnerability data: ${Number(gate.index.exploitedCves).toLocaleString('en')} CVEs, as of ${fmtDay(gate.index.builtAt)}.`}</Muted>
     </Stack>
   );
 }
@@ -404,39 +404,47 @@ function ReleaseGateTab() {
   };
   return (
     <Stack space="space.200">
-      <Text>Check a build's SBOM against every known exploited vulnerability before you release it.</Text>
-      <FilePicker label="Build SBOM (CycloneDX or SPDX JSON)" onChange={onFile} />
+      <Section title="Check a build before you release it">
+        <Text>Early Warning compares the build's SBOM with every known exploited vulnerability.</Text>
+        <FilePicker label="Build SBOM (CycloneDX or SPDX JSON)" onChange={onFile} />
+        <Muted>Agents run the same check over MCP with the release-gate tool.</Muted>
+      </Section>
       {busy ? <Loading label={`Checking ${fileName}`} /> : null}
       <ErrorBox error={error} />
       {gate ? <Section title={fileName}><GateResult gate={gate} /></Section> : null}
-      <Muted>Agents run the same check over MCP with the release-gate tool.</Muted>
     </Stack>
   );
 }
 
 /* ----------------------------------------------------------- data sources -- */
 
+const startedBy = (t) => (/^scheduled/.test(t) ? 'Nightly check' : /^(manual|Check now)/.test(t) ? 'Check now' : t.charAt(0).toUpperCase() + t.slice(1));
+const sourcesRead = ({ euvd, cisaKev }) => {
+  const missing = [!(euvd && euvd.ok) && 'EUVD', !(cisaKev && cisaKev.ok) && 'CISA KEV'].filter(Boolean);
+  return missing.length ? `${missing.join(' and ')} unavailable` : 'EUVD, CISA KEV';
+};
+
 function DataTab({ status, busy, onStart }) {
   const tz = (status.organisation && status.organisation.timeZone) || 'UTC';
   const ix = status.index;
   return (
     <Stack space="space.200">
-      <Section title="Exploited-vulnerability index" actions={<LoadingButton isLoading={busy} onClick={() => onStart('refresh-index')}>Refresh from NVD now</LoadingButton>}>
-        <Text>{`${ix.count.toLocaleString('en')} exploited CVEs with their affected products, as of ${fmt(ix.builtAt, tz)} (${ix.origin}).`}</Text>
-        <Muted>{`Refreshed every night. ${plural(ix.unanalysed, 'CVE')} without product data in NVD ${ix.unanalysed === 1 ? 'is' : 'are'} checked against the CVE record.`}</Muted>
+      <Section title="Exploited-vulnerability index" actions={<LoadingButton isLoading={busy} onClick={() => onStart('refresh-index')}>Refresh now</LoadingButton>}>
+        <Lines><Text>{`${ix.count.toLocaleString('en')} exploited CVEs with their affected products, as of ${fmt(ix.builtAt, tz)}.`}</Text>
+        <Muted>{`Refreshed every night. ${plural(ix.unanalysed, 'CVE')} without product data in NVD ${ix.unanalysed === 1 ? 'is' : 'are'} checked against the CVE record.`}</Muted></Lines>
       </Section>
       <Section title="Recent checks">
         <DynamicTable
-          head={{ cells: [{ key: 'at', content: 'When' }, { key: 'trigger', content: 'Trigger' }, { key: 'read', content: 'Exploited CVEs read' }, { key: 'new', content: 'Added since start date' }, { key: 'cases', content: 'Cases opened / updated' }, { key: 'sources', content: 'Sources' }] }}
+          head={{ cells: [{ key: 'at', content: 'When' }, { key: 'trigger', content: 'Started by' }, { key: 'read', content: 'Exploited CVEs' }, { key: 'new', content: 'New' }, { key: 'cases', content: 'Cases' }, { key: 'sources', content: 'Sources' }] }}
           rows={status.lastRuns.map((r) => ({
             key: r.at,
             cells: [
               { key: 'at', content: fmt(r.at, tz) },
-              { key: 'trigger', content: r.trigger },
-              { key: 'read', content: String(r.exploited) },
+              { key: 'trigger', content: startedBy(r.trigger) },
+              { key: 'read', content: r.exploited.toLocaleString('en') },
               { key: 'new', content: String(r.candidates) },
-              { key: 'cases', content: `${(r.created || []).length} / ${(r.updated || []).length}` },
-              { key: 'sources', content: `EUVD ${r.sources && r.sources.euvd && r.sources.euvd.ok ? 'ok' : 'unavailable'}, CISA KEV ${r.sources && r.sources.cisaKev && r.sources.cisaKev.ok ? 'ok' : 'unavailable'}` },
+              { key: 'cases', content: `${(r.created || []).length} opened, ${(r.updated || []).length} updated` },
+              { key: 'sources', content: sourcesRead(r.sources || {}) },
             ],
           }))}
           emptyView={<Text>No check has run yet.</Text>}
@@ -460,7 +468,12 @@ const App = () => {
   const [job, setJob] = useState(null);
   const [tab, setTab] = useState(0);
   const [adding, setAdding] = useState(false);
-  const tour = useTour('admin', TOUR, setTab);
+  // A finished job's message belongs to the tab it was started on.
+  const show = (i) => {
+    setTab(i);
+    setJob((j) => (j && j.state === 'done' ? null : j));
+  };
+  const tour = useTour('admin', TOUR, show);
   const goTo = (i, add) => {
     setTab(i);
     if (add) setAdding(true);
@@ -510,7 +523,7 @@ const App = () => {
     }
   };
 
-  if (!status) return error ? <ErrorBox error={error} title="Early Warning could not load" /> : <Loading />;
+  if (!status) return error ? <ErrorBox error={error} title="Early Warning could not load" onRetry={load} /> : <Loading />;
   const busy = running(job);
 
   return (
@@ -525,7 +538,7 @@ const App = () => {
       {!status.setupDone ? (
         <SetupCard busy={busy} onStart={start} />
       ) : (
-        <Tabs id="cra-admin" selected={tab} onChange={setTab}>
+        <Tabs id="cra-admin" selected={tab} onChange={show}>
           <TabList>
             <Tab>Overview</Tab>
             <Tab>Product line</Tab>

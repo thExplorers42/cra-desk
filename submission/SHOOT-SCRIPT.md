@@ -92,7 +92,7 @@ Cut to black for one second of silence.
 **Page:** CRA-5.
 **Do:**
 1. On the card "4 versions to decide", click **Review and confirm**, then **Record these decisions**.
-2. Open the **Fix** tab. Under Branch Router, click **Plan fix in CRA2**, then **Create task in CRA2**.
+2. Open the **Fix** tab. Under Branch Router, click **Plan the fix**, then **Create task in CRA2**.
 3. Hold on "Fix task CRA2-1, fix version "Branch Router 3.1"".
 
 **Say:** "Being on an exploited list doesn't start the legal clock. So I confirm what's affected, and plan the fix. The list starts the investigation."
@@ -119,7 +119,7 @@ Cut to black for one second of silence.
 ### Shot 10 · File it (2:07–2:18)
 **Do:**
 1. Under Early warning, click **Prepare** and hold 2 s on the filled fields. Close it.
-2. Click **Record**, choose submitted on the SRP, and enter the reference `DEMO-EW-0001`. Confirm.
+2. Click **Record submission**, choose submitted on the SRP, and enter the reference `DEMO-EW-0001`. Confirm.
 3. Hold on the card as it moves to the next deadline.
 
 **Say:** "The early warning is already filled in. I file it myself on ENISA's platform, and record the reference."

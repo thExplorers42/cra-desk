@@ -2,12 +2,12 @@
 :root {
   color-scheme: light;
   --text: #292a2e; --subtle: #505258; --subtlest: #6b6e76; --line: #dddee1; --surface: #ffffff;
-  --blue: #1868db; --blue-soft: #e9f2fe; --green: #6a9a23; --green-text: #4c6b1f; --red: #c9372c; --red-text: #ae2e24; --hover: #f0f1f2;
+  --blue: #1868db; --blue-soft: #e9f2fe; --green: #6a9a23; --green-text: #4c6b1f; --red: #c9372c; --red-text: #ae2e24; --warm-text: #9e4c00; --hover: #f0f1f2;
 }
 :root[data-mode='dark'] {
   color-scheme: dark;
   --text: #cecfd2; --subtle: #a9abaf; --subtlest: #96999e; --line: #3d3f43; --surface: #1f1f21;
-  --blue: #669df1; --blue-soft: #1c2b42; --green: #94c748; --green-text: #b3df72; --red: #f87168; --red-text: #fd9891; --hover: #2b2c2f;
+  --blue: #669df1; --blue-soft: #1c2b42; --green: #94c748; --green-text: #b3df72; --red: #f87168; --red-text: #fd9891; --warm-text: #fbc828; --hover: #2b2c2f;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: transparent; }
@@ -36,6 +36,7 @@ button.label:hover { background: var(--hover); }
 button.label:focus-visible { outline: 2px solid var(--blue); }
 .label b { display: block; font-weight: 653; }
 .label i { display: block; font-style: normal; color: var(--subtle); }
-.label.open.next i { color: var(--blue); font-weight: 653; }
+.label.open.next i { color: var(--warm-text); font-weight: 653; }
+.label i.due, .label.open.next i.due, .label.overdue i.due { color: var(--subtlest); font-weight: 400; }
 .label.done i { color: var(--green-text); }
 .label.overdue i { color: var(--red-text); font-weight: 653; }
