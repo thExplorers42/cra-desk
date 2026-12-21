@@ -87,7 +87,8 @@ export async function onVersionReleased(event) {
     }
     await saveCase(cfg, entry, doc);
     const reporting = (doc.notifications || []).filter((n) => n.productName === entry.product && n.type === 'aev');
-    await addComment(entry.key, adf.doc(
+    // A comment would reopen a closed case (default JSM automation), so closed cases only get the history entry.
+    if (!doc.closedAt) await addComment(entry.key, adf.doc(
       adf.p(adf.strong('Corrective measure available: '), `version "${v.name}" was released in ${cfg.projects.firmware.key} at ${formatDateTime(at, tz)}.`),
       reporting.length
         ? adf.p(`The final report for ${entry.product} is now due 14 days after this time. Its due date is shown in the CRA case panel and the CRA next deadline field.`)

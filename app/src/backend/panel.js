@@ -101,7 +101,8 @@ async function change({ issueKey, issueId }, fn, comment) {
   if (!doc) throw new CaseError('This work item is not a CRA Desk case.');
   const result = await fn(doc, cfg, issue);
   await saveCase(cfg, issue, doc);
-  if (comment) {
+  // No comments on closed cases: the default JSM automation reopens a resolved request on any comment.
+  if (comment && !doc.closedAt) {
     const body = comment(result, doc, cfg);
     if (body) await addComment(issueKey, body).catch(warn('internal comment'));
   }
@@ -242,7 +243,7 @@ export const undoFix = friendly((ctx) => change(ctx, (doc) => undoFixAvailable(d
 /* -------------------------------------------------------------- evidence -- */
 
 async function reportFacts(key) {
-  const i = await jira('GET', route`/rest/api/3/issue/${key}?fields=summary,description,reporter,created,project`);
+  const i = await jira('GET', route`/rest/api/3/issue/${key}?fields=summary,description,reporter,created,project,status`);
   return {
     id: String(i.id),
     key: i.key,
@@ -251,6 +252,7 @@ async function reportFacts(key) {
     reportedAt: i.fields.created,
     reporter: i.fields.reporter ? { accountId: i.fields.reporter.accountId, displayName: i.fields.reporter.displayName, accountType: i.fields.reporter.accountType } : null,
     projectId: String(i.fields.project.id),
+    statusCategory: i.fields.status && i.fields.status.statusCategory ? i.fields.status.statusCategory.key : null,
   };
 }
 
@@ -278,7 +280,8 @@ export const linkEvidence = friendly(async (ctx) => {
   if (res.error) return res;
   const marker = (await getIssueProperty(report.key, MARKER)) || { kind: 'report' };
   await setIssueProperty(report.key, MARKER, { ...marker, kind: 'report', linkedCase: caseRef.key, linkedAt: new Date().toISOString() });
-  await addComment(report.key, adf.doc(adf.p('Linked as evidence to the exposure case ', adf.issue(cfg.siteUrl, caseRef.key), ' by ', who(ctx.accountId), '.'))).catch(warn('internal comment'));
+  // Skip the comment on a resolved report: the default JSM automation would reopen it.
+  if (report.statusCategory !== 'done') await addComment(report.key, adf.doc(adf.p('Linked as evidence to the exposure case ', adf.issue(cfg.siteUrl, caseRef.key), ' by ', who(ctx.accountId), '.'))).catch(warn('internal comment'));
   return hereDoc ? res : getCase(ctx);
 });
 
@@ -308,15 +311,18 @@ export const dismissSuggestion = friendly(async (ctx) => {
 
 /* ---------------------------------------------------------- close, reopen -- */
 
+/** Move a work item to a status of the given category, setting a resolution when the transition asks for one. */
 async function transitionTo(issueKey, category) {
-  const r = await jira('GET', route`/rest/api/3/issue/${issueKey}/transitions`);
+  const r = await jira('GET', route`/rest/api/3/issue/${issueKey}/transitions?expand=transitions.fields`);
   const t = (r.transitions || []).find((x) => x.to && x.to.statusCategory && x.to.statusCategory.key === category);
   if (!t) return null;
+  const res = t.fields && t.fields.resolution;
+  const pick = res && (res.allowedValues || []).length ? res.allowedValues.find((v) => v.name === 'Done') || res.allowedValues[0] : null;
   try {
-    await jira('POST', route`/rest/api/3/issue/${issueKey}/transitions`, { transition: { id: t.id } });
+    await jira('POST', route`/rest/api/3/issue/${issueKey}/transitions`, { transition: { id: t.id }, ...(pick ? { fields: { resolution: { id: pick.id } } } : {}) });
   } catch (e) {
-    if (e.status !== 400) throw e;
-    await jira('POST', route`/rest/api/3/issue/${issueKey}/transitions`, { transition: { id: t.id }, fields: { resolution: { name: 'Done' } } });
+    if (e.status !== 400 || !pick) throw e;
+    await jira('POST', route`/rest/api/3/issue/${issueKey}/transitions`, { transition: { id: t.id } });
   }
   return t.to.name;
 }
@@ -333,18 +339,28 @@ export const closeCase = friendly((ctx) => change(ctx, async (doc, cfg, issue) =
   doc.closedBy = by(ctx.accountId);
   doc.closeNote = note || null;
   addTrail(doc, by(ctx.accountId), `Closed the case${note ? `: ${note}` : '.'}`);
+  // No closing comment: the default JSM automation reopens a resolved request on any comment, and it
+  // runs after the transition. The case history and the CRA status field record the closure.
   const status = await transitionTo(issue.key, 'done').catch((e) => {
     console.warn(`close transition: ${e.message}`);
     return null;
   });
+  if (!status) addTrail(doc, null, 'The work item could not be moved to a done status; move it by hand.');
   return { status, note };
-}, (r) => adf.doc(adf.p('Case closed by ', who(ctx.accountId), r.note ? `: ${r.note}` : '.', r.status ? ` Status: ${r.status}.` : ''))));
+}));
 
 export const reopenCase = friendly((ctx) => change(ctx, async (doc, cfg, issue) => {
   if (!doc.closedAt) throw new CaseError('The case is open.');
   addTrail(doc, by(ctx.accountId), `Reopened the case (closed ${doc.closedAt}).`);
   doc.closedAt = null;
   doc.closedBy = null;
-  await transitionTo(issue.key, 'indeterminate').catch(() => transitionTo(issue.key, 'new')).catch(warn('reopen transition'));
+  const current = await issueRef(issue.key);
+  if (current.statusCategory === 'done') {
+    const status = await transitionTo(issue.key, 'indeterminate').then((x) => x || transitionTo(issue.key, 'new')).catch((e) => {
+      console.warn(`reopen transition: ${e.message}`);
+      return null;
+    });
+    if (!status) addTrail(doc, null, 'The work item could not be moved out of its done status; move it by hand.');
+  }
 }, () => adf.doc(adf.p('Case reopened by ', who(ctx.accountId), '.'))));
 

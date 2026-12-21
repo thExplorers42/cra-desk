@@ -398,7 +398,12 @@ function StageFields({ data, n, stage, act, onClose }) {
                 </Inline>
                 {f.value ? <TextArea isReadOnly value={f.value} minimumRows={f.multiline ? 3 : 1} /> : <Muted>Empty</Muted>}
                 <Inline spread="space-between" alignBlock="center">
-                  <Muted>{`${f.source}${f.max ? ` · ${f.length} of ${f.max} characters` : ''}`}</Muted>
+                  <Inline space="space.050" alignBlock="center">
+                    <Muted>{f.source}</Muted>
+                    {f.editedBy ? <Muted>by</Muted> : null}
+                    {f.editedBy ? <User accountId={f.editedBy} /> : null}
+                    {f.max ? <Muted>{`· ${f.length} of ${f.max} characters`}</Muted> : null}
+                  </Inline>
                   <ButtonGroup>
                     {f.note ? null : <Button spacing="compact" onClick={() => setEditing(f)}>Edit</Button>}
                     {f.origin !== 'app' ? <Button spacing="compact" appearance="subtle" onClick={() => save('revertField', { notificationId: n.id, fieldId: f.id })}>Revert</Button> : null}
