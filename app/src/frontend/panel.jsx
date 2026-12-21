@@ -262,10 +262,12 @@ function AwarenessModal({ data, onClose, act }) {
   const products = c.fixes.map((f) => f.product);
   const fallback = [...new Set(c.rows.filter((r) => r.shipped).map((r) => r.product))];
   const choices = products.length ? products : fallback;
+  // Exploitation is per product: preselect the products the linked evidence names, else every affected product.
+  const named = choices.filter((p) => c.evidence.some((e) => `${e.summary} ${e.excerpt || ''}`.toLowerCase().includes(p.toLowerCase())));
   const [type, setType] = useState('aev');
   const [date, setDate] = useState(data.nowWall.date);
   const [time, setTime] = useState(data.nowWall.time);
-  const [chosen, setChosen] = useState(new Set(products));
+  const [chosen, setChosen] = useState(new Set(named.length ? named : products));
   const ev = c.evidence[0];
   const [evidence, setEvidence] = useState(ev ? `${ev.issueKey}: ${ev.summary}. ${ev.excerpt || ''}`.slice(0, 600) : '');
   const [occurredDate, setOccurredDate] = useState('');
@@ -295,7 +297,7 @@ function AwarenessModal({ data, onClose, act }) {
       <Stack space="space.050">
         <Text><Strong>Products</Strong><RequiredAsterisk /></Text>
         {choices.map((p) => <Checkbox key={p} value={p} label={p} isChecked={chosen.has(p)} onChange={() => toggle(p)} />)}
-        <Muted>One SRP notification per product. The affected firmware versions of each product are included.</Muted>
+        <Muted>{`One SRP notification per product where the vulnerability is exploited. The affected firmware versions of each product are included.${named.length && named.length < choices.length ? ` Preselected: ${named.join(', ')}, named in the linked evidence.` : ''}`}</Muted>
       </Stack>
       <Stack space="space.050">
         <Label labelFor="basis">What your awareness is based on<RequiredAsterisk /></Label>
