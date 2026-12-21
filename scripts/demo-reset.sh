@@ -2,10 +2,11 @@
 # Put the demo site back to what a judge sees right after installing CRA Desk and loading the demo product line.
 # Use it before recording the demo film (and between takes), or to repeat the fresh-install test.
 #
-# What it does (development environment, demo site from the context pack .env):
+# What it does (on the demo site from the context pack .env; the environment installed there is CRA_FORGE_ENV,
+# else the one named in .secrets/forge-env, else development):
 #   1. Checks that projects CRA and CRA2 carry CRA Desk's own project property (roles "service" and "firmware")
 #      and that the Assets schema with key CRAD is "CRA Desk products". It stops if anything is not CRA Desk's own.
-#   2. Clears the app's storage through the development harness: cases, notifications, drafts, firmware, the
+#   2. Clears the app's storage through the test harness: cases, notifications, drafts, firmware, the
 #      exploited index and settings, which is what an uninstall clears. The installation itself stays, so the
 #      MCP tools switch an admin turned on stays on.
 #      With --reinstall it uninstalls CRA Desk instead (the true fresh-install test); the MCP tools are then off
@@ -23,6 +24,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/.."
 site() { "$HERE/site.sh" "$@"; }
+ENV="${CRA_FORGE_ENV:-$(cat "$HERE/../.secrets/forge-env" 2>/dev/null || echo development)}"
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 
@@ -62,11 +64,11 @@ fi
 echo "CRA: $cra · CRA2: $cra2 · schema CRAD: $([[ -n "$schema_id" ]] && echo "ours (id $schema_id)" || echo absent)"
 
 if [[ "$reinstall" == 1 ]]; then
-  say "2. Uninstalling CRA Desk (development)"
-  "$HERE/forge.sh" uninstall -e development -s @SITE -p jira --non-interactive 2>&1 | tail -2 || true
+  say "2. Uninstalling CRA Desk ($ENV)"
+  "$HERE/forge.sh" uninstall -e "$ENV" -s @SITE -p jira --non-interactive 2>&1 | tail -2 || true
 else
   say "2. Clearing CRA Desk's storage (the installation and its MCP tools switch stay)"
-  [[ -s .secrets/url-test-harness && -s .secrets/harness.key ]] || die "the development harness is not set up (README, Develop); run with --reinstall instead"
+  [[ -s .secrets/url-test-harness && -s .secrets/harness.key ]] || die "the test harness is not set up (README, Develop); run with --reinstall instead"
   total=0
   for round in $(seq 1 20); do
     r="$("$HERE/harness.sh" wipe-storage '{"confirm":"wipe"}')"
@@ -97,7 +99,7 @@ echo "deleted"
 if [[ "$reinstall" == 1 ]]; then
   say "4. Installing CRA Desk again"
   "$HERE/forge-install.sh" 2>&1 | tail -2
-  out="$("$HERE/forge.sh" webtrigger create -f test-harness -e development -s @SITE -p jira --non-interactive 2>&1)"
+  out="$("$HERE/forge.sh" webtrigger create -f test-harness -e "$ENV" -s @SITE -p jira --non-interactive 2>&1)"
   url="$(printf '%s\n' "$out" | grep -oE 'https://[A-Za-z0-9./_-]+' | grep -v '<site>' | grep -vi 'atlassian.com' | tail -1 || true)"
   [[ -n "$url" ]] || die "could not create the test-harness web trigger URL"
   mkdir -p .secrets && (umask 077; printf '%s' "$url" > .secrets/url-test-harness)

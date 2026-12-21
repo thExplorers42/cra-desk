@@ -2,10 +2,12 @@
 // page, the case panel, the CRA overview and Rovo call, so the golden journey can be tested end to
 // end on a real site without a browser.
 //
-// It is inert unless the CRA_HARNESS_KEY environment variable is set, which is only ever done in the
-// development environment (forge variables set --encrypt -e development CRA_HARNESS_KEY ...), and
-// the caller sends the same key in the x-cra-harness header. Production installs never have the
-// variable, so there the web trigger answers 404 to everyone.
+// It is inert unless the CRA_HARNESS_KEY environment variable is set (forge variables set --encrypt) and
+// the caller sends the same key in the x-cra-harness header; otherwise it answers 404 to everyone. A web
+// trigger also has no URL until the developer creates one with the Forge CLI for one installation. The key
+// is set in development. It was set in production only while our own demo site ran the production build for
+// the demo film; a variable covers every installation of its environment, so it is unset in production
+// (and production redeployed) before judging. See BLOCKERS.md.
 import { timingSafeEqual, randomUUID } from 'node:crypto';
 import { __requestAtlassianAsApp } from '@forge/api';
 import { adminStatus, saveOrganisation, startAdminJob, previewGate } from './admin.js';

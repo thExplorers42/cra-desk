@@ -1,0 +1,113 @@
+# Production walk, 21 Dec 2026, 13:32 to 14:05 UTC: CRA Desk production 2.5.0 on the shared demo site
+# Why: the manifest's report-created trigger uses ignoreSelf, which drops events the app causes itself.
+# Development hooks and REST-driven tests can hide that, so every path where CRA Desk creates or changes
+# a work item was walked by hand in the browser, on the PRODUCTION installation, and the triggers checked.
+# The site had only the production installation (forge install list: production, Up-to-date).
+# Text is masked: no site host, names or email addresses.
+
+## Steps (by hand in the browser unless marked "script")
+1. Settings › Marketplace apps › CRA Desk: "Set up CRA Desk" (keys CRA, CRA2), then "Load demo product line".
+   CRA Desk created CRA-1 to CRA-5 itself (creator account type "app"). No "report" log line for them:
+   report-created skips the app's own work items, which is what it is for (it handles customers' reports).
+2. script: scripts/demo-customers.mjs report raised CRA-6 for demo customer 1 (raiseOnBehalfOf, as in the film).
+   Its creator is a person's account, so report-created processed it: "suggested as evidence for CRA-5".
+3. CRA-6 › CRA case: "Link as evidence" → "Linked as evidence".
+4. CRA-5 › CRA case: "Review and confirm suggestions" → "Record these decisions" → "Affected.";
+   "Plan the fix" → "Plan fix in CRA2" (Branch Router 3.1) → "Create task in CRA2" → CRA2-1 and version Branch Router 3.1;
+   "Record awareness of exploitation" → "Record awareness and start the clocks" → "Early warning due".
+5. Rovo chat with "CRA Desk analyst": asked for the Branch Router notification drafts on CVE-2026-52910, then "Save them."
+   and confirmed in Rovo. Calls: get-case, draft-srp-fields, save-field-draft x3 (log lines below).
+6. CRA-1 › CRA case: "Review and confirm suggestions" (not affected, vulnerable code not present, for each version)
+   → "Record these decisions" → "Close case" → "Close case". Jira status Done, resolution Done, CRA status Closed.
+   CRA Desk declares no trigger for status changes, so ignoreSelf cannot drop anything here.
+7. Jira › CRA2 › Releases › Branch Router 3.1: Unreleased › Release › "Ignore unresolved work items" › Release.
+   A person released it, and fix-released (no ignoreSelf filter) processed it: "final report clock started".
+   CRA Desk never releases a version itself.
+8. script: apps/tools/mcp-enable "CRA Desk" → "CRA Desk: MCP tools Enabled". The MCP client lists six tools with
+   their production names: check-exposure, release-gate, list-deadlines, get-case, find-cases, draft-srp-fields.
+   Two release-gate calls (transcript: mcp-release-gate-transcript-2026-12-21.txt).
+9. script: scripts/demo-reset.sh --yes (keeps the installation) at 13:59 to 14:01 → the film's starting state.
+
+## Result
+No path is lost to ignoreSelf. The app's own changes (cases, evidence links, decisions, awareness, fix task and
+version, drafts, closing a case) need no trigger: each action writes its result directly. The two events that a
+trigger must process come from people (a customer's report, a release in Jira), and both were processed.
+
+## Forge LLM use in one judge run: 0 calls
+CRA Desk calls no Forge LLM (no @forge/llm dependency or LLM module in the manifest), so the shared Forge LLM cap
+does not apply and there is no billing step. JUDGE-INSTALL step 5 has five Rovo chat turns (four prompts and
+"Save them."). Rovo runs those with its own model on the judge's site; they are not Forge LLM calls. The MCP
+prompts in step 6 run on the judge's own AI client.
+
+## forge logs -e production (13:38 to 13:58 UTC; harness lines are the test harness wiping storage before step 1)
+INFO    2026-12-21T13:38:57.198Z bf6ccdec-bd55-489e-b0c0-67f8d0d46e7b harness status: ok (896 ms)
+INFO    2026-12-21T13:39:03.056Z 57362de5-3764-4ea3-9f0d-38dc3c4eb0a1 harness wipe-storage: ok (387 ms)
+INFO    2026-12-21T13:39:05.340Z 72d1b7c6-bac6-458e-8d2d-9aa46858e341 harness status: ok (106 ms)
+INFO    2026-12-21T13:39:53.765Z 4810cdd5-0332-4a53-b60e-47ecdd445b93 job setup-mxxbnoep started
+INFO    2026-12-21T13:40:17.651Z 4810cdd5-0332-4a53-b60e-47ecdd445b93 job setup-mxxbnoep done
+INFO    2026-12-21T13:40:27.914Z 9ddc9dfb-42f8-4cbb-92e6-ee7ce0b70b01 job demo-mxxbog03 started
+INFO    2026-12-21T13:40:49.763Z 9ddc9dfb-42f8-4cbb-92e6-ee7ce0b70b01 CRA Desk check (after demo load): 1896 exploited, 178 since 2026-09-11, cases created CRA-1,CRA-2,CRA-3,CRA-4,CRA-5, updated none, errors 0
+INFO    2026-12-21T13:40:49.797Z 9ddc9dfb-42f8-4cbb-92e6-ee7ce0b70b01 job demo-mxxbog03 done
+INFO    2026-12-21T13:41:11.610Z e7964ddd-59c8-4d21-970a-85cde9ebb9d4 harness overview: ok (357 ms)
+INFO    2026-12-21T13:41:38.515Z f13dd026-6ba7-4a31-97cd-5bb7a5611c07 report CRA-6: suggested as evidence for CRA-5 (strong: mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation ("exploited", "rooted", "compromised"))
+INFO    2026-12-21T13:44:15.989Z 0c6ecf51-654c-4d72-9233-1f5fd1be4edd harness panel getCase: ok (547 ms)
+INFO    2026-12-21T13:47:34.387Z bf880557-630d-4d3a-9e7a-dd3a99762097 get-case CRA-5: Reporting · early warning due
+INFO    2026-12-21T13:47:34.388Z bf880557-630d-4d3a-9e7a-dd3a99762097 action get-case: ok (caller from principal, access: cases, edit, firmware, 822 ms)
+INFO    2026-12-21T13:47:38.250Z 6c0f9173-c956-4397-862e-4610428139e7 draft-srp-fields CRA-5 Branch Router ew: 0 missing
+INFO    2026-12-21T13:47:38.251Z 6c0f9173-c956-4397-862e-4610428139e7 action draft-srp-fields: ok (caller from principal, access: cases, edit, firmware, 857 ms)
+INFO    2026-12-21T13:49:02.576Z 3a8ba2ed-5de5-49af-b07e-9e01bb852dad save-field-draft CRA-5 Branch Router field v21: saved (518 chars)
+INFO    2026-12-21T13:49:02.577Z 3a8ba2ed-5de5-49af-b07e-9e01bb852dad action save-field-draft: ok (caller from principal, access: cases, edit, firmware, 1381 ms)
+INFO    2026-12-21T13:49:03.724Z 6dd14b09-ffd5-4e4b-92f7-74d0e255f470 save-field-draft CRA-5 Branch Router field v24: saved (201 chars)
+INFO    2026-12-21T13:49:03.725Z 6dd14b09-ffd5-4e4b-92f7-74d0e255f470 action save-field-draft: ok (caller from principal, access: cases, edit, firmware, 860 ms)
+INFO    2026-12-21T13:49:04.896Z d4d3feea-b7c0-450b-ab1a-1d8cfd7f9abc save-field-draft CRA-5 Branch Router field v25: saved (301 chars)
+INFO    2026-12-21T13:49:04.897Z d4d3feea-b7c0-450b-ab1a-1d8cfd7f9abc action save-field-draft: ok (caller from principal, access: cases, edit, firmware, 935 ms)
+INFO    2026-12-21T13:54:31.922Z 0c6596c3-2dd5-4f86-aa40-e114b8e6b9e6 version released Branch Router 3.1: CRA-5 (Branch Router), final report clock started; Branch Router 3.1 is now on the market
+INFO    2026-12-21T13:58:13.759Z 8b0ea407-fdcd-401c-984a-d0aa1a2d9146 release-gate Branch Router 3.1 (from the SBOM provided): PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T13:58:13.816Z 8b0ea407-fdcd-401c-984a-d0aa1a2d9146 action release-gate: ok (caller from principal, access: cases, edit, firmware, 719 ms)
+INFO    2026-12-21T13:58:15.918Z 7f817e33-4864-4fe8-bc5c-8acce3c720ef release-gate Branch Router 3.0: FAIL, 3 findings, 2 to review, 84 not checked
+INFO    2026-12-21T13:58:15.919Z 7f817e33-4864-4fe8-bc5c-8acce3c720ef action release-gate: ok (caller from principal, access: cases, edit, firmware, 367 ms)
+
+## Jira REST after steps 1 to 8 (creator account type: app = CRA Desk, atlassian = a person)
+{"key":"CRA-1","status":"Done","resolution":"Done","craStatus":"Closed","nextDeadline":null,"links":[],"fixVersions":[],"creator":"app"}
+{"key":"CRA-2","status":"Open","resolution":null,"craStatus":"Needs assessment","nextDeadline":null,"links":[],"fixVersions":[],"creator":"app"}
+{"key":"CRA-3","status":"Open","resolution":null,"craStatus":"Needs assessment","nextDeadline":null,"links":[],"fixVersions":[],"creator":"app"}
+{"key":"CRA-4","status":"Open","resolution":null,"craStatus":"Needs assessment","nextDeadline":null,"links":[],"fixVersions":[],"creator":"app"}
+{"key":"CRA-5","status":"Open","resolution":null,"craStatus":"Reporting · early warning due","nextDeadline":"2026-12-22T08:43:00.000-0500","links":["CRA-6","CRA2-1"],"fixVersions":[],"creator":"app"}
+{"key":"CRA-6","status":"Open","resolution":null,"craStatus":null,"nextDeadline":null,"links":["CRA-5"],"fixVersions":[],"creator":"atlassian"}
+{"key":"CRA2-1","status":"Backlog","resolution":null,"craStatus":null,"nextDeadline":null,"links":["CRA-5"],"fixVersions":[{"name":"Branch Router 3.1","released":true}],"creator":"app"}
+
+## scripts/demo-reset.sh --yes, 13:59 to 14:01 UTC
+
+== 1. Checking that CRA, CRA2 and CRAD belong to CRA Desk
+CRA: ours · CRA2: ours · schema CRAD: ours (id 31)
+
+== 2. Clearing CRA Desk's storage (the installation and its MCP tools switch stay)
+deleted 29 stored keys
+
+== 3. Deleting the CRAD schema and the CRA and CRA2 projects
+deleted
+
+== Waiting for the job queue (new installs need a minute or two)
+queue ready
+
+== Set up: projects CRA and CRA2, request type, Assets schema
+{"state":"done","error":null,"summary":"Setup complete. JSM gives every new service project two SLAs, \"Time to first response\" and \"Time to resolution\". They are not CRA deadlines: CRA Desk's clocks are in the case panel, the CRA next deadline field and the CRA overview. If the SLAs distract, remove them in the service project under Space settings › SLAs."}
+
+== Load demo product line and run the first check
+{"state":"done","error":null,"summary":"5 cases opened, 0 updated, 0 unchanged. 178 exploited CVEs added since 2026-09-11 were checked against 7 firmware versions."}
+
+== Result
+{"setupDone":true,"demoLoaded":true,"service":"CRA","firmware":"CRA2","firmwareVersions":7}
+{"cases":[{"key":"CRA-5","state":"needs_assessment","title":"CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected"},{"key":"CRA-4","state":"needs_assessment","title":"CVE-2026-46300 · Linux kernel · suggested not affected (vulnerable code not in execute path)"},{"key":"CRA-3","state":"needs_assessment","title":"CVE-2025-39682 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-2","state":"needs_assessment","title":"CVE-2025-39964 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-1","state":"needs_assessment","title":"CVE-2026-53266 · Linux kernel · suggested not affected (vulnerable code not present)"}]}
+
+Done. By hand, before recording:
+  - nothing for the MCP tools: the installation was kept, so the switch is as an admin left it
+  - open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3)
+
+## Jira REST after the reset: the film's starting state
+{"key":"CRA-1","summary":"CVE-2026-53266 · Linux kernel · suggested not affected (vulnerable code not present)","status":"Open","craStatus":"Needs assessment","nextDeadline":null,"links":0}
+{"key":"CRA-2","summary":"CVE-2025-39964 · Linux kernel · suggested not affected (vulnerable code not present)","status":"Open","craStatus":"Needs assessment","nextDeadline":null,"links":0}
+{"key":"CRA-3","summary":"CVE-2025-39682 · Linux kernel · suggested not affected (vulnerable code not present)","status":"Open","craStatus":"Needs assessment","nextDeadline":null,"links":0}
+{"key":"CRA-4","summary":"CVE-2026-46300 · Linux kernel · suggested not affected (vulnerable code not in execute path)","status":"Open","craStatus":"Needs assessment","nextDeadline":null,"links":0}
+{"key":"CRA-5","summary":"CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected","status":"Open","craStatus":"Needs assessment","nextDeadline":null,"links":0}
+(CRA2 has no work items after the reset.)

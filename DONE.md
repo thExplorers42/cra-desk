@@ -6,8 +6,8 @@ CRA Desk is built, deployed and verified on the demo site, including a pass over
 
 | Item | State | Proof |
 |---|---|---|
-| A fresh install runs the golden journey without errors | **Done** | `submission/proof/golden-journey-2026-12-21.txt`: all 10 steps PASS in 46 s on the fresh install. `submission/proof/forge-logs-golden-journey-2026-12-21.txt` has no errors or warnings. The fresh install itself is `submission/proof/demo-reset-2026-12-21.txt`. After the faster reset that keeps the installation (`demo-reset-keep-install-2026-12-21.txt`): `golden-journey-2026-12-21-v5.19.txt`, 10/10 PASS in 52 s. On development 5.20.0: `golden-journey-2026-12-21-v5.20.txt`, 10/10 PASS in 50 s. On the final code (development 5.27.0, production 2.4.0), with the access check enforced: `golden-journey-2026-12-21-v5.27.txt`, 10/10 PASS in 63 s, with 0 errors in `forge-logs-golden-journey-2026-12-21-v5.27.txt`. A fresh install on a second site is still to do (BLOCKERS.md 4). |
-| `forge lint` clean | **Done** | "No issues found" on the final code (21 Dec 2026, 08:27 UTC, before the development 5.27.0 and production 2.4.0 deploys). |
+| A fresh install runs the golden journey without errors | **Done** | `submission/proof/golden-journey-2026-12-21.txt`: all 10 steps PASS in 46 s on the fresh install. `submission/proof/forge-logs-golden-journey-2026-12-21.txt` has no errors or warnings. The fresh install itself is `submission/proof/demo-reset-2026-12-21.txt`. After the faster reset that keeps the installation (`demo-reset-keep-install-2026-12-21.txt`): `golden-journey-2026-12-21-v5.19.txt`, 10/10 PASS in 52 s. On development 5.20.0: `golden-journey-2026-12-21-v5.20.txt`, 10/10 PASS in 50 s. On the final code (development 5.27.0, which production 2.5.0 runs with one comment changed), with the access check enforced: `golden-journey-2026-12-21-v5.27.txt`, 10/10 PASS in 63 s, with 0 errors in `forge-logs-golden-journey-2026-12-21-v5.27.txt`. On the production installation the whole path was walked by hand in the browser (`production-walk-2026-12-21.txt`). A fresh install on a second site is still to do (BLOCKERS.md 4). |
+| `forge lint` clean | **Done** | "No issues found" on the final code (21 Dec 2026, 08:27 UTC, before the development 5.27.0 and production deploys, and again at 14:08 UTC). |
 | Every bonus target demonstrably works | **Done, with real clients** | **MCP:** a real MCP client signed in with OAuth 2.1 called all six tools through `https://mcp.atlassian.com/forge/8b82e05d-…` (07:00–07:06 UTC, and again at 08:31 and 08:39 after resets), including `release-gate` with a full 17 KB SBOM: `submission/proof/forge-logs-mcp-client-2026-12-21.txt`, `mcp-client-answers-2026-12-21.json`, `mcp-release-gate-transcript-2026-12-21.txt`. **Agents:** a real Rovo chat with the CRA Desk analyst explained CRA-5 with sources and saved three drafts after Rovo's confirmation card: `submission/proof/rovo-chat-2026-12-21.md`. Every call arrived with the person in `context.principal` and passed the access check. |
 | UI pass complete | **Done, in the real Jira as well** | A real-browser pass in the signed-in Safari window (05:40–06:12 UTC; see "Real-browser pass" below) found and fixed three things: the admin page was not listed in Jira settings, the awareness dialog offered a product whose clocks already ran, and the date pickers followed the browser's US format. Before that, the UI Kit components and wording were reviewed. The render smoke test clicks every button (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case, 6 on the admin page), from fixtures captured from the real backend, with no console errors. Every screen and dialog (31) was also drawn locally with the real Atlaskit components from that real resolver output and looked over: that found and fixed truncated state labels, names broken letter by letter in narrow columns, stretched lozenges and buttons, a raw timestamp in the history, a sample date in an empty date field, a repeated page title, a plan-fix dialog that suggested the wrong firmware and kernel, and a waiting final report whose "Record it when it is" sat next to the wrong Record button. `node scripts/preview/site-shots.mjs` takes the same screens from a signed-in Chrome profile. |
 | Submission kit drafted | **Done** | `README.md` (with a user-flow diagram under the pitch and an architecture diagram in "How it works") and, in `submission/`: `JUDGE-INSTALL.md`, `DEVPOST.md` (the same diagrams, and an agent sequence diagram), `DEMO-SCRIPT.md`, `ARCHITECTURE.md`, `architecture.svg`/`.png`, `diagrams/` (Mermaid sources with SVG and PNG copies), `skills/cra-desk-release-gate/SKILL.md`, `gallery/` (seven captioned images: six cropped real frames and a real MCP run) and `proof/`. Every Mermaid block renders with mermaid-cli 12.2 without errors. |
@@ -98,7 +98,7 @@ Before and after screenshots are in `.dev/browser/` (`before-*.png`, `after-*.pn
 | P2-10 Reframing line under the README title | **Done** | "The list starts the investigation; you start the clock." |
 | P2-11 Stale counts | **Done** | 90 tests everywhere; the 156 (research run) and 178 (demo window) counts are labelled; the unbuilt "Replay demo signal" is gone from JUDGING-PLAN.md. |
 | P2-12 Stopwatch "before" number | Skipped | Not measured, so not claimed. |
-| P2-13 Harness web trigger in production | Kept | It answers 404 without its key, and production has no variables (DECISIONS.md). |
+| P2-13 Harness web trigger in production | Kept | It answers 404 without its key (DECISIONS.md). Production carries the key for the film's resets until BLOCKERS.md 5 removes it. |
 | Also | **Done** | Agent and MCP answers now follow the caller's Jira permissions (DECISIONS.md); a JSM customer and a call without a person are refused (`submission/proof/access-check-2026-12-21.txt`). |
 
 Commands run in this pass (UTC):
@@ -115,16 +115,45 @@ Commands run in this pass (UTC):
 | 08:29 | `scripts/demo-reset.sh --yes` | Five cases with the documented keys (CRA-1 is CVE-2026-53266, CRA-5 is CVE-2026-52910). |
 | 08:31 | MCP client: find-cases, release-gate (full SBOM), release-gate (3.0) | 5 cases; PASS; FAIL with three CVEs. The MCP setting survived the reset. |
 | 08:32–08:33 | `scripts/golden-journey.sh` | 10/10 PASS in 63 s, no errors or warnings. |
-| about 08:35 | `scripts/forge.sh deploy -e production` | Production 2.4.0, the same code as development 5.27.0. No variables in production. |
+| about 08:35 | `scripts/forge.sh deploy -e production` | Production 2.4.0, the same code as development 5.27.0. No variables in production then. |
 | 08:36 | `scripts/demo-reset.sh --yes` | Back to the film's starting state. The first check: lists to fifth case in under 7 s (`demo-load-steps-2026-12-21.txt`). |
 | 08:38–08:39 | Browser captures of the fresh Exposure tabs; the MCP transcript for gallery image 7 | Clean frames; PASS and FAIL. |
 
+## Production walk and the `ignoreSelf` check (21 Dec 2026, 13:32–14:05 UTC)
+
+The SHARED-BRIEF warned that a trigger with `ignoreSelf: true` drops events the app causes itself, and that only a hand walk of the production install shows it. CRA Desk's `report-created` trigger uses it. The demo site already ran the production installation (the coordinator switched it at 11:16 UTC), so every path where CRA Desk creates or changes a work item was walked there by hand in the browser. Proof: `submission/proof/production-walk-2026-12-21.txt` (steps, `forge logs`, Jira REST before and after).
+
+| Path | Who causes the event | Trigger involved | Result on production |
+|---|---|---|---|
+| Set up, then Load demo product line (admin page, by hand) | CRA Desk creates CRA-1 to CRA-5 | `report-created` skips them, as intended: it handles customers' reports, not cases | Five cases with the documented keys; nothing needed the trigger |
+| A customer's report (CRA-6) | A person (raised on behalf of demo customer 1, as in the film) | `report-created` | Processed: "suggested as evidence for CRA-5" |
+| Link as evidence, Record these decisions, Record awareness, Plan fix (CRA2-1 and version Branch Router 3.1) | CRA Desk | None: each action writes its result directly | All worked; clocks started; CRA2-1 created |
+| Rovo drafts (get-case, draft-srp-fields, save-field-draft x3) | CRA Desk, for the person in Rovo | None | Saved, each call "caller from principal" |
+| Close case on CRA-1 (a status move) | CRA Desk | None: CRA Desk has no trigger for status changes | Done, resolution Done, CRA status Closed |
+| Release Branch Router 3.1 in Jira | A person | `fix-released` (no `ignoreSelf` filter) | Processed: "final report clock started" |
+
+- **Result:** no path is lost to `ignoreSelf`; no code change was needed (DECISIONS.md).
+- **MCP on production:** `apps/tools/mcp-enable "CRA Desk"` reported "MCP tools Enabled" (13:57 UTC). The MCP client lists the six tools with production names, and the release gate gave the same PASS and FAIL as on development. Gallery image 7 and its transcript are now this production run.
+- **Forge LLM quota:** CRA Desk makes no Forge LLM calls (no `@forge/llm`, no LLM module), so one judge run makes 0 and there is no billing step. JUDGE-INSTALL's Rovo section has five chat turns; Rovo runs them with its own model, outside the app's Forge LLM quota.
+- **To make the reset work on production** without uninstalling (which would turn the MCP switch off), the test-harness key was set in production and production deployed as 2.5.0 (13:33 UTC). The scripts now follow `.secrets/forge-env` (now `production`). The key must be removed once the film is final: BLOCKERS.md 5.
+- **Left in the film's starting state:** `scripts/demo-reset.sh --yes` at 13:59–14:01 UTC; Jira REST then showed CRA-1 to CRA-5 open, "Needs assessment", no deadline, no links, and no CRA2 work items. The CRA case button is on CRA-5, unclicked.
+
+| When (UTC) | Command | Result |
+|---|---|---|
+| 13:32 | `scripts/forge.sh variables set -e production --encrypt CRA_HARNESS_KEY`, then deploy production | 2.5.0 |
+| 13:38–13:39 | `forge webtrigger create` (production), `scripts/harness.sh status`, `wipe-storage` | Harness answers on production; 29 keys deleted |
+| 13:39–14:00 | The hand walk above, in the shared browser | Every step worked |
+| 13:57 | `apps/tools/mcp-enable "CRA Desk"`; MCP client `list` and two `release-gate` calls | Enabled; six tools; PASS, FAIL |
+| 13:59–14:01 | `scripts/demo-reset.sh --yes` | The film's starting state |
+| 14:08 | `npm test`, `scripts/forge.sh lint` | 90 pass; no issues |
+
 ## Current demo site state
 
-Fresh (reset at 08:36 UTC on 21 Dec), kept for the film:
+Fresh (reset at 14:01 UTC on 21 Dec, on the production installation), kept for the film:
 - CRA-1 to CRA-5 are open and need assessment, with the keys in JUDGE-INSTALL.md. No clock is running and CRA2 has no tasks.
 - The two demo customers exist in the CRA service desk. No customer report has been raised yet; the film raises it live.
-- The development app (5.27.0) is installed and its MCP tools are enabled. `scripts/demo-reset.sh` keeps the installation, so they stay enabled; do not run `--reinstall`.
+- The production app (2.5.0) is installed and its MCP tools are enabled. `scripts/demo-reset.sh` keeps the installation, so they stay enabled; do not run `--reinstall`.
+- Production has the test-harness key, which the reset needs, until BLOCKERS.md 5 removes it after the film.
 - JSM's default SLAs are still on the CRA project; remove them before recording if wanted (DEMO-SCRIPT runbook, step 4).
 
 ## Human steps left (in order)
@@ -134,7 +163,7 @@ Fresh (reset at 08:36 UTC on 21 Dec), kept for the film:
    - choose the voice and music, edit to under 3:00, and write `AUDIT.md` with the disclosures;
    - do the stranger test;
    - upload to YouTube (public or unlisted), using the upload description in DEMO-SCRIPT.md.
-3. **Share the installation link.** In the developer console (Forge app CRA Desk, then Distribution), enable sharing and copy the link into `submission/JUDGE-INSTALL.md` and `submission/DEVPOST.md`. Production 2.4.0 is deployed with the final code. After any later code change, run `scripts/forge.sh deploy -e production --non-interactive` again.
+3. **Share the installation link.** In the developer console (Forge app CRA Desk, then Distribution), enable sharing and copy the link into `submission/JUDGE-INSTALL.md` and `submission/DEVPOST.md`. Production 2.5.0 is deployed with the final code; first remove the test-harness key from production (BLOCKERS.md 5). After any later code change, run `scripts/forge.sh deploy -e production --non-interactive` again.
 4. **A clean install on a second site** with that link, walking `submission/JUDGE-INSTALL.md` word for word (BLOCKERS.md 4).
 5. **Repository.** If the repo is to be public: create the remote and push, choose a licence for the code (the two agent skills are already MIT), and link it in DEVPOST.md. Earlier commits contain this Mac's local paths in the scripts; the current tree does not.
 6. **Devpost form:**

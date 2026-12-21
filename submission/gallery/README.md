@@ -2,7 +2,7 @@
 
 Upload these to the Devpost image gallery in this order, with the captions below. Devpost suggests a 3:2 ratio; each image is at most 0.5 MB.
 
-The six product images are real frames of the demo site, taken on 21 Dec 2026: images 3 to 6 on development 5.26.0, images 1 and 2 on 5.27.0 (the same code as production 2.4.0; the two differ only in the order in which same-day cases open). They are cropped to the app: no account name or avatar, no other apps' spaces in the sidebar, no JSM SLA panel, no cookie banner. The last image is a real terminal run, typeset for legibility.
+The six product images are real frames of the demo site, taken on 21 Dec 2026: images 3 to 6 on development 5.26.0, images 1 and 2 on 5.27.0, the code production 2.5.0 runs (5.26.0 and 5.27.0 differ only in the order in which same-day cases open). They are cropped to the app: no account name or avatar, no other apps' spaces in the sidebar, no JSM SLA panel, no cookie banner. The last image is a real terminal run, typeset for legibility.
 
 | File | Caption | State of the site |
 |---|---|---|
@@ -12,9 +12,9 @@ The six product images are real frames of the demo site, taken on 21 Dec 2026: i
 | `04-rovo-confirm.png` | Asked to save its drafts, the agent waits for Rovo's own confirmation card. Nothing is saved until the person confirms. | Same. |
 | `05-notifications.png` | One notification per product. The early warning and the notification run from the awareness time a person recorded; the final report waits for the fix. | Same. |
 | `06-overview.png` | The CRA overview in the service project: what is due next, what is waiting, and every exposure case with the shipped firmware it affects. | Same. |
-| `07-mcp-release-gate.png` | Over MCP, a build engineer's agent asks before a release. Branch Router 3.1's full SBOM passes; 3.0 fails on three exploited kernel CVEs, each with its fixed version. | Real MCP client run, 08:39 UTC. |
+| `07-mcp-release-gate.png` | Over MCP, a build engineer's agent asks before a release. Branch Router 3.1's full SBOM passes; 3.0 fails on three exploited kernel CVEs, each with its fixed version. | Real MCP client run on the production installation, 13:58 UTC. |
 
 Notes:
-- Image 7 shows the development installation, where Forge MCP adds the suffix `_development` to tool names. A production install shows `release-gate`. The text in the image is the unchanged transcript in `submission/proof/mcp-release-gate-transcript-2026-12-21.txt`, and `forge logs` for both calls is at its end.
+- Image 7 shows the production installation, so the tool is `release-gate`, as a judge sees it (on a development installation Forge MCP adds the suffix `_development`; the same calls there at 08:39 UTC gave identical answers). The text in the image is the unchanged transcript in `submission/proof/mcp-release-gate-transcript-2026-12-21.txt`, and `forge logs` for both calls is at its end.
 - Images 3 to 6 show the state after `scripts/golden-journey.sh --stop-after 5` and a real Rovo chat. Images 1 and 2 were taken after `scripts/demo-reset.sh`, which is the state the demo film starts from.
 - The diagrams for the story are in `submission/diagrams/` (`user-flow.png`, `architecture.png`, `agent-drafts.png`).

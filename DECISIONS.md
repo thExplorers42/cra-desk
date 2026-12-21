@@ -159,7 +159,7 @@ Each entry: date, decision, why, alternatives rejected.
   - There is no browser session for the agent, and the golden journey still has to be tested on the real site.
   - The harness calls the same backend functions as the admin page, panel, overview and Rovo.
 - **Safety:**
-  - It answers 404 unless `CRA_HARNESS_KEY` (32 or more characters, encrypted) is set. It is set only in the development environment.
+  - It answers 404 unless `CRA_HARNESS_KEY` (32 or more characters, encrypted) is set. It is set in the development environment (and, for the film day only, in production: see "Production carries the harness key during filming").
   - The caller must send the same key in a header (timing-safe compare).
   - Production never gets the variable.
 
@@ -279,4 +279,19 @@ Each entry: date, decision, why, alternatives rejected.
 - **Why:** code presence is the part no other tool does, and the review found it arrived too late (1:10), after the twist had passed.
 
 ### 2026-12-21: The test harness web trigger stays in the production manifest
-- **Why:** Forge has one manifest for all environments; leaving the module out of production needs a build step that makes production differ from what was tested, the day before the deadline. The harness answers 404 unless its key is set, and production has no variables. ARCHITECTURE.md says so.
+- **Why:** Forge has one manifest for all environments; leaving the module out of production needs a build step that makes production differ from what was tested, the day before the deadline. The harness answers 404 unless its key is set, and production has no variables. ARCHITECTURE.md says so. (Updated at 14:10 UTC: production carries the key for the film's resets until BLOCKERS.md 5 removes it; see the entry below.)
+
+### 2026-12-21: `ignoreSelf` stays on `report-created`; no code change after the production walk
+- **Question (SHARED-BRIEF update):** a trigger with `ignoreSelf: true` drops events the app causes itself. Does CRA Desk lose any path on production?
+- **Answer, from a hand walk of the production installation (13:32–14:05 UTC, `submission/proof/production-walk-2026-12-21.txt`):** no.
+  - `report-created` exists to read a customer's report and suggest the case it may be evidence for. The work items CRA Desk creates itself (exposure cases, CRA2 fix tasks) must not be read as reports, so skipping them is the point of the filter. Without it, each new case would be matched against the open cases, and against itself.
+  - Every change CRA Desk makes (cases, evidence links, decisions, awareness and its clocks, the fix task and version, drafts, closing a case) writes its result in the same call. None waits for a trigger.
+  - CRA Desk has no trigger for status changes, so moving a case to Done cannot be dropped.
+  - `fix-released` has no `ignoreSelf` filter, and CRA Desk never releases a version itself: a person does, in Jira, and that event was processed.
+- **Rejected:** removing `ignoreSelf` "to be safe". The trigger would then read every case the nightly check opens as if it were a report.
+
+### 2026-12-21: Production carries the harness key during filming
+- **Why:** since 11:16 UTC the demo site runs the production installation, as a judge gets it. Resetting it without the harness means uninstalling, which turns the admin's MCP tools switch off and needs set-up in the browser again, between film takes.
+- **What:** `CRA_HARNESS_KEY` set in production (encrypted, from `.secrets/harness.key`) and production deployed as 2.5.0; a production web trigger URL created for the demo site's installation only. `scripts/forge-install.sh`, `scripts/demo-reset.sh` and the harness scripts use the environment in `.secrets/forge-env` (now `production`), or `CRA_FORGE_ENV`.
+- **Risk and limit:** a variable covers every installation of its environment. The harness still needs a URL, which only the developer can create with the Forge CLI, and the secret key, so no one else can reach it. It is still more than production should carry, so it is removed once the film is final: BLOCKERS.md 5 (unset, redeploy, check for 404).
+- **Rejected:** a code change that limits the harness to one site, the day before the deadline, with a film recording on the same build.

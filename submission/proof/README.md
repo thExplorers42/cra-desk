@@ -1,6 +1,6 @@
 # Proof files
 
-All runs were on the shared demo site, development environment, on 21 Dec 2026. Site host and e-mail addresses are masked.
+All runs were on the shared demo site on 21 Dec 2026: on the development installation until 11:16 UTC, on the production installation after that (`production-walk-2026-12-21.txt`, `mcp-release-gate-transcript-2026-12-21.txt`). Site host and e-mail addresses are masked.
 
 | File | What it shows |
 |---|---|
@@ -13,9 +13,10 @@ All runs were on the shared demo site, development environment, on 21 Dec 2026. 
 | `mcp-client-answers-2026-12-21.json` | The tool list and the full answers of those calls, as the MCP client received them (the SBOM argument is abbreviated). |
 | `access-check-2026-12-21.txt` | The access check refusing a JSM customer (no access to CRA or CRA2) and a call without an account, and allowing the admin, with the log lines. |
 | `golden-journey-2026-12-21-v5.20.txt`, `forge-logs-golden-journey-2026-12-21-v5.20.txt` | The journey on development 5.20.0: 10/10 PASS in 50 s, no errors or warnings. The logs show each agent and MCP action, the report trigger, the version-released trigger and the reminders. |
-| `golden-journey-2026-12-21-v5.27.txt`, `forge-logs-golden-journey-2026-12-21-v5.27.txt` | **The journey on the final code** (development 5.27.0; production 2.4.0 is the same code), with the access check enforced: 10/10 PASS in 63 s, no errors or warnings. |
+| `golden-journey-2026-12-21-v5.27.txt`, `forge-logs-golden-journey-2026-12-21-v5.27.txt` | **The journey on the final code** (development 5.27.0; production 2.5.0 differs only in a code comment), with the access check enforced: 10/10 PASS in 63 s, no errors or warnings. |
 | `rovo-chat-2026-12-21.md` | **A real Rovo chat** with the CRA Desk analyst on CRA-5: an explanation version by version with sources, then three notification fields drafted and saved after Rovo's own "Please review" card was confirmed. With the `forge logs` lines: every action came with the person in `context.principal` and passed the access check. |
-| `mcp-release-gate-transcript-2026-12-21.txt` | The terminal transcript behind gallery image 7: the release gate called over MCP with Branch Router 3.1's full SBOM (PASS) and for Branch Router 3.0 (FAIL), with the log lines. |
+| `mcp-release-gate-transcript-2026-12-21.txt` | The terminal transcript behind gallery image 7, on the **production installation** (13:58 UTC): the release gate called over MCP with Branch Router 3.1's full SBOM (PASS) and for Branch Router 3.0 (FAIL), with the log lines. |
+| `production-walk-2026-12-21.txt` | **The production installation walked by hand** in the browser (13:32–14:05 UTC), the check for the `ignoreSelf` trap: set-up and demo load, a customer's report processed by the report-created trigger, the panel steps, the Rovo drafts, closing a case, and a release in Jira processed by the fix-released trigger. With `forge logs`, Jira REST before and after, the reset to the film's starting state, and the Forge LLM count for a judge run (0). |
 | `demo-load-steps-2026-12-21.txt` | The demo-load job's own timed steps: the first check read the lists and opened the fifth case in under 7 seconds. |
 
 Tests: `cd app && npm test` gives 90 pass, 0 fail (engine, access rules, drafts, ADF and the UI render smoke test). `forge lint` reports no issues.

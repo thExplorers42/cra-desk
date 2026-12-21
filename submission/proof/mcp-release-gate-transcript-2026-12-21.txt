@@ -1,18 +1,22 @@
-# The terminal transcript behind submission/gallery/07-mcp-release-gate.png: 21 Dec 2026, 08:39 UTC, development 5.27.0.
+# The terminal transcript behind submission/gallery/07-mcp-release-gate.png: 21 Dec 2026, 13:58 UTC, production 2.5.0.
 # A real MCP client (apps/tools/mcp-client, signed in to the demo site with OAuth 2.1) calling the Forge MCP endpoint.
 # The image typesets this text unchanged. The SBOM is the OpenWrt 25.12.7 ramips/mt7621 CycloneDX SBOM (17 KB)
-# that the demo product line records as Branch Router 3.1. jq keeps the image short; the full answers are in
-# mcp-client-answers-2026-12-21.json. On a production install the tool is called release-gate, without the suffix.
+# that the demo product line records as Branch Router 3.1. jq keeps the image short; the full answers (from the
+# same calls on the development install at 08:39 UTC, where the tool is named release-gate_development and the
+# answers were identical) are in mcp-client-answers-2026-12-21.json.
+# The gate compares versions only. It flags CVE-2026-46300 on Branch Router 3.0 although case CRA-4 suggests
+# "not affected (vulnerable code not in execute path)": that suggestion comes from the build configuration, which
+# a person confirms on the case. For a release decision the gate stays on the safe side.
 
 $ MCP=https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c
 $ ARGS=$(jq -n --rawfile sbom openwrt-25.12.7-ramips-mt7621.bom.cdx.json '{sbom: $sbom, product: "Branch Router 3.1"}')
-$ node client.mjs $MCP call release-gate_development "$ARGS" | jq '.content[0].text | fromjson | {subject, result, summary}'
+$ node client.mjs $MCP call release-gate "$ARGS" | jq '.content[0].text | fromjson | {subject, result, summary}'
 {
   "subject": "Branch Router 3.1 (from the SBOM provided)",
   "result": "pass",
   "summary": "PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs (data as of 2026-12-21). 84 packages without a CPE were not checked. 29 exploited CVEs have no product data in NVD yet."
 }
-$ node client.mjs $MCP call release-gate_development '{"product": "Branch Router", "version": "3.0"}' | jq '.content[0].text | fromjson | {result, findings: [.findings[] | "\(.cveId) fixed in \(.fixedIn)"], review: [.review[].cveId]}'
+$ node client.mjs $MCP call release-gate '{"product": "Branch Router", "version": "3.0"}' | jq '.content[0].text | fromjson | {result, findings: [.findings[] | "\(.cveId) fixed in \(.fixedIn)"], review: [.review[].cveId]}'
 {
   "result": "fail",
   "findings": [
@@ -26,8 +30,8 @@ $ node client.mjs $MCP call release-gate_development '{"product": "Branch Router
   ]
 }
 
-# forge logs -e development for these two calls:
-INFO    2026-12-21T08:39:11.809Z 1df24948-0c90-4b1c-b703-56f43741447f release-gate Branch Router 3.1 (from the SBOM provided): PASS, 0 findings, 0 to review, 84 not checked
-INFO    2026-12-21T08:39:11.810Z 1df24948-0c90-4b1c-b703-56f43741447f action release-gate: ok (caller from principal, access: cases, edit, firmware, 637 ms)
-INFO    2026-12-21T08:39:13.445Z 51115335-681b-4b27-9907-0dc01c09262b release-gate Branch Router 3.0: FAIL, 3 findings, 2 to review, 84 not checked
-INFO    2026-12-21T08:39:13.446Z 51115335-681b-4b27-9907-0dc01c09262b action release-gate: ok (caller from principal, access: cases, edit, firmware, 273 ms)
+# forge logs -e production for these two calls:
+INFO    2026-12-21T13:58:13.759Z 8b0ea407-fdcd-401c-984a-d0aa1a2d9146 release-gate Branch Router 3.1 (from the SBOM provided): PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T13:58:13.816Z 8b0ea407-fdcd-401c-984a-d0aa1a2d9146 action release-gate: ok (caller from principal, access: cases, edit, firmware, 719 ms)
+INFO    2026-12-21T13:58:15.918Z 7f817e33-4864-4fe8-bc5c-8acce3c720ef release-gate Branch Router 3.0: FAIL, 3 findings, 2 to review, 84 not checked
+INFO    2026-12-21T13:58:15.919Z 7f817e33-4864-4fe8-bc5c-8acce3c720ef action release-gate: ok (caller from principal, access: cases, edit, firmware, 367 ms)

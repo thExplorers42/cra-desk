@@ -68,7 +68,7 @@ sequenceDiagram
   - Components without a CPE are counted, never silently passed.
   - ADF is validated by a structural check in the tests.
 - **Answers only what the person can already see.** Agent and MCP answers follow the caller's Jira permissions (step 8 above), and a refusal says which project access is missing.
-- **Data protection.** Egress is GET requests to four public hosts (`inScopeEUD: false`). No user or customer data leaves Atlassian, and storage is app storage only. The development harness answers 404 unless an encrypted key is set, which is done only in development (production has no app variables).
+- **Data protection.** Egress is GET requests to four public hosts (`inScopeEUD: false`). No user or customer data leaves Atlassian, and storage is app storage only. The test harness answers 404 unless an encrypted key is set and sent with each call. The key belongs in development only. On 21 Dec 2026 it was also set in production for one day, so our own demo site could be reset between film takes; it is removed before judging (BLOCKERS.md 5).
 
 ## Where things are
 
@@ -91,7 +91,7 @@ sequenceDiagram
 ## How it was verified
 
 - `npm test`: 90 tests. They cover the engine on real records, the access rules, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
-- `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install, and in 63 s on the final code (development 5.27.0, the same code as production 2.4.0), both on 21 Dec 2026.
+- `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install, and in 63 s on the final code (development 5.27.0; production 2.5.0 differs from it only in a code comment), both on 21 Dec 2026.
 - Real clients: a Rovo chat with the CRA Desk analyst (an explanation with sources, then three field drafts saved after Rovo's own confirmation card) and an MCP client signed in with OAuth 2.1 calling every tool, including the gate with a full SBOM. The `forge logs` lines are in submission/proof/.
 - `scripts/demo-reset.sh`: clear the app's storage, delete, setup and demo load, about 2 minutes, keeping the installation (and so the admin's MCP tools setting). `--reinstall` uninstalls and reinstalls instead, about 5 minutes. On a fresh install the check went from reading the lists to five open cases in 8 s.
 - `forge lint`: no issues. `forge logs` shows each action as `action <name>: ok (caller from principal, access: cases, edit, firmware, <ms>)`, or `action <name>: refused (caller from …, access: none)` when the person may not make the call.

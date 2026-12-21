@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Calls the development test harness (app/src/backend/harness.js) and prints its JSON answer.
+# Calls the test harness (app/src/backend/harness.js) and prints its JSON answer.
 # Usage: scripts/harness.sh <op> ['{"json":"fields"}']
 #   e.g. scripts/harness.sh status
 #        scripts/harness.sh job '{"type":"setup","accountId":"@ME"}'
 #        scripts/harness.sh panel '{"fn":"getCase","issueKey":"CRA-1"}'
 # "@ME" anywhere in the JSON becomes the account id of the API-token user (looked up once, never printed).
-# Needs .secrets/harness.key (same value as CRA_HARNESS_KEY in the development environment) and
+# Needs .secrets/harness.key (same value as CRA_HARNESS_KEY in the environment installed on the demo site) and
 # .secrets/url-test-harness (from: forge webtrigger create -f test-harness ...). Both are git-ignored.
 # Output is masked: the site host and e-mail addresses never reach the terminal.
 set -euo pipefail

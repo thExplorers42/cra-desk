@@ -57,7 +57,7 @@ Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/D
 | A customer reports compromised devices | New requests in the service project are matched to open cases (CVE named, product named, signs of exploitation) and suggested as evidence. | A person links or dismisses. |
 | The legal clock | After a person records awareness, it computes the Art 14 deadlines in calendar hours and the case's time zone. Actively exploited vulnerabilities get an early warning in 24 h, a notification in 72 h and a final report 14 days after the fix is available. Severe incidents get 24 h, 72 h, then one month after the notification. It sends reminders 6 h and 1 h before each deadline, and when it is overdue. "CRA status" and "CRA next deadline" fields feed queues and JQL. | Only a person records awareness. Being on a list does not start a clock. |
 | Filing on the SRP | Drafts every SRP field of each stage in the order of the SRP glossary, from the case's facts. The Rovo agent drafts the narrative fields (general information, severity, impact, user actions). Every field shows its source; agent drafts are labelled and can be edited or reverted. | A person submits on the SRP and records the reference. |
-| Shipping the fix | "Plan fix" creates a version and a task in the firmware project. Releasing that version in Jira records the fix as available and starts the final-report clock. The release gate checks a build's SBOM against every exploited CVE. | Engineering releases; anyone can run the gate. |
+| Shipping the fix | "Plan fix" creates a version and a task in the firmware project. Releasing that version in Jira records the fix as available and starts the final-report clock. The release gate checks a build's SBOM against every exploited CVE. It compares versions only, so it errs on the safe side: it can flag a CVE that a case suggests is not affected because of how the kernel is built (CVE-2026-46300 on Branch Router 3.0). | Engineering releases; anyone can run the gate. |
 
 Every step lands in the case's History, with who and when.
 
@@ -168,11 +168,11 @@ npm test                  # 90 tests: version ranges, SBOM parsing, code presenc
 
 Then follow the install steps above. `forge lint` should report no issues.
 
-### The development harness (optional, development environment only)
+### The test harness (optional, for the developer's own site)
 
 The scripts in `scripts/` drive the real backend on a site without a browser. They read `FORGE_EMAIL`, `FORGE_API_TOKEN` and `FORGE_TEST_SITE` from the file named by `CRA_DESK_ENV` (default: `../../codegeist-context/.env` from this folder) and never print them. Everything they print has the site host and e-mail addresses masked.
-- `src/backend/harness.js` is a web trigger. It answers 404 unless the encrypted variable `CRA_HARNESS_KEY` (32 or more characters) is set and the caller sends it in a header. Put a random value in `.secrets/harness.key` (for example `openssl rand -hex 24`), then set it with `forge variables set -e development --encrypt --read-secret-value CRA_HARNESS_KEY < .secrets/harness.key`. Never set it in production.
-- `forge webtrigger create -f test-harness ...` gives the URL; keep it in `.secrets/url-test-harness`. `.secrets/` is git-ignored.
+- `src/backend/harness.js` is a web trigger. It answers 404 unless the encrypted variable `CRA_HARNESS_KEY` (32 or more characters) is set and the caller sends it in a header. Put a random value in `.secrets/harness.key` (for example `openssl rand -hex 24`), then set it with `forge variables set -e development --encrypt --read-secret-value CRA_HARNESS_KEY < .secrets/harness.key`. A variable covers every installation of its environment, so leave production without it. (Our demo site ran the production build with the key for one day, to reset the site between film takes; it is removed before judging, BLOCKERS.md 5.)
+- `forge webtrigger create -f test-harness ...` gives the URL for one installation; keep it in `.secrets/url-test-harness`. `.secrets/` is git-ignored. The scripts use the environment named in `.secrets/forge-env` (default `development`), or `CRA_FORGE_ENV`.
 - `scripts/harness.sh <op> '<json>'` calls one operation (status, panel, action, overview, reminders, queue-ping …).
 - `scripts/job.sh <setup|demo|check|refresh-index>` starts a job and waits for it.
 - `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install, and in 63 s on the final code). `--stop-after N` leaves the site as it is after step N.
