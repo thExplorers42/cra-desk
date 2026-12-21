@@ -1,0 +1,37 @@
+INFO    2026-12-21T04:05:35.459Z be2046a0-12e2-4a54-816a-50b810190c31 find-cases: 1 cases
+INFO    2026-12-21T04:05:35.460Z be2046a0-12e2-4a54-816a-50b810190c31 action find-cases: ok (437 ms)
+INFO    2026-12-21T04:05:35.461Z be2046a0-12e2-4a54-816a-50b810190c31 harness action find-cases: ok (437 ms)
+INFO    2026-12-21T04:05:36.760Z 602102ad-ff69-4448-b90f-05a5a1ec1589 harness panel getCase: ok (446 ms)
+INFO    2026-12-21T04:05:43.199Z b6d3d056-cc44-4763-9ea4-8df346d88333 harness panel getCase: ok (399 ms)
+INFO    2026-12-21T04:05:43.652Z 41996a5d-11b1-4e13-a0d1-909cdb2d4364 report CRA-7: suggested as evidence for CRA-5 (strong: mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation ("exploited", "rooted", "compromised"))
+INFO    2026-12-21T04:05:46.466Z 785a7c0a-12a1-40c6-96ce-b3673ec4c604 harness panel linkEvidence: ok (2412 ms)
+INFO    2026-12-21T04:05:47.324Z a0a3c3fe-562a-4fb8-b26b-f97468976421 harness panel getCase: ok (270 ms)
+INFO    2026-12-21T04:05:49.368Z 9c39e0b2-ec42-45d0-b048-0542db085160 harness panel decide: ok (1111 ms)
+INFO    2026-12-21T04:05:52.394Z fbbf8788-ea29-49eb-bdaf-9589dfdd9e1a harness panel planFix: ok (2276 ms)
+INFO    2026-12-21T04:05:54.791Z 8b146b11-11df-4999-9edb-56306198fed2 harness panel recordAwareness: ok (1653 ms)
+INFO    2026-12-21T04:05:55.871Z 76e01961-e1ec-44ad-8d4e-092dba34f8e5 harness panel getDraft: ok (255 ms)
+INFO    2026-12-21T04:05:56.775Z 54cbbc5b-411c-44a4-8cbe-e43d4649e4db draft-srp-fields CRA-5 Branch Router notification: 0 missing
+INFO    2026-12-21T04:05:56.776Z 54cbbc5b-411c-44a4-8cbe-e43d4649e4db action draft-srp-fields: ok (207 ms)
+INFO    2026-12-21T04:05:56.777Z 54cbbc5b-411c-44a4-8cbe-e43d4649e4db harness action draft-srp-fields: ok (207 ms)
+INFO    2026-12-21T04:05:58.096Z ac808462-62be-4d5f-9bfa-3e857f322d02 save-field-draft CRA-5 Branch Router field v21: saved (319 chars)
+INFO    2026-12-21T04:05:58.097Z ac808462-62be-4d5f-9bfa-3e857f322d02 action save-field-draft: ok (530 ms)
+INFO    2026-12-21T04:05:58.098Z ac808462-62be-4d5f-9bfa-3e857f322d02 harness action save-field-draft: ok (530 ms)
+INFO    2026-12-21T04:05:58.925Z 5680b3bc-c2de-4790-a926-c64ea6b4df5e harness panel getDraft: ok (283 ms)
+INFO    2026-12-21T04:06:00.927Z 08bd9d3c-723d-4c36-85fb-6d8db8762f3b harness panel recordSubmission: ok (1341 ms)
+INFO    2026-12-21T04:06:02.079Z 1080fd31-edb5-4ad3-8405-d3e69ce096a6 release-gate Branch Router 3.1: PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T04:06:02.080Z 1080fd31-edb5-4ad3-8405-d3e69ce096a6 action release-gate: ok (250 ms)
+INFO    2026-12-21T04:06:02.081Z 1080fd31-edb5-4ad3-8405-d3e69ce096a6 harness action release-gate: ok (250 ms)
+INFO    2026-12-21T04:06:03.764Z 21a72a10-6575-4845-ab3a-3907dbfaf04d harness panel getCase: ok (249 ms)
+INFO    2026-12-21T04:06:06.593Z df3fcce2-0603-48a3-82bc-7a0f17d8e3f3 version released Branch Router 3.1: CRA-5 (Branch Router), final report clock started; Branch Router 3.1 is now on the market
+INFO    2026-12-21T04:06:09.712Z b2372979-6585-4e2c-9cc4-08804295eeb3 harness panel getCase: ok (257 ms)
+INFO    2026-12-21T04:06:11.304Z 6ba1a1d7-499b-4c85-8d21-acd9e76cc94f harness reminders: ok (673 ms)
+INFO    2026-12-21T04:06:12.299Z 34d7ee6b-f492-48a6-8341-391f2683a1c7 harness overview: ok (129 ms)
+INFO    2026-12-21T04:06:13.008Z 67522ff8-9476-4f81-b2b7-82cc9ca8d4a4 list-deadlines: 2 open stages, 0 waiting
+INFO    2026-12-21T04:06:13.009Z 67522ff8-9476-4f81-b2b7-82cc9ca8d4a4 action list-deadlines: ok (116 ms)
+INFO    2026-12-21T04:06:13.010Z 67522ff8-9476-4f81-b2b7-82cc9ca8d4a4 harness action list-deadlines: ok (116 ms)
+INFO    2026-12-21T04:06:13.953Z 6cdcc82e-10fe-424c-b89b-218a98786002 find-cases: 1 cases
+INFO    2026-12-21T04:06:13.954Z 6cdcc82e-10fe-424c-b89b-218a98786002 action find-cases: ok (122 ms)
+INFO    2026-12-21T04:06:13.955Z 6cdcc82e-10fe-424c-b89b-218a98786002 harness action find-cases: ok (122 ms)
+INFO    2026-12-21T04:06:14.899Z d6e5f4d6-1def-4866-8114-def8433cb8df harness panel getCase: ok (245 ms)
+INFO    2026-12-21T04:06:16.903Z edbddcb4-12c8-4dbf-836f-6a54dfb669d8 harness panel decide: ok (1135 ms)
+INFO    2026-12-21T04:06:19.286Z 7e240181-a753-4d52-8c8b-7f8ce2d5935b harness panel closeCase: ok (1428 ms)

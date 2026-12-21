@@ -1,0 +1,32 @@
+
+== 1. Checking that CRA, CRA2 and CRAD belong to CRA Desk
+CRA: absent · CRA2: absent · schema CRAD: absent
+
+== 2. Uninstalling CRA Desk (development)
+
+✔ Uninstalled from the development environment in Jira on <site>.
+
+== 3. Deleting the CRAD schema and the CRA and CRA2 projects
+deleted
+
+== 4. Installing CRA Desk again
+
+Check it out here: https://<site>/jira/settings/apps/8b82e05d-d44b-4004-9b05-4ef5263cfb8c/4fc9ef7a-6d6f-4d19-b622-7b6b6d62b830
+test-harness URL saved to .secrets/ (not printed)
+
+== Waiting for the job queue (new installs need a minute or two)
+queue ready
+
+== Set up: projects CRA and CRA2, request type, Assets schema
+{"state":"done","error":null,"summary":"Setup complete."}
+
+== Load demo product line and run the first check
+{"state":"done","error":null,"summary":"5 cases opened, 0 updated, 0 unchanged. 178 exploited CVEs added since 2026-09-11 were checked against 7 firmware versions."}
+
+== Result
+{"setupDone":true,"demoLoaded":true,"service":"CRA","firmware":"CRA2","firmwareVersions":7}
+{"cases":[{"key":"CRA-5","state":"needs_assessment","title":"CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected"},{"key":"CRA-4","state":"needs_assessment","title":"CVE-2026-46300 · Linux kernel · suggested not affected (vulnerable code not in execute path)"},{"key":"CRA-3","state":"needs_assessment","title":"CVE-2025-39682 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-2","state":"needs_assessment","title":"CVE-2025-39964 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-1","state":"needs_assessment","title":"CVE-2026-53266 · Linux kernel · suggested not affected (vulnerable code not present)"}]}
+
+Done. By hand, before recording:
+  - admin.atlassian.com > Apps > Sites > demo site > Connected apps > CRA Desk > Enable tools (BLOCKERS.md 1)
+  - open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3)

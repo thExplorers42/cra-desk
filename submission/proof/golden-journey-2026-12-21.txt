@@ -1,0 +1,13 @@
+PASS  1. CRA-5: 4 of 6 shipped versions affected. Suggested: ["edge-gateway@3.4=affected","branch-router@2.8=affected","branch-router@3.0=affected","wi-fi-6-access-point@1.2=affected"]
+PASS  2. CRA-7 raised by a demo customer; suggested for CRA-5: mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation ("exploited", "rooted", "compromised")
+PASS  3. CRA-7 linked as evidence (1 on the case); decisions recorded; state: Affected
+PASS  4. fix planned: task CRA2-1, version "Branch Router 3.1"
+PASS  5. awareness recorded: Actively exploited vulnerability · Branch Router · Early warning: 22 Dec 2026, 05:05 CET (04:05 UTC) | Vulnerability notification: 24 Dec 2026, 05:05 CET (04:05 UTC) | Final report: A corrective or mitigating measure being available. Record it when it is.
+PASS  6. early warning fields: 18 (missing: none); agent drafted the notification stage, v21 saved as: Drafted by the CRA Desk analyst agent; check it
+PASS  7. Early warning: submitted 21 Dec 2026, 05:05 CET (04:05 UTC) ref DEMO-EW-0001; next: Vulnerability notification due 24 Dec 2026, 05:05 CET (04:05 UTC) (2 days 23 h left)
+PASS  8a. release gate Branch Router 3.1: PASS. PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs (data as of 2026-12-21). 84 packages without a CPE were not checked. 29 exploited CVEs have no product data in NVD yet.
+PASS  8b. version Branch Router 3.1 released in CRA2; final report due 4 Jan 2027, 05:06 CET (04:06 UTC); fix: 2026-12-21T04:06:05.112Z
+PASS  9. reminders at 2026-12-24T02:05:00Z: {"sent":1,"cases":1}; overview due: ["Vulnerability notification Branch Router 2 days 23 h left","Final report Branch Router 13 days 23 h left"]; list-deadlines: 2 open
+PASS  10. CRA-1 (CVE-2026-53266): Not affected confirmed and closed; Jira status Done / Done
+
+Golden journey passed in 46 s on 2026-12-21 04:06 UTC (case CRA-5, report CRA-7, task CRA2-1).
