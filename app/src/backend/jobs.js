@@ -10,11 +10,36 @@ import { parseSbom } from '../engine/sbom.js';
 
 const queue = new Queue({ key: 'cra-jobs' });
 
+export const QUEUE_NOT_READY = 'CRA Desk is still starting on this site: its job queue is not ready yet. Try again in a minute.';
+
+/**
+ * Push with retries. Right after an install or an update the platform can answer "No consumer found"
+ * (HTTP 400) for a minute or two; @forge/events reports that only as "400 Bad Request".
+ */
+async function pushWithRetry(event, delays = [1000, 2000, 3000, 5000]) {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await queue.push(event);
+    } catch (e) {
+      const transient = /^(400|429|5\d\d)\b/.test(String(e.message)) || /No consumer found|rate limit/i.test(String(e.message));
+      if (!transient || attempt >= delays.length) throw e;
+      console.warn(`queue push: ${e.message}; retrying in ${delays[attempt]} ms`);
+      await new Promise((r) => setTimeout(r, delays[attempt]));
+    }
+  }
+}
+
 export async function startJob(type, payload = {}, by = null, { beforePush } = {}) {
   const id = `${type}-${Date.now().toString(36)}`;
   await setJob(id, { id, type, state: 'queued', steps: [], by, startedAt: new Date().toISOString() });
   if (beforePush) await beforePush(id);
-  await queue.push({ body: { id, type, payload, by }, concurrency: { key: 'cra-jobs', limit: 1 } });
+  try {
+    await pushWithRetry({ body: { id, type, payload, by }, concurrency: { key: 'cra-jobs', limit: 1 } });
+  } catch (e) {
+    console.error(`job ${id} could not be queued`, e);
+    await setJob(id, { id, type, state: 'failed', steps: [], by, startedAt: new Date().toISOString(), finishedAt: new Date().toISOString(), error: QUEUE_NOT_READY });
+    throw new Error(QUEUE_NOT_READY);
+  }
   return id;
 }
 

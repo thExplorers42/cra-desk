@@ -178,7 +178,8 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
     role: 'service',
   });
   const serviceDeskId = await findServiceDesk(service.id);
-  const caseIssueType = pickIssueType(service, ['Task', 'Submit a request or incident']);
+  // An exposure case is a product defect: "Bug" in the customer service template, "Task" elsewhere.
+  const caseIssueType = pickIssueType(service, ['Bug', 'Task', 'Support', 'Submit a request or incident']);
   cfg.projects = { ...(cfg.projects || {}), service: { id: String(service.id), key: service.key, name: service.name, serviceDeskId, caseIssueTypeId: String(caseIssueType.id) } };
   await saveConfig(cfg);
   await report(`Service project ${service.key} ready`);
