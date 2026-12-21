@@ -162,7 +162,7 @@ function ExposureTab({ data, act, open }) {
               {r.decision.justificationLabel ? <Text size="small">{r.decision.justificationLabel}</Text> : null}
               <Inline space="space.050" alignBlock="center"><Muted>by</Muted><Who id={r.decision.by} /></Inline>
               {r.decision.source && r.decision.source !== 'person' ? <Muted>{`via ${r.decision.source}`}</Muted> : null}
-              <Button appearance="subtle" spacing="compact" onClick={() => open('undoDecision', r)}>Undo</Button>
+              {r.coveredBy ? <Muted>{`Reported in the ${r.coveredBy} notification`}</Muted> : <Button appearance="subtle" spacing="compact" onClick={() => open('undoDecision', r)}>Undo</Button>}
             </Stack>
           ) : r.needsDecision ? (
             <Stack space="space.050">
@@ -572,7 +572,16 @@ function Summary({ data, act, open, goTo }) {
           <Text>CRA Desk suggests a decision for each version from the version ranges and, for the Linux kernel, whether the vulnerable code is built into your firmware. Nothing is recorded until you confirm.</Text>
         </SectionMessage>
       ) : null}
-      {!c.notifications.length && c.state !== 'closed' ? <Muted>No legal clock has started on this case.</Muted> : null}
+      {!c.notifications.length && (c.state === 'affected' || c.state === 'fix_planned') ? (
+        <SectionMessage appearance="information" title="Affected. No legal clock has started."
+          actions={[
+            <SectionMessageAction key="a" onClick={() => open('awareness')}>Record awareness of exploitation</SectionMessageAction>,
+            ...(c.state === 'affected' ? [<SectionMessageAction key="f" onClick={() => goTo(1)}>Plan the fix</SectionMessageAction>] : []),
+          ]}>
+          <Text>Being on an exploited list does not start the Article 14 clocks. When you have a reasonable degree of certainty that it is exploited in your product (for example from a customer report), record when you became aware: the 24-hour, 72-hour and final-report deadlines are counted from that time.</Text>
+        </SectionMessage>
+      ) : null}
+      {!c.notifications.length && c.state !== 'closed' && c.state !== 'affected' && c.state !== 'fix_planned' ? <Muted>No legal clock has started on this case.</Muted> : null}
     </Stack>
   );
 }

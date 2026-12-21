@@ -409,6 +409,7 @@ export function draftContext(doc, n, { organisation = {}, products = {} } = {}) 
 
 function rowView(doc, r) {
   const d = decisionOf(doc, r.firmwareKey);
+  const covering = (doc.notifications || []).find((n) => (n.versions || []).some((v) => v.firmwareKey === r.firmwareKey));
   return {
     firmwareKey: r.firmwareKey,
     product: r.product,
@@ -423,6 +424,7 @@ function rowView(doc, r) {
     suggestion: r.suggestion,
     needsDecision: r.shipped && r.verdict.status !== 'not_affected',
     decision: d ? { ...d, statusLabel: DECISIONS[d.status], justificationLabel: d.justification ? VEX_JUSTIFICATIONS[d.justification] : null } : null,
+    coveredBy: covering ? covering.productName : null,
   };
 }
 
