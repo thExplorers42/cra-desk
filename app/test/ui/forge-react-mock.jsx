@@ -26,7 +26,7 @@ export const DynamicTable = ({ head, rows = [], emptyView, caption, ...props }) 
   }
   return React.createElement('DynamicTable', props,
     caption ? React.createElement('caption', null, caption) : null,
-    head ? React.createElement('thead', null, head.cells.map((c, i) => React.createElement('th', { key: c.key ?? i }, c.content))) : null,
+    head ? React.createElement('thead', null, head.cells.map((c, i) => React.createElement('th', { key: c.key ?? i, width: c.width }, c.content))) : null,
     rows.length ? rows.map((r, i) => React.createElement('tr', { key: r.key ?? i }, r.cells.map((c, j) => React.createElement('td', { key: c.key ?? j }, c.content)))) : (emptyView || null));
 };
 

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconcilerModule, {
-  Box, Button, ButtonGroup, DatePicker, DynamicTable, EmptyState, FilePicker, Heading, Inline, Label, Link, List, ListItem, LoadingButton, Lozenge,
+  Box, Button, ButtonGroup, DatePicker, DynamicTable, EmptyState, FilePicker, Inline, Label, Link, List, ListItem, LoadingButton, Lozenge,
   Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Select, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text,
   Textfield, UserPicker, RequiredAsterisk,
 } from '@forge/react';
@@ -501,7 +501,6 @@ const App = () => {
   return (
     <Stack space="space.300">
       <Stack space="space.100">
-        <Heading as="h1" size="large">CRA Desk</Heading>
         <Text>Checks every newly exploited vulnerability against the firmware you ship, opens an exposure case when one touches it, and helps you prepare and track CRA Article 14 notifications. You remain responsible for deciding and submitting.</Text>
       </Stack>
       <JobProgress job={job} timeZone={tz} />

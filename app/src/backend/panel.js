@@ -2,6 +2,7 @@
 // open (from the platform context), record who did what, and leave an internal comment
 // for each consequential step so the Jira activity tells the story too.
 import { jira, route, adf, addComment, getIssueProperty, setIssueProperty, adfToText } from './jira.js';
+import { excerptOf } from '../engine/adf.js';
 import { getConfig, getCaseDoc, loadFirmware, listCaseKeys, getCaseDocs, addFixVersionCase } from './store.js';
 import { loadCase, saveCase, issueRef, MARKER } from './cases.js';
 import {
@@ -235,7 +236,7 @@ export const recordFixAvailable = friendly((ctx) => change(ctx, (doc, cfg) => {
   const p = ctx.payload;
   const availableAt = wallClockToIso(p.date, p.time || '00:00', tz);
   if (!availableAt) throw new CaseError('Enter when the fix became available.');
-  return { fix: recordFixOn(doc, { product: p.product, firmwareVersion: p.firmwareVersion, availableAt }, { by: by(ctx.accountId) }), tz, product: p.product };
+  return { fix: recordFixOn(doc, { product: p.product, firmwareVersion: p.firmwareVersion, availableAt }, { by: by(ctx.accountId), timeZone: tz }), tz, product: p.product };
 }, (r) => adf.doc(adf.p(`Corrective measure available for ${r.product}: firmware ${r.fix.firmwareVersion}, since ${formatDateTime(r.fix.availableAt, r.tz)}. Recorded by `, who(ctx.accountId), '.'))));
 
 export const undoFix = friendly((ctx) => change(ctx, (doc) => undoFixAvailable(doc, ctx.payload.product, { by: by(ctx.accountId) })));
@@ -248,7 +249,7 @@ async function reportFacts(key) {
     id: String(i.id),
     key: i.key,
     summary: i.fields.summary,
-    excerpt: adfToText(i.fields.description).replace(/\s+/g, ' ').trim().slice(0, 400),
+    excerpt: excerptOf(adfToText(i.fields.description)),
     reportedAt: i.fields.created,
     reporter: i.fields.reporter ? { accountId: i.fields.reporter.accountId, displayName: i.fields.reporter.displayName, accountType: i.fields.reporter.accountType } : null,
     projectId: String(i.fields.project.id),

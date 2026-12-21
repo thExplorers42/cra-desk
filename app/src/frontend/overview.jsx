@@ -60,7 +60,7 @@ function Cases({ data }) {
         key: c.key,
         cells: [
           { key: 'case', content: <Stack space="space.025"><Link href={`/browse/${c.key}`}>{c.key}</Link><Text size="small">{c.title}</Text></Stack> },
-          { key: 'state', content: <Stack space="space.050"><StateLozenge state={c.state} label={c.stateText} />{c.nextDeadline ? <Muted>{`${c.nextDeadline.label}: ${c.nextDeadline.left}`}</Muted> : null}</Stack> },
+          { key: 'state', content: <Stack space="space.050" alignInline="start"><StateLozenge state={c.state} />{c.nextDeadline ? <Muted>{`${c.nextDeadline.label}: ${c.nextDeadline.left}`}</Muted> : null}</Stack> },
           { key: 'affected', content: c.affected.length ? c.affected.join(', ') : '—' },
           { key: 'listed', content: c.dateAdded ? `${fmtDay(c.dateAdded)} (${c.listedBy.join(', ')})` : '—' },
         ],

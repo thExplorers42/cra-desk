@@ -3,12 +3,17 @@
 # the UI render test (app/test/ui.test.mjs). Account ids are replaced by fake ones and the site
 # host by example.atlassian.net, so the fixtures hold no personal data.
 # Usage: scripts/capture-ui-fixtures.sh <case key> <report key> <closed case key>
+#        scripts/capture-ui-fixtures.sh --assess <case key>   only a case that still needs assessment (panel-assess.json)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/../app/test/fixtures/ui"
 mkdir -p "$OUT"
-CASE="${1:-CRA-5}"; REPORT="${2:-CRA-6}"; CLOSED="${3:-CRA-1}"
 h() { "$HERE/harness.sh" "$@"; }
+if [[ "${1:-}" == "--assess" ]]; then
+  h panel "{\"fn\":\"getCase\",\"issueKey\":\"${2:?case key}\"}" > "$OUT/panel-assess.json"
+  ONLY="panel-assess.json"
+else
+CASE="${1:-CRA-5}"; REPORT="${2:-CRA-6}"; CLOSED="${3:-CRA-1}"
 h panel "{\"fn\":\"getCase\",\"issueKey\":\"$CASE\"}" > "$OUT/panel-case.json"
 nid="$(jq -r '.case.notifications[0].id' "$OUT/panel-case.json")"
 for st in ew notification final; do
@@ -18,14 +23,17 @@ h panel "{\"fn\":\"getCase\",\"issueKey\":\"$REPORT\"}" > "$OUT/panel-report.jso
 h panel "{\"fn\":\"getCase\",\"issueKey\":\"$CLOSED\"}" > "$OUT/panel-closed.json"
 h status > "$OUT/admin-status.json"
 h overview > "$OUT/overview.json"
-python3 - "$OUT" <<'PY'
+ONLY=""
+fi
+python3 - "$OUT" "$ONLY" <<'PY'
 import json, re, sys, pathlib
 out = pathlib.Path(sys.argv[1])
+only = sys.argv[2] if len(sys.argv) > 2 else ''
 ids = {}
 def fake(m):
     ids.setdefault(m.group(0), f"557058:00000000-0000-4000-8000-{len(ids)+1:012d}")
     return ids[m.group(0)]
-for p in sorted(out.glob('*.json')):
+for p in sorted(out.glob(only or '*.json')):
     s = p.read_text()
     s = re.sub(r'\b\d{6}:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b', fake, s)
     s = s.replace('https://<site>', 'https://example.atlassian.net').replace('<site>', 'example.atlassian.net').replace('<email>', 'someone@example.com')

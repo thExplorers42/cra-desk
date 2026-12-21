@@ -77,7 +77,7 @@ export async function onVersionReleased(event) {
     const fix = (doc.fixes || {})[entry.product];
     if (fix && fix.availableAt) continue;
     try {
-      recordFixAvailable(doc, { product: entry.product, firmwareVersion: (fix && fix.firmwareVersion) || v.name, availableAt: at }, { by, via: `version "${v.name}" released in ${cfg.projects.firmware.key}` });
+      recordFixAvailable(doc, { product: entry.product, firmwareVersion: (fix && fix.firmwareVersion) || v.name, availableAt: at }, { by, via: `version "${v.name}" released in ${cfg.projects.firmware.key}`, timeZone: tz });
     } catch (e) {
       if (e instanceof CaseError) {
         console.warn(`fix available on ${entry.key}: ${e.message}`);

@@ -144,6 +144,15 @@ test('case panel: an affected case with a running clock renders, and every butto
   assert.ok(seen.length >= 10, `expected to click at least 10 buttons, clicked ${seen.length}`);
 });
 
+test('case panel: a new case that needs assessment renders, and every button works', async (t) => {
+  const { text, seen } = await clickEverything('panel', panelInvoke(fixture('panel-assess')));
+  t.diagnostic(`clicked ${seen.length}: ${seen.join(' | ')}`);
+  for (const s of ['Needs assessment', 'No legal clock has started', 'Branch Router 3.0', 'Exposure']) {
+    assert.ok(text.includes(s), `panel text should include "${s}"`);
+  }
+  assert.ok(!text.includes('Reporting'), 'a new case is not reporting');
+});
+
 test('case panel: the SRP fields of a stage show sources and agent drafts', async () => {
   const { r } = await render('panel', panelInvoke(caseFixture));
   const prepare = buttons(r).find((b) => /prepare|fields|review/i.test(label(b)));

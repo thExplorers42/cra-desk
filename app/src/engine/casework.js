@@ -206,7 +206,7 @@ export function setFix(doc, product, patch, { by, what } = {}) {
   return doc.fixes[product];
 }
 
-export function recordFixAvailable(doc, { product, firmwareVersion, availableAt }, { by, now = new Date(), via = null } = {}) {
+export function recordFixAvailable(doc, { product, firmwareVersion, availableAt }, { by, now = new Date(), via = null, timeZone = 'UTC' } = {}) {
   const at = isoOrNull(availableAt);
   if (!at) throw new CaseError('Enter when the fix became available.');
   if (new Date(at).getTime() > new Date(now).getTime() + FUTURE_SKEW_MS) throw new CaseError('The fix cannot become available in the future. Record it once it is released.');
@@ -214,7 +214,7 @@ export function recordFixAvailable(doc, { product, firmwareVersion, availableAt 
   if (!version) throw new CaseError('Enter the firmware version that contains the fix.');
   return setFix(doc, product, { firmwareVersion: version, status: 'available', availableAt: at, source: via || 'person' }, {
     by,
-    what: `Corrective measure available for ${product}: firmware ${version}, since ${at}${via ? ` (${via})` : ''}.`,
+    what: `Corrective measure available for ${product}: firmware ${version}, since ${formatDateTime(at, timeZone)}${via ? ` (${via})` : ''}.`,
   });
 }
 

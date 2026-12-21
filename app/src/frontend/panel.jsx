@@ -7,6 +7,7 @@ import ForgeReconcilerModule, {
 import { events } from '@forge/bridge';
 import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
+import { planFixSummary } from '../engine/fixplan.js';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -71,7 +72,7 @@ function DateTimeInput({ id, label, date, time, onDate, onTime, timeZone, requir
     <Stack space="space.050">
       <Label labelFor={id}>{label}{required ? <RequiredAsterisk /> : null}</Label>
       <Inline space="space.100" alignBlock="center">
-        <DatePicker id={id} value={date} onChange={onDate} />
+        <DatePicker id={id} value={date} onChange={onDate} placeholder={required ? undefined : 'Date'} />
         <TimePicker value={time} onChange={onTime} timeIsEditable placeholder="hh:mm" />
         <Muted>{timeZone}</Muted>
       </Inline>
@@ -137,7 +138,7 @@ function ExposureTab({ data, act, open }) {
         {
           key: 'fw',
           content: (
-            <Stack space="space.050">
+            <Stack space="space.050" alignInline="start">
               <Text><Strong>{`${r.product} ${r.version}`}</Strong></Text>
               <FirmwareLozenge status={r.firmwareStatus} />
               <Muted>{`${r.component.name} ${r.component.version || ''}`}</Muted>
@@ -147,7 +148,7 @@ function ExposureTab({ data, act, open }) {
         {
           key: 'verdict',
           content: (
-            <Stack space="space.050">
+            <Stack space="space.050" alignInline="start">
               <Lozenge appearance={v.appearance}>{v.label}</Lozenge>
               <Text size="small">{r.verdict.explanation}</Text>
               {r.exposure && r.exposure.reasons && r.exposure.reasons.length ? <Muted>{r.exposure.reasons[0]}</Muted> : null}
@@ -157,15 +158,15 @@ function ExposureTab({ data, act, open }) {
         {
           key: 'decision',
           content: r.decision ? (
-            <Stack space="space.050">
+            <Stack space="space.050" alignInline="start">
               <Lozenge appearance={d.appearance} isBold>{r.decision.statusLabel}</Lozenge>
               {r.decision.justificationLabel ? <Text size="small">{r.decision.justificationLabel}</Text> : null}
-              <Inline space="space.050" alignBlock="center"><Muted>by</Muted><Who id={r.decision.by} /></Inline>
+              <Who id={r.decision.by} />
               {r.decision.source && r.decision.source !== 'person' ? <Muted>{`via ${r.decision.source}`}</Muted> : null}
               {r.coveredBy ? <Muted>{`Reported in the ${r.coveredBy} notification`}</Muted> : <Button appearance="subtle" spacing="compact" onClick={() => open('undoDecision', r)}>Undo</Button>}
             </Stack>
           ) : r.needsDecision ? (
-            <Stack space="space.050">
+            <Stack space="space.050" alignInline="start">
               <Text size="small">{r.suggestion ? r.suggestion.text : 'Needs a decision.'}</Text>
               <Button spacing="compact" onClick={() => open('decide', { keys: [r.firmwareKey], status: r.suggestion && r.suggestion.status ? r.suggestion.status : 'affected' })}>Decide</Button>
             </Stack>
@@ -179,7 +180,7 @@ function ExposureTab({ data, act, open }) {
   return (
     <Stack space="space.200">
       <DynamicTable
-        head={{ cells: [{ key: 'fw', content: 'Firmware' }, { key: 'verdict', content: 'Verdict and evidence' }, { key: 'decision', content: 'Decision' }] }}
+        head={{ cells: [{ key: 'fw', content: 'Firmware', width: 24 }, { key: 'verdict', content: 'Verdict and evidence', width: 50 }, { key: 'decision', content: 'Decision', width: 26 }] }}
         rows={rows}
       />
       <Muted>{`Verdicts compare each SBOM component version with the affected ranges of the ${c.sources && c.sources.cna ? `CVE record of ${c.sources.cnaName}` : 'CVE record'} and NVD (analysed ${fmt(c.analysedAt, c.timeZone)}). A person confirms every decision.`}</Muted>
@@ -192,19 +193,20 @@ function ExposureTab({ data, act, open }) {
 function PlanFixModal({ data, item, onClose, act }) {
   const c = data.case;
   const cand = item.candidate;
-  const [version, setVersion] = useState(cand ? cand.version : '');
-  const fixText = item.fixedIn.length ? `${item.componentLabel} ${item.fixedIn[0]} or later` : 'the fixed component';
-  const [summary, setSummary] = useState(`${item.product} ${cand ? cand.version : ''}: ship ${fixText} (${c.cveId})`.replace(/\s+:/, ':'));
+  // A version already on the market cannot carry a new fix task: there, the fix is available (Record fix available).
+  const [version, setVersion] = useState(cand && cand.firmwareStatus === 'in_development' ? cand.version : '');
+  const [edited, setEdited] = useState(null);
+  const summary = edited === null ? planFixSummary(item, version.trim(), c.cveId) : edited;
   return (
     <Confirm title={`Plan the fix for ${item.product}`} confirmLabel={`Create task in ${data.projects.firmware}`} onClose={onClose} onConfirm={() => act('planFix', { product: item.product, firmwareVersion: version, summary })}>
       <Text>{`Creates a task in ${data.projects.firmware} with the fix version "${item.product} ${version || '…'}", linked to this case. Releasing that version later records that a corrective measure is available.`}</Text>
       <Stack space="space.050">
         <Label labelFor="fwv">Firmware version that will contain the fix<RequiredAsterisk /></Label>
-        <Textfield id="fwv" value={version} onChange={(e) => setVersion(e.target.value)} />
+        <Textfield id="fwv" value={version} onChange={(e) => setVersion(e.target.value)} placeholder={`A new ${item.product} version, for example a patch of ${item.affectedVersions[item.affectedVersions.length - 1]}`} />
       </Stack>
       <Stack space="space.050">
         <Label labelFor="sum">Task summary<RequiredAsterisk /></Label>
-        <Textfield id="sum" value={summary} onChange={(e) => setSummary(e.target.value)} />
+        <Textfield id="sum" value={summary} onChange={(e) => setEdited(e.target.value)} />
       </Stack>
     </Confirm>
   );
@@ -245,10 +247,10 @@ function FixTab({ data, open }) {
               {f.fix.availableAt ? <Text><Strong>{`Fix available since ${fmt(f.fix.availableAt, c.timeZone)}`}</Strong>{` (firmware ${f.fix.firmwareVersion}).`}</Text> : <Text>Not released yet.</Text>}
             </Stack>
           ) : null}
-          <ButtonGroup>
+          <Inline><ButtonGroup>
             {!f.fix || !f.fix.taskKey ? <Button appearance={f.candidate && f.candidate.firmwareStatus !== 'in_development' ? 'default' : 'primary'} onClick={() => open('planFix', f)}>{`Plan fix in ${data.projects.firmware}`}</Button> : null}
             {!f.fix || !f.fix.availableAt ? <Button appearance={f.candidate && f.candidate.firmwareStatus !== 'in_development' ? 'primary' : 'default'} onClick={() => open('fixAvailable', f)}>Record fix available</Button> : <Button appearance="subtle" onClick={() => open('undoFix', f)}>Undo fix available</Button>}
-          </ButtonGroup>
+          </ButtonGroup></Inline>
         </Section>
       ))}
     </Stack>
@@ -301,7 +303,7 @@ function AwarenessModal({ data, onClose, act }) {
       </Stack>
       <Stack space="space.050">
         <Label labelFor="basis">What your awareness is based on<RequiredAsterisk /></Label>
-        <TextArea id="basis" value={evidence} onChange={(e) => setEvidence(e.target.value)} placeholder="For example: customer report CRA-12 of rooted routers on firmware 3.0, with the exploit binary found on the device." />
+        <TextArea id="basis" minimumRows={4} value={evidence} onChange={(e) => setEvidence(e.target.value)} placeholder="For example: customer report CRA-12 of rooted routers on firmware 3.0, with the exploit binary found on the device." />
       </Stack>
       <DateTimeInput id="occurred" label="When the exploitation occurred (if known)" date={occurredDate} time={occurredTime} onDate={setOccurredDate} onTime={setOccurredTime} timeZone={c.timeZone} />
       {type === 'si' ? (
@@ -509,7 +511,8 @@ function EvidenceTab({ data, act, open }) {
         <Section key={e.issueKey}>
           <Text><Link href={`/browse/${e.issueKey}`}>{e.issueKey}</Link>{` ${e.summary}`}</Text>
           {e.excerpt ? <Text size="small">{`"${e.excerpt}"`}</Text> : null}
-          <Inline space="space.050" alignBlock="center"><Muted>{`Reported ${fmt(e.reportedAt, c.timeZone)}${e.reporter ? ` by ${e.reporter.displayName}` : ''} · linked by`}</Muted><Who id={e.linkedBy} /></Inline>
+          <Muted>{`Reported ${fmt(e.reportedAt, c.timeZone)}${e.reporter ? ` by ${e.reporter.displayName}` : ''}`}</Muted>
+          <Inline space="space.050" alignBlock="center"><Muted>Linked by</Muted><Who id={e.linkedBy} /></Inline>
         </Section>
       )) : <Text>No evidence linked yet.</Text>}
       <Stack space="space.050">
@@ -530,7 +533,7 @@ function HistoryTab({ data }) {
   const c = data.case;
   return (
     <DynamicTable
-      head={{ cells: [{ key: 'at', content: 'When' }, { key: 'who', content: 'Who' }, { key: 'what', content: 'What' }] }}
+      head={{ cells: [{ key: 'at', content: 'When', width: 22 }, { key: 'who', content: 'Who', width: 20 }, { key: 'what', content: 'What', width: 58 }] }}
       rows={c.trail.map((t, i) => ({
         key: `${t.at}-${i}`,
         cells: [
@@ -553,7 +556,7 @@ function Summary({ data, act, open, goTo }) {
   return (
     <Stack space="space.150">
       <Inline space="space.100" alignBlock="center" shouldWrap>
-        <StateLozenge state={c.state} label={c.stateText} />
+        <StateLozenge state={c.state} />
         <Text>{c.suggestion.text}</Text>
       </Inline>
       {next ? (

@@ -8,3 +8,5 @@ node_modules/
 /tmp/
 .forge/
 .secrets/
+/.dev/
+scripts/preview/.bundle.*

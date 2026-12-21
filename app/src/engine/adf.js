@@ -37,6 +37,21 @@ export function adfToText(node) {
   return node.type === 'paragraph' || node.type === 'heading' || node.type === 'listItem' ? `${inner}\n` : inner;
 }
 
+/**
+ * A short quote of a report for the case: one line of text without the greeting, ending at a word.
+ * @param {string} text
+ * @param {number} [max]
+ */
+export function excerptOf(text, max = 400) {
+  let t = String(text || '').replace(/\s+/g, ' ').trim();
+  t = t.replace(/^(?:hello|hi|hey|good (?:morning|afternoon|evening)|dear [^,.!:]{1,60})(?: (?:team|all|there))?\s*[,!.:]\s*/i, '');
+  t = t.charAt(0).toUpperCase() + t.slice(1);
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:.(-]+$/, '')}…`;
+}
+
 const INLINE = new Set(['text', 'mention', 'inlineCard', 'hardBreak', 'emoji', 'date', 'status']);
 const BLOCK_IN = {
   doc: new Set(['paragraph', 'heading', 'bulletList', 'orderedList', 'panel', 'rule', 'blockquote', 'codeBlock', 'table', 'expand', 'mediaSingle']),

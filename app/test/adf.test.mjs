@@ -53,3 +53,16 @@ test('case descriptions of the demo CVEs are valid ADF and say no clock has star
     assert.match(adfToText(d), /No legal clock has started/);
   }
 });
+
+test('excerpt: drops the greeting and ends at a word', async () => {
+  const { excerptOf } = await import('../src/engine/adf.js');
+  const report = 'Hello,\n\nTwo of our Branch Router units running firmware 3.0 were compromised last night. Our SOC found an unknown binary in /tmp running as root and outbound connections to an address we do not know.';
+  assert.equal(excerptOf(report, 400), 'Two of our Branch Router units running firmware 3.0 were compromised last night. Our SOC found an unknown binary in /tmp running as root and outbound connections to an address we do not know.');
+  const short = excerptOf(report, 60);
+  assert.equal(short, 'Two of our Branch Router units running firmware 3.0 were…');
+  assert.ok(short.length <= 61);
+  assert.equal(excerptOf('Dear CRA team, our gateway was rooted.'), 'Our gateway was rooted.');
+  assert.equal(excerptOf('Hi there! Exploit seen.'), 'Exploit seen.');
+  assert.equal(excerptOf('Highly likely exploited.'), 'Highly likely exploited.');
+  assert.equal(excerptOf(''), '');
+});

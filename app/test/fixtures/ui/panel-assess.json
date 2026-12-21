@@ -1,0 +1,534 @@
+{
+ "mode": "case",
+ "issue": {
+  "id": "66516",
+  "key": "CRA-5"
+ },
+ "case": {
+  "cveId": "CVE-2026-52910",
+  "euvdId": "EUVD-2026-38034",
+  "vuln": {
+   "componentLabel": "Linux kernel",
+   "cvss": {
+    "score": 7.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+   "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability"
+  },
+  "signal": {
+   "dateAdded": "2026-12-09",
+   "firstSeenAt": "2026-12-21T04:18:05.079Z",
+   "listedBy": [
+    "CISA KEV"
+   ]
+  },
+  "state": "needs_assessment",
+  "stateText": "Needs assessment",
+  "closedAt": null,
+  "closedBy": null,
+  "title": "CVE-2026-52910 \u00b7 Linux kernel \u00b7 4 of 6 shipped versions affected",
+  "suggestion": {
+   "confidence": "high",
+   "justification": null,
+   "kind": "affected",
+   "text": "4 of 6 shipped versions affected."
+  },
+  "counts": {
+   "affected": 4,
+   "codeAbsent": 0,
+   "inDevelopmentAffected": 0,
+   "inRange": 4,
+   "notAffectedByVersion": 2,
+   "shipped": 6,
+   "unknown": 0
+  },
+  "analysedAt": "2026-12-21T04:18:05.079Z",
+  "sources": {
+   "cna": true,
+   "cnaName": "Linux",
+   "index": "bundled snapshot",
+   "nvd": true
+  },
+  "rows": [
+   {
+    "firmwareKey": "edge-gateway@3.4",
+    "product": "Edge Gateway",
+    "version": "3.4",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Austria",
+     "Netherlands",
+     "Denmark"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "5.15.189"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 5.15.189 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "present",
+     "reasons": [
+      "net/core/filter.c is core networking, which is built into every Linux kernel."
+     ],
+     "suggestion": null
+    },
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": null,
+     "status": "affected",
+     "text": "Affected: the version is inside the affected range."
+    },
+    "needsDecision": true,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "edge-gateway@4.1",
+    "product": "Edge Gateway",
+    "version": "4.1",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Austria",
+     "Netherlands",
+     "Denmark",
+     "Belgium"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 37,
+     "version": "6.6.144"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.6.144 is marked unaffected in the Linux record (fixed from 6.6.143).",
+     "fixedIn": "6.6.143",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "branch-router@2.8",
+    "product": "Branch Router",
+    "version": "2.8",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Poland",
+     "Czechia"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "5.15.167"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 5.15.167 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "present",
+     "reasons": [
+      "net/core/filter.c is core networking, which is built into every Linux kernel."
+     ],
+     "suggestion": null
+    },
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": null,
+     "status": "affected",
+     "text": "Affected: the version is inside the affected range."
+    },
+    "needsDecision": true,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "branch-router@3.0",
+    "product": "Branch Router",
+    "version": "3.0",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Poland",
+     "Czechia",
+     "Slovakia",
+     "Austria"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 32,
+     "version": "6.12.71"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "present",
+     "reasons": [
+      "net/core/filter.c is core networking, which is built into every Linux kernel."
+     ],
+     "suggestion": null
+    },
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": null,
+     "status": "affected",
+     "text": "Affected: the version is inside the affected range."
+    },
+    "needsDecision": true,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "branch-router@3.1",
+    "product": "Branch Router",
+    "version": "3.1",
+    "firmwareStatus": "in_development",
+    "statusLabel": "In development",
+    "shipped": false,
+    "markets": [],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 32,
+     "version": "6.12.122"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "wi-fi-6-access-point@1.2",
+    "product": "Wi-Fi 6 Access Point",
+    "version": "1.2",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "France",
+     "Italy"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "6.6.73"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 6.6.73 is affected according to the Linux record: below the fix for the 6.6 branch (6.6.143).",
+     "fixedIn": "6.6.143",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "present",
+     "reasons": [
+      "net/core/filter.c is core networking, which is built into every Linux kernel."
+     ],
+     "suggestion": null
+    },
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": null,
+     "status": "affected",
+     "text": "Affected: the version is inside the affected range."
+    },
+    "needsDecision": true,
+    "decision": null,
+    "coveredBy": null
+   },
+   {
+    "firmwareKey": "wi-fi-6-access-point@1.6",
+    "product": "Wi-Fi 6 Access Point",
+    "version": "1.6",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "France",
+     "Italy",
+     "Spain"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 34,
+     "version": "6.12.122"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null,
+    "coveredBy": null
+   }
+  ],
+  "suggestedDecisions": [
+   {
+    "firmwareKey": "edge-gateway@3.4",
+    "status": "affected",
+    "justification": null
+   },
+   {
+    "firmwareKey": "branch-router@2.8",
+    "status": "affected",
+    "justification": null
+   },
+   {
+    "firmwareKey": "branch-router@3.0",
+    "status": "affected",
+    "justification": null
+   },
+   {
+    "firmwareKey": "wi-fi-6-access-point@1.2",
+    "status": "affected",
+    "justification": null
+   }
+  ],
+  "fixes": [
+   {
+    "product": "Edge Gateway",
+    "affectedVersions": [
+     "3.4"
+    ],
+    "fixedIn": [
+     "5.15.210"
+    ],
+    "componentLabel": "Linux kernel",
+    "candidate": {
+     "firmwareKey": "edge-gateway@4.1",
+     "version": "4.1",
+     "firmwareStatus": "on_market",
+     "statusLabel": "On the market",
+     "componentVersion": "6.6.144",
+     "why": "kernel 6.6.144 is marked unaffected in the Linux record (fixed from 6.6.143)."
+    },
+    "fix": null
+   },
+   {
+    "product": "Branch Router",
+    "affectedVersions": [
+     "2.8",
+     "3.0"
+    ],
+    "fixedIn": [
+     "5.15.210",
+     "6.12.94"
+    ],
+    "componentLabel": "Linux kernel",
+    "candidate": {
+     "firmwareKey": "branch-router@3.1",
+     "version": "3.1",
+     "firmwareStatus": "in_development",
+     "statusLabel": "In development",
+     "componentVersion": "6.12.122",
+     "why": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94)."
+    },
+    "fix": null
+   },
+   {
+    "product": "Wi-Fi 6 Access Point",
+    "affectedVersions": [
+     "1.2"
+    ],
+    "fixedIn": [
+     "6.6.143"
+    ],
+    "componentLabel": "Linux kernel",
+    "candidate": {
+     "firmwareKey": "wi-fi-6-access-point@1.6",
+     "version": "1.6",
+     "firmwareStatus": "on_market",
+     "statusLabel": "On the market",
+     "componentVersion": "6.12.122",
+     "why": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94)."
+    },
+    "fix": null
+   }
+  ],
+  "notifications": [],
+  "nextDeadline": null,
+  "evidence": [],
+  "possibleEvidence": [],
+  "trail": [
+   {
+    "at": "2026-12-21T04:18:05.079Z",
+    "by": null,
+    "what": "Opened by the CRA Desk check: CVE-2026-52910 is on the exploited list (CISA KEV, added 2026-12-09) and touches firmware you ship. No legal clock has started."
+   }
+  ],
+  "timeZone": "Europe/Berlin",
+  "srpPortalUrl": "https://portal.cra-srp.enisa.europa.eu/"
+ },
+ "organisation": {
+  "timeZone": "Europe/Berlin",
+  "primaryRep": "557058:00000000-0000-4000-8000-000000000001",
+  "backupRep": null,
+  "manufacturer": "Nordhafen Networks GmbH (fictional demo maker)",
+  "mainEstablishment": "DE"
+ },
+ "projects": {
+  "service": "CRA",
+  "firmware": "CRA2"
+ },
+ "nowWall": {
+  "date": "2026-12-21",
+  "time": "05:50"
+ },
+ "now": "2026-12-21T04:50:07.254Z",
+ "justifications": [
+  {
+   "value": "component_not_present",
+   "label": "Component not present"
+  },
+  {
+   "value": "vulnerable_code_not_present",
+   "label": "Vulnerable code not present"
+  },
+  {
+   "value": "vulnerable_code_not_in_execute_path",
+   "label": "Vulnerable code not in execute path"
+  },
+  {
+   "value": "vulnerable_code_cannot_be_controlled_by_adversary",
+   "label": "Vulnerable code cannot be controlled by an adversary"
+  },
+  {
+   "value": "inline_mitigations_already_exist",
+   "label": "Inline mitigations already exist"
+  }
+ ],
+ "decisions": [
+  {
+   "value": "affected",
+   "label": "Affected"
+  },
+  {
+   "value": "not_affected",
+   "label": "Not affected"
+  },
+  {
+   "value": "under_investigation",
+   "label": "Under investigation"
+  }
+ ],
+ "notificationTypes": [
+  {
+   "key": "aev",
+   "label": "Actively exploited vulnerability",
+   "article": "Art 14(2)"
+  },
+  {
+   "key": "si",
+   "label": "Severe incident",
+   "article": "Art 14(4)"
+  }
+ ]
+}
