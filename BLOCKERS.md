@@ -39,14 +39,10 @@ Each entry: what is blocked, why only a human can do it, exact steps. Status as 
   4. Note any step whose words do not match the screen, and anything that fails, in `DONE.md`.
   5. Uninstall from that site afterwards if it is someone else's.
 
-## 5. Remove the test-harness key from production before judging (after the last film reset)
-- **What:** production has the encrypted variable `CRA_HARNESS_KEY` since 13:33 UTC on 21 Dec, so that `scripts/demo-reset.sh --yes` can reset the demo site between film takes without uninstalling. A variable covers every installation of its environment, so judges' installations would carry it too. The harness still needs a web trigger URL, which only the developer can create with the Forge CLI, and the secret key; nobody else can reach it. Remove it anyway, so production is exactly what README.md describes.
-- **Why not done yet:** the demo film resumes on the demo site at 16:00 UTC on 21 Dec and may need resets.
-- **Steps, once the film is final (5 minutes):**
-  1. `cd apps/cra-desk && scripts/forge.sh variables unset -e production CRA_HARNESS_KEY`
-  2. `scripts/forge.sh deploy -e production --non-interactive` (a variable change takes effect at the next deploy).
-  3. Check: `scripts/harness.sh status` now fails with 404.
-  4. Update the production version in DONE.md and STATUS.md. After this, reset the demo site with `scripts/prod-reset.sh` (uninstall and install again), not `scripts/demo-reset.sh`.
+## 5. Remove the test-harness key from production before judging: done
+- **What:** production carried the encrypted variable `CRA_HARNESS_KEY` from 13:33 UTC on 21 Dec, so that `scripts/demo-reset.sh --yes` could reset the demo site between film takes without uninstalling. A variable covers every installation of its environment, so judges' installations would have carried it too.
+- **Done, 21 Dec:** removed at 16:02 UTC and deployed (production 2.6.0, no variables); the harness then answered 404 even with the old key. For the final reset of the demo site (16:55–17:00 UTC) the key was set again for a few minutes, `scripts/demo-reset.sh --yes` ran, and the key was removed again and production redeployed. Production now has no variables and the harness answers 404 (STATUS.md).
+- **From now on:** reset the production installation with `scripts/demo-reset.sh --yes --reinstall`, which uninstalls, installs again and prints the browser steps (USAGE-E2E.md section 7). The keep-install reset works only where the key exists (development).
 
 ## 6. Demo video, install link, Devpost
 - **Why human:** uploading, publishing and submitting are outward-facing steps reserved for the user.

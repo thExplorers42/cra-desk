@@ -1,5 +1,7 @@
 # STATUS: cra-desk
 
+**DONE** (21 Dec, 17:05 UTC). USAGE-E2E.md (end-to-end usage, checked on the production installation) is written and linked from the README; the test-harness key is gone from production (BLOCKERS.md 5).
+
 **Phase:** done (DONE.md). The final judge review (REVIEW-FINAL.md) was worked through on 21 Dec, 06:40–09:00 UTC: DONE.md, "Final review pass". The human steps are listed there and in BLOCKERS.md. Phases 5 to 8 are done and verified on the demo site. Since then: a UI pass with a local Atlaskit preview, a real-browser pass in the shared signed-in Safari window (fixes listed in DECISIONS.md and DONE.md), Mermaid diagrams in the README and the Devpost text, and a faster demo reset that keeps the MCP setting. On 21 Dec, 13:32–14:05 UTC, the **production** installation was walked by hand for the `ignoreSelf` check (DONE.md, "Production walk").
 
 **Verified on the demo site (development 5.27.0 until 11:16 UTC; since then the production installation, 2.5.0 since 13:33 UTC, which differs from 5.27.0 only in a code comment):**
@@ -11,10 +13,10 @@
 - **Tests:** 90 pass (`cd app && npm test`): engine, access rules, drafts, ADF, fix plan, the Exposure tab summary, and the UI render smoke test (70 + 70 + 33 + 6 buttons clicked).
 - **Lint:** `forge lint` reports no issues on the final code (08:27 and 14:08 UTC).
 
-**Current demo site state (keep for the film):** fresh after `scripts/demo-reset.sh --yes` at 14:01 UTC, on the production installation.
-- CRA-1 to CRA-5 are open and need assessment. No clock is running, CRA2 has no tasks, and there is no customer report yet; the film raises it live.
-- The MCP tools are enabled for the production installation (`apps/tools/mcp-enable`, 13:57 UTC). Resets keep them; never run `--reinstall` before the film is done.
-- Production has the test-harness key so that `scripts/demo-reset.sh --yes` works between takes. Remove it once the film is final (BLOCKERS.md 5).
+**Current demo site state (21 Dec, about 17:00 UTC):** reset to the starting state with `scripts/demo-reset.sh --yes` on the production installation (the key was set for a few minutes for this, then removed and production redeployed).
+- CRA-1 to CRA-5 are open and need assessment. No clock is running, CRA2 has no tasks, and there is no customer report.
+- Production has no environment variables; the test harness answers 404. The MCP tools stay enabled for the production installation (the reset keeps the installation).
+- Further resets of production: `scripts/demo-reset.sh --yes --reinstall` (uninstall, install, then the browser steps it prints).
 
 **UI check:**
 - Local: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` draws the screens with the real Atlaskit components from real resolver output (`app/test/fixtures/ui/`).

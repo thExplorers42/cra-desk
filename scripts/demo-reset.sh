@@ -8,13 +8,15 @@
 #      and that the Assets schema with key CRAD is "CRA Desk products". It stops if anything is not CRA Desk's own.
 #   2. Clears the app's storage through the test harness: cases, notifications, drafts, firmware, the
 #      exploited index and settings, which is what an uninstall clears. The installation itself stays, so the
-#      MCP tools switch an admin turned on stays on.
+#      MCP tools switch an admin turned on stays on. This needs the harness key in that environment
+#      (development); production has none, so there use --reinstall.
 #      With --reinstall it uninstalls CRA Desk instead (the true fresh-install test); the MCP tools are then off
 #      until an admin enables them again (BLOCKERS.md 1).
 #   3. Deletes the Assets schema CRAD and permanently deletes the projects CRA and CRA2 (no trash, so the keys are free).
-#   4. (--reinstall only) Reinstalls CRA Desk and recreates the test-harness web trigger URL.
-#   5. Waits for the job queue, then runs Set up (CRA, CRA2) and Load demo product line, which runs the first
-#      exploited-vulnerability check.
+#   4. (--reinstall only) Installs CRA Desk again. If the environment has the harness key, it recreates the
+#      test-harness web trigger URL; if not (production), it stops here and prints the browser steps.
+#   5. (with the harness) Waits for the job queue, then runs Set up (CRA, CRA2) and Load demo product line,
+#      which runs the first exploited-vulnerability check.
 # Afterwards, by hand: check that the CRA case panel shows on an exposure case (BLOCKERS.md 3), and after
 # --reinstall enable the MCP tools again (BLOCKERS.md 1).
 #
@@ -26,6 +28,7 @@ cd "$HERE/.."
 site() { "$HERE/site.sh" "$@"; }
 ENV="${CRA_FORGE_ENV:-$(cat "$HERE/../.secrets/forge-env" 2>/dev/null || echo development)}"
 say() { printf '\n== %s\n' "$*"; }
+has_key() { local out; out="$("$HERE/forge.sh" variables list -e "$ENV" 2>/dev/null || true)"; grep -q CRA_HARNESS_KEY <<< "$out"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 
 yes=0; reinstall=0
@@ -69,6 +72,8 @@ if [[ "$reinstall" == 1 ]]; then
 else
   say "2. Clearing CRA Desk's storage (the installation and its MCP tools switch stay)"
   [[ -s .secrets/url-test-harness && -s .secrets/harness.key ]] || die "the test harness is not set up (README, Develop); run with --reinstall instead"
+  [[ "$("$HERE/harness.sh" status 2>/dev/null | jq -r 'has("setupDone")' 2>/dev/null)" == true ]] \
+    || die "the test harness does not answer in $ENV (it needs CRA_HARNESS_KEY there; production has none); run with --reinstall instead"
   total=0
   for round in $(seq 1 20); do
     r="$("$HERE/harness.sh" wipe-storage '{"confirm":"wipe"}')"
@@ -99,6 +104,15 @@ echo "deleted"
 if [[ "$reinstall" == 1 ]]; then
   say "4. Installing CRA Desk again"
   "$HERE/forge-install.sh" 2>&1 | tail -2
+  if ! has_key; then
+    printf '\nDone: CRA Desk is installed again, with empty storage. %s has no test-harness key, so finish in the browser, as a site admin:\n' "$ENV"
+    echo "  1. Jira > Settings (gear) > Marketplace apps > CRA Desk: click \"Set up CRA Desk\" (keys CRA and CRA2), then \"Load demo product line\"."
+    echo "     If it says the job queue is not ready yet, wait a minute and click again."
+    echo "  2. Switch the MCP tools on again: admin.atlassian.com > Apps > Sites > the site > Connected apps > CRA Desk >"
+    echo "     View app details > Expose tools to MCP-compatible apps > Enable tools > Enable (BLOCKERS.md 1)."
+    echo '  3. Open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3).'
+    exit 0
+  fi
   out="$("$HERE/forge.sh" webtrigger create -f test-harness -e "$ENV" -s @SITE -p jira --non-interactive 2>&1)"
   url="$(printf '%s\n' "$out" | grep -oE 'https://[A-Za-z0-9./_-]+' | grep -v '<site>' | grep -vi 'atlassian.com' | tail -1 || true)"
   [[ -n "$url" ]] || die "could not create the test-harness web trigger URL"

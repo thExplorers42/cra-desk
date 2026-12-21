@@ -46,6 +46,8 @@ Other agents can ask it over MCP whether a firmware build may ship.
 
 > CRA Desk helps you prepare and track CRA Article 14 notifications. It is not legal advice. It does not submit anything to ENISA: the SRP has no API, and people submit there. Awareness, "not affected" and every submission are recorded by a person.
 
+**How to use it end to end:** [USAGE-E2E.md](USAGE-E2E.md) covers installing, every screen, the Rovo agent, MCP, the triggers, resetting the demo, limits and troubleshooting, checked on the production installation.
+
 Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/DEMO-SCRIPT.md](submission/DEMO-SCRIPT.md), the judge steps in [submission/JUDGE-INSTALL.md](submission/JUDGE-INSTALL.md) and the architecture in [submission/ARCHITECTURE.md](submission/ARCHITECTURE.md).
 
 ## What it does
