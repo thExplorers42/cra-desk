@@ -95,3 +95,81 @@ Each entry: date, decision, why, alternatives rejected.
   - an agent that drafts;
   - MCP release gate.
 - **Rule:** we never claim to be the first CRA app for Jira.
+
+### 2026-12-21: Case documents live in app storage; a small marker property rides on the work item
+- **Why:** issue properties are capped at 32 KB, and a case with several notifications, drafts and a 150-entry history can grow past that.
+- **How:** the case document is stored under `cdoc:<issueId>`. The `cra-desk` issue property holds only kind, CVE, state, status text and next deadline. It drives the case panel's display condition.
+- **Mirrored fields:** the app fields "CRA status" and "CRA next deadline" mirror the case for queues and JQL.
+
+### 2026-12-21: Clock arithmetic in the organisation's time zone; the earlier instant on a DST overlap
+- **Why:** deadlines are calendar hours from awareness (Art 14). People type wall-clock times. When the clocks go back, 02:30 happens twice, so we take the earlier instant, which gives the earlier, safe deadline. A time in the spring-forward gap moves forward. Invalid dates are refused.
+
+### 2026-12-21: One notification per product; awareness records "affected" decisions; withdrawal undoes them
+- **Why:**
+  - The SRP form is per product.
+  - Recording awareness is a statement that the product is affected.
+  - A withdrawal (allowed only before anything was submitted) must leave the case as it was, so it removes only the decisions the awareness made (source "awareness").
+- **Guards:**
+  - Awareness before 11 Sep 2026 is refused (guidance C/2026/6013 para 217).
+  - Future times are refused.
+  - A duplicate awareness for the same type and product is refused.
+
+### 2026-12-21: Corrective measure per product, recorded by releasing the CRA2 version
+- **Why:** the AEV final report is due 14 days after a corrective or mitigating measure is available (Art 14(2)(c)), and the fix ships per product line.
+- **How:**
+  - "Plan fix" creates the version "<product> <version>" and a task in CRA2.
+  - Releasing that version (event `avi:jira:released:version`) records the time on the case, starts the final-report clock and marks the firmware "On the market" in Assets.
+
+### 2026-12-21: The Rovo agent may draft only narrative SRP fields; people confirm everything else
+- **Why:** dates, identifiers, product facts and decisions must come from records, not a model.
+- **How:**
+  - The agent can draft only `AGENT_DRAFTABLE` fields (summary, general information, measures, impact).
+  - Drafts are labelled "Agent draft", show who asked for them, and can be reverted.
+  - `record-decision` and `save-field-draft` are UPDATE actions, which Rovo confirms with the person before they run.
+
+### 2026-12-21: Report scanner thresholds
+- **Scoring:**
+  - CVE mention: +10.
+  - Product and affected version: +4.
+  - Product only: +1.
+  - Exploitation words: +2 (only together with another signal).
+- **Thresholds:**
+  - A score of 5 or more is a suggestion.
+  - A score of 12 or more is "strong".
+  - A tie below 10 gives no suggestion, because the scanner will not guess between cases.
+- **Why:** a customer often names the product and firmware but not the CVE. A suggestion is only an internal comment and a panel hint. A person links the evidence.
+
+### 2026-12-21: No comments on closed work items
+- **Why:** verified on the site: the default JSM automation reopens a resolved request when anyone comments, even internally, and it runs after the transition.
+- **How:**
+  - Closing a case records the closure in the case history and the "CRA status" field only.
+  - The version-release trigger and evidence links skip comments on closed or resolved work items.
+  - Close sets a resolution when the transition offers one.
+
+### 2026-12-21: The app fields go on the case view screen, but only on screens the CRA project owns
+- **Why:** verified on the site: Jira stored the "CRA status" value but hid it until the field was on a screen.
+- **How:** setup adds both fields to the view screen of the case issue type only if three checks pass:
+  - the issue type screen scheme is used by CRA alone;
+  - the screen scheme is used by that scheme alone;
+  - the screen name starts with "CRA: ".
+- **Otherwise:** setup reports a manual step and changes nothing.
+
+### 2026-12-21: Development test harness (web trigger), inert in production
+- **Why:**
+  - There is no browser session for the agent, and the golden journey still has to be tested on the real site.
+  - The harness calls the same backend functions as the admin page, panel, overview and Rovo.
+- **Safety:**
+  - It answers 404 unless `CRA_HARNESS_KEY` (32 or more characters, encrypted) is set. It is set only in the development environment.
+  - The caller must send the same key in a header (timing-safe compare).
+  - Production never gets the variable.
+
+### 2026-12-21: Demo customers use plus-addressed variants of the admin's own address
+- **Why:** the rules forbid e-mail to real people. JSM sends notifications to customers.
+- **How:**
+  - `scripts/demo-customers.mjs` creates two fictional customers whose addresses are `<admin>+cra-demo-N@<admin domain>`, so mail reaches only the admin's inbox.
+  - It raises the demo report on behalf of customer 1.
+  - It never prints an address.
+
+### 2026-12-21: Storage keys encode firmware keys
+- **Why:** Forge KVS keys allow only letters, digits and `: . _ - #` and spaces. Firmware keys are `<product-slug>@<version>`, with a free-text version.
+- **How:** other characters are written as `#<hex>#`, which is reversible and unique.
