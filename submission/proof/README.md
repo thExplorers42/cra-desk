@@ -13,4 +13,4 @@ All runs were on the shared demo site, development environment, on 21 Dec 2026. 
 
 Still to add by a person (BLOCKERS.md 1 and 2): `forge logs` lines from a real Rovo chat (`draft-srp-fields`, `save-field-draft`) and from a real MCP client (`release-gate`, `list-deadlines`), saved here after the film's takes 6 and 8.
 
-Tests: `cd app && npm test` gives 78 pass, 0 fail (engine, drafts, ADF and the UI render smoke test). `forge lint` reports no issues.
+Tests: `cd app && npm test` gives 80 pass, 0 fail (engine, drafts, ADF and the UI render smoke test). `forge lint` reports no issues.

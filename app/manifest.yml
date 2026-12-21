@@ -24,6 +24,14 @@ modules:
         function: ui-resolver
       useAsConfig: true
       useAsGetStarted: true
+    # The same page again, listed in Jira settings > Apps (a page used as Configure or Get started is not listed there).
+    - key: cra-desk-settings
+      title: CRA Desk
+      icon: resource:icons;cra-desk.svg
+      resource: admin-ui
+      render: native
+      resolver:
+        function: ui-resolver
 
   jiraServiceManagement:queuePage:
     - key: cra-overview

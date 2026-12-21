@@ -1,0 +1,50 @@
+%%{init: {"flowchart": {"wrappingWidth": 230}}}%%
+flowchart LR
+    subgraph people["People"]
+        cust["Customers report problems in the portal"]
+        lead["Product security lead"]
+        eng["Firmware team"]
+        agents["Build agents and AI clients"]
+    end
+    subgraph atl["Atlassian"]
+        jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
+        assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
+        cra2["Jira, project CRA2: fix tasks and firmware versions"]
+        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        mcp["MCP server of the app: 6 read-only tools"]
+    end
+    subgraph forge["CRA Desk, a Forge app"]
+        actions["8 actions for Rovo, 6 of them also MCP tools"]
+        jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
+        ui["UI Kit: admin page, CRA overview, CRA case panel"]
+        engine["Engine: SBOM matching, Article 14 deadlines, SRP field drafts, release gate"]
+        kvs[("Forge KVS: case documents, CVE index")]
+        triggers["Triggers: nightly check, hourly reminders, work item created, version released"]
+    end
+    srp["ENISA Single Reporting Platform: a web form, no API"]
+    feeds["Public data, read only: CISA KEV, ENISA EUVD, NVD, cve.org"]
+
+    cust --> jsm
+    lead == "decides in the CRA case panel" ==> jsm
+    lead == "asks in Rovo chat" ==> rovo
+    lead -. "submits by hand" .-> srp
+    eng -- "plans and releases fixes" --> cra2
+    agents -- "may this build ship?" --> mcp
+    jsm <-- "events, cases" --> forge
+    assets <-- "firmware, SBOMs" --> forge
+    cra2 -- "version released" --> forge
+    rovo -- "actions" --> forge
+    mcp -- "tools" --> forge
+    feeds -- "read nightly" --> forge
+
+    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    classDef outside fill:#FFFFFF,stroke:#8590A2,color:#172B4D,stroke-dasharray: 5 4
+    classDef product fill:#F7F8F9,stroke:#8590A2,color:#172B4D
+    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    class cust,lead,eng person
+    class agents,srp,feeds outside
+    class jsm,assets,cra2,rovo,mcp product
+    class triggers,jobs,ui,actions,engine,kvs app
+    style people fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style atl fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style forge fill:#F5F9FF,stroke:#0C66E4,color:#0C66E4

@@ -153,6 +153,45 @@ test('case panel: a new case that needs assessment renders, and every button wor
   assert.ok(!text.includes('Reporting'), 'a new case is not reporting');
 });
 
+test('case panel: awareness for another product does not offer a product whose clocks already run', async () => {
+  const { r } = await render('panel', panelInvoke(caseFixture));
+  const add = buttons(r).find((b) => label(b) === 'Record awareness for another product');
+  assert.ok(add, `the case offers awareness for another product; buttons: ${buttons(r).map(label).join(' | ')}`);
+  assert.deepEqual(await click(r, add), []);
+  const boxes = Object.fromEntries(r.root.findAll((x) => x.type === 'Checkbox').map((b) => [b.props.value, b.props]));
+  assert.deepEqual(Object.keys(boxes).sort(), ['Branch Router', 'Edge Gateway', 'Wi-Fi 6 Access Point']);
+  assert.equal(boxes['Branch Router'].isDisabled, true, 'Branch Router already has its clocks running');
+  assert.equal(boxes['Branch Router'].isChecked, false);
+  assert.equal(boxes['Branch Router'].label, 'Branch Router (clocks already running)');
+  for (const p of ['Edge Gateway', 'Wi-Fi 6 Access Point']) {
+    assert.equal(boxes[p].isDisabled, false, `${p} can be chosen`);
+    assert.equal(boxes[p].isChecked, false, `${p} is not preselected: adding a product is a deliberate choice`);
+  }
+  const basis = r.root.findAll((x) => x.type === 'TextArea' && x.props.id === 'basis')[0];
+  assert.equal(basis.props.value, '', 'the basis is not prefilled from the report about Branch Router');
+  // A US browser showed "12/21/2026" and "7:01 AM" beside "due 22 Dec 2026 at 07:01 CET".
+  const [date] = r.root.findAll((x) => x.type === 'DatePicker' && x.props.id === 'aware');
+  const [time] = r.root.findAll((x) => x.type === 'TimePicker');
+  assert.equal(date && date.props.dateFormat, 'D MMM YYYY', 'the date reads like the rest of the app, whatever the browser locale');
+  assert.equal(time && time.props.timeFormat, 'HH:mm', 'the time is 24-hour, like the deadlines under it');
+});
+
+test('case panel: the first awareness preselects the product the customer report names, and starts from that report', async () => {
+  const { r } = await render('panel', panelInvoke(fixture('panel-affected')));
+  const rec = buttons(r).find((b) => label(b) === 'Record awareness');
+  assert.ok(rec, `an affected case without clocks offers Record awareness; buttons: ${buttons(r).map(label).join(' | ')}`);
+  assert.deepEqual(await click(r, rec), []);
+  const boxes = Object.fromEntries(r.root.findAll((x) => x.type === 'Checkbox').map((b) => [b.props.value, b.props]));
+  assert.deepEqual(Object.keys(boxes).sort(), ['Branch Router', 'Edge Gateway', 'Wi-Fi 6 Access Point']);
+  assert.equal(boxes['Branch Router'].isChecked, true, 'CRA-6 names Branch Router');
+  for (const p of ['Edge Gateway', 'Wi-Fi 6 Access Point']) {
+    assert.equal(boxes[p].isChecked, false, `${p} is not named by any evidence`);
+    assert.equal(boxes[p].isDisabled, false, `${p} can still be added`);
+  }
+  const basis = r.root.findAll((x) => x.type === 'TextArea' && x.props.id === 'basis')[0];
+  assert.ok(basis.props.value.startsWith('CRA-6: Two Branch Router units on firmware 3.0 were rooted'), `basis: ${basis.props.value.slice(0, 80)}`);
+});
+
 test('case panel: the SRP fields of a stage show sources and agent drafts', async () => {
   const { r } = await render('panel', panelInvoke(caseFixture));
   const prepare = buttons(r).find((b) => /prepare|fields|review/i.test(label(b)));

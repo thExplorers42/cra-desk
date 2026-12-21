@@ -4,6 +4,8 @@
 # host by example.atlassian.net, so the fixtures hold no personal data.
 # Usage: scripts/capture-ui-fixtures.sh <case key> <report key> <closed case key>
 #        scripts/capture-ui-fixtures.sh --assess <case key>   only a case that still needs assessment (panel-assess.json)
+#        scripts/capture-ui-fixtures.sh --affected <case key> only an affected case with evidence and no clocks yet
+#                                                             (after scripts/golden-journey.sh --stop-after 4)
 #        scripts/capture-ui-fixtures.sh --waiting <case key>  only a case whose final report waits for the fix, and the
 #                                                             overview then (after scripts/golden-journey.sh --stop-after 7)
 set -euo pipefail
@@ -14,6 +16,9 @@ h() { "$HERE/harness.sh" "$@"; }
 if [[ "${1:-}" == "--assess" ]]; then
   h panel "{\"fn\":\"getCase\",\"issueKey\":\"${2:?case key}\"}" > "$OUT/panel-assess.json"
   ONLY="panel-assess.json"
+elif [[ "${1:-}" == "--affected" ]]; then
+  h panel "{\"fn\":\"getCase\",\"issueKey\":\"${2:?case key}\"}" > "$OUT/panel-affected.json"
+  ONLY="panel-affected.json"
 elif [[ "${1:-}" == "--waiting" ]]; then
   h panel "{\"fn\":\"getCase\",\"issueKey\":\"${2:?case key}\"}" > "$OUT/panel-waiting.json"
   h overview > "$OUT/overview-waiting.json"

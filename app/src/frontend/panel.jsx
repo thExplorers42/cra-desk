@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, User,
 } from '@forge/react';
 import { events } from '@forge/bridge';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
 
@@ -77,8 +77,8 @@ function DateTimeInput({ id, label, date, time, onDate, onTime, timeZone, requir
     <Stack space="space.050">
       <Label labelFor={id}>{label}{required ? <RequiredAsterisk /> : null}</Label>
       <Inline space="space.100" alignBlock="center">
-        <DatePicker id={id} value={date} onChange={onDate} placeholder={required ? undefined : 'Date'} />
-        <TimePicker value={time} onChange={onTime} timeIsEditable placeholder="hh:mm" />
+        <DatePicker id={id} value={date} onChange={onDate} {...DATE_PICKER_FORMAT} placeholder={required ? undefined : 'Date'} />
+        <TimePicker value={time} onChange={onTime} timeIsEditable {...TIME_PICKER_FORMAT} placeholder="hh:mm" />
         <Muted>{timeZone}</Muted>
       </Inline>
     </Stack>
@@ -269,13 +269,20 @@ function AwarenessModal({ data, onClose, act }) {
   const products = c.fixes.map((f) => f.product);
   const fallback = [...new Set(c.rows.filter((r) => r.shipped).map((r) => r.product))];
   const choices = products.length ? products : fallback;
-  // Exploitation is per product: preselect the products the linked evidence names, else every affected product.
-  const named = choices.filter((p) => c.evidence.some((e) => `${e.summary} ${e.excerpt || ''}`.toLowerCase().includes(p.toLowerCase())));
+  // One notification per product and type: a product whose clocks already run for that type cannot be chosen again.
+  const running = (t) => new Set(c.notifications.filter((n) => n.type === t).map((n) => n.productName));
+  const free = choices.filter((p) => !running('aev').has(p));
+  // Exploitation is per product: preselect the products the linked evidence names; with none named, every affected
+  // product the first time, and none when adding another product.
+  const mentions = (e, p) => `${e.summary} ${e.excerpt || ''}`.toLowerCase().includes(p.toLowerCase());
+  const named = free.filter((p) => c.evidence.some((e) => mentions(e, p)));
   const [type, setType] = useState('aev');
+  const taken = running(type);
   const [date, setDate] = useState(data.nowWall.date);
   const [time, setTime] = useState(data.nowWall.time);
-  const [chosen, setChosen] = useState(new Set(named.length ? named : products));
-  const ev = c.evidence[0];
+  const [chosen, setChosen] = useState(new Set(named.length ? named : c.notifications.length ? [] : free));
+  // The basis is prefilled from evidence about a product that can still be chosen, never from another product's report.
+  const ev = c.evidence.find((e) => free.some((p) => mentions(e, p))) || (c.notifications.length ? null : c.evidence[0]);
   const [evidence, setEvidence] = useState(ev ? `${ev.issueKey}: ${ev.summary}. ${ev.excerpt || ''}`.slice(0, 600) : '');
   const [occurredDate, setOccurredDate] = useState('');
   const [occurredTime, setOccurredTime] = useState('');
@@ -297,14 +304,14 @@ function AwarenessModal({ data, onClose, act }) {
   };
   return (
     <Confirm title="Record awareness" confirmLabel="Record awareness and start the clocks" appearance="warning" onClose={onClose}
-      onConfirm={() => act('recordAwareness', { type, awarenessDate: date, awarenessTime: time, products: [...chosen], evidence, occurredDate: occurredDate || null, occurredTime: occurredTime || null, suspectedMalicious: malicious })}>
+      onConfirm={() => act('recordAwareness', { type, awarenessDate: date, awarenessTime: time, products: [...chosen].filter((p) => !taken.has(p)), evidence, occurredDate: occurredDate || null, occurredTime: occurredTime || null, suspectedMalicious: malicious })}>
       <Text>Record the time you became aware, with a reasonable degree of certainty, that this vulnerability is actively exploited in your product (or that a severe incident affects it). It can be earlier than now. Being on an exploited list alone is not awareness.</Text>
       <RadioGroup name="type" value={type} onChange={(e) => setType(e.target.value)} options={data.notificationTypes.map((t) => ({ name: 'type', value: t.key, label: `${t.label} (${t.article})` }))} />
       <DateTimeInput id="aware" label="Aware since" date={date} time={time} onDate={setDate} onTime={setTime} timeZone={c.timeZone} required />
       <Stack space="space.050">
         <Text><Strong>Products</Strong><RequiredAsterisk /></Text>
-        {choices.map((p) => <Checkbox key={p} value={p} label={p} isChecked={chosen.has(p)} onChange={() => toggle(p)} />)}
-        <Muted>{`One SRP notification per product where the vulnerability is exploited. The affected firmware versions of each product are included.${named.length && named.length < choices.length ? ` Preselected: ${named.join(', ')}, named in the linked evidence.` : ''}`}</Muted>
+        {choices.map((p) => <Checkbox key={p} value={p} label={taken.has(p) ? `${p} (clocks already running)` : p} isChecked={chosen.has(p) && !taken.has(p)} isDisabled={taken.has(p)} onChange={() => toggle(p)} />)}
+        <Muted>{`One SRP notification per product where the vulnerability is exploited. The affected firmware versions of each product are included.${named.length && named.length < free.length ? ` Preselected: ${named.join(', ')}, named in the linked evidence.` : ''}`}</Muted>
       </Stack>
       <Stack space="space.050">
         <Label labelFor="basis">What your awareness is based on<RequiredAsterisk /></Label>

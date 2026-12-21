@@ -4,7 +4,7 @@ import ForgeReconcilerModule, {
   Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Select, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text,
   Textfield, UserPicker, RequiredAsterisk,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, JobProgress, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, JobProgress, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
 import { parseSbom } from '../engine/sbom.js';
 
 // @forge/react is CommonJS; this works whichever way the bundler resolves the default import.
@@ -322,7 +322,7 @@ function OrganisationTab({ status, onSaved }) {
       <Section title="Check scope">
         <Stack space="space.050">
           <Label labelFor="since">Check exploited vulnerabilities added to the lists since</Label>
-          <DatePicker id="since" value={since} onChange={setSince} />
+          <DatePicker id="since" value={since} onChange={setSince} {...DATE_PICKER_FORMAT} />
           <Muted>Article 14 reporting applies from 11 September 2026. Vulnerabilities on the lists before your start date are still checked by the release gate.</Muted>
         </Stack>
       </Section>

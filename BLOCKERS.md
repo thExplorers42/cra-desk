@@ -33,12 +33,13 @@ Each entry: what is blocked, why only a human can do it, exact steps.
   3. In the panel's "..." menu, choose "Show for all work items".
 
 ## 4. UI check and screenshots (any signed-in user)
-- **Blocks:** the live-site screenshots and the Devpost gallery.
-- **Why human:** no signed-in browser is available to the agent (see 2).
+- **Status (21 Dec, 06:12 UTC):** the UI check is done. A signed-in Safari window was shared with the agents, and the real screens were checked there; what was found and fixed is in DONE.md, "Real-browser pass". What is left is only the Devpost gallery: screenshots without other apps' entries or the account's avatar, best taken during the film.
+- **Blocks:** the Devpost gallery.
+- **Why human:** the shared window shows other apps' entries and the account's avatar, so its screenshots are not for the submission.
 - **Once the agent browser is signed in to the demo site (HUMAN-TODO 1):** run `node scripts/preview/site-shots.mjs` (after `npm --prefix scripts/preview install`). It saves the CRA-5 case panel, the admin page and the CRA overview to `.dev/site-shots/`. It works on a temporary copy of the browser's session, so the agent browser can stay open.
 - **Until then:** every screen and dialog is drawn locally with the real Atlaskit components from saved resolver output: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` (README, Develop).
 - **Screens:**
-  - Jira admin page "CRA Desk": the tabs Overview, Product line, Organisation, Release gate and Data sources.
+  - Jira admin page "CRA Desk" (Settings › Marketplace apps › CRA Desk): the tabs Overview, Product line, Organisation, Release gate and Data sources.
   - CRA service project: Queues, then Apps, then "CRA overview".
   - CRA-5: the CRA case panel tabs.
   - CRA-6: the report panel.

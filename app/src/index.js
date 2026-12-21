@@ -8,12 +8,13 @@ import * as panel from './backend/panel.js';
 import * as overview from './backend/overview.js';
 import * as actions from './backend/actions.js';
 
-const ADMIN_MODULE = 'cra-desk-admin';
+// The admin page is one page in two places: Get started / Configure, and Jira settings > Apps.
+const ADMIN_MODULES = new Set(['cra-desk-admin', 'cra-desk-settings']);
 
 /** Admin resolvers only answer the admin page, which Jira shows to Jira admins only. */
 function adminOnly(fn) {
   return async (req) => {
-    if (req.context.moduleKey !== ADMIN_MODULE) return { error: 'This action is only available on the CRA Desk admin page.' };
+    if (!ADMIN_MODULES.has(req.context.moduleKey)) return { error: 'This action is only available on the CRA Desk admin page.' };
     try {
       return await fn(req.payload || {}, req.context.accountId);
     } catch (e) {

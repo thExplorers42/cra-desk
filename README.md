@@ -2,6 +2,39 @@
 
 **A vulnerability desk in Jira Service Management for makers of connected products under the EU Cyber Resilience Act (CRA).**
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+flowchart TD
+    subgraph investigate["Investigate. No legal clock has started"]
+        direction LR
+        check["Every night, CRA Desk checks new exploited CVEs against your firmware SBOMs"]
+        report["A customer reports compromised devices. CRA Desk suggests the report as evidence"]
+        decide["You confirm the suggested decisions: affected or not affected"]
+        aware["You record awareness of exploitation, which starts the Article 14 clocks"]
+        check -- "opens a case" --> decide
+        report --> decide
+        decide --> aware
+    end
+    subgraph file["Report and fix, under the clock"]
+        direction LR
+        draft["CRA Desk prepares the SRP fields with sources, and the Rovo agent drafts the text"]
+        submit["You submit on ENISA's reporting platform and record the reference"]
+        gate["A build agent asks CRA Desk over MCP: may the fixed firmware ship?"]
+        fix["Engineering releases the fix in Jira. The final-report clock starts"]
+        draft --> submit --> gate --> fix
+    end
+    investigate --> file
+
+    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    class check,report,draft,gate app
+    class decide,aware,submit,fix person
+    style investigate fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+    style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+```
+
+*Blue: what CRA Desk does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
+
 Every night, CRA Desk checks newly exploited vulnerabilities from CISA KEV and ENISA's EU list against the software bill of materials (SBOM) of each firmware version you ship. When one touches your firmware, it opens a case with a verdict per version, and the case shows its evidence. When a person records that a vulnerability is exploited in their product, CRA Desk:
 - runs the Article 14 clocks;
 - prepares the fields of ENISA's Single Reporting Platform (SRP), with a Rovo agent drafting the narrative text;
@@ -26,11 +59,68 @@ Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/D
 
 Every step lands in the case's History, with who and when.
 
-## How it is built on Atlassian
+## How it works
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 230}}}%%
+flowchart LR
+    subgraph people["People"]
+        cust["Customers report problems in the portal"]
+        lead["Product security lead"]
+        eng["Firmware team"]
+        agents["Build agents and AI clients"]
+    end
+    subgraph atl["Atlassian"]
+        jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
+        assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
+        cra2["Jira, project CRA2: fix tasks and firmware versions"]
+        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        mcp["MCP server of the app: 6 read-only tools"]
+    end
+    subgraph forge["CRA Desk, a Forge app"]
+        actions["8 actions for Rovo, 6 of them also MCP tools"]
+        jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
+        ui["UI Kit: admin page, CRA overview, CRA case panel"]
+        engine["Engine: SBOM matching, Article 14 deadlines, SRP field drafts, release gate"]
+        kvs[("Forge KVS: case documents, CVE index")]
+        triggers["Triggers: nightly check, hourly reminders, work item created, version released"]
+    end
+    srp["ENISA Single Reporting Platform: a web form, no API"]
+    feeds["Public data, read only: CISA KEV, ENISA EUVD, NVD, cve.org"]
+
+    cust --> jsm
+    lead == "decides in the CRA case panel" ==> jsm
+    lead == "asks in Rovo chat" ==> rovo
+    lead -. "submits by hand" .-> srp
+    eng -- "plans and releases fixes" --> cra2
+    agents -- "may this build ship?" --> mcp
+    jsm <-- "events, cases" --> forge
+    assets <-- "firmware, SBOMs" --> forge
+    cra2 -- "version released" --> forge
+    rovo -- "actions" --> forge
+    mcp -- "tools" --> forge
+    feeds -- "read nightly" --> forge
+
+    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    classDef outside fill:#FFFFFF,stroke:#8590A2,color:#172B4D,stroke-dasharray: 5 4
+    classDef product fill:#F7F8F9,stroke:#8590A2,color:#172B4D
+    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    class cust,lead,eng person
+    class agents,srp,feeds outside
+    class jsm,assets,cra2,rovo,mcp product
+    class triggers,jobs,ui,actions,engine,kvs app
+    style people fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style atl fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style forge fill:#F5F9FF,stroke:#0C66E4,color:#0C66E4
+```
+
+*Thick arrows: a person decides. Dotted arrow: done by hand, outside Atlassian. Yellow: people. Grey: Atlassian products. Blue: the parts of the Forge app. Dashed: systems outside Atlassian. Public data is only read; no customer data leaves Atlassian.*
+
+The diagram sources and PNG copies are in [submission/diagrams/](submission/diagrams/). A more detailed picture, and one vulnerability followed end to end, are in [submission/ARCHITECTURE.md](submission/ARCHITECTURE.md).
 
 | Module | Where it appears | Purpose |
 |---|---|---|
-| `jira:adminPage` "CRA Desk" | Apps › CRA Desk (also the app's Get started and Configure page) | Set up, demo product line, firmware versions and SBOM upload, organisation and SRP representatives, release gate, data sources |
+| `jira:adminPage` "CRA Desk" (one page, declared twice) | Settings (⚙) › Marketplace apps › **CRA Desk** in the sidebar's Apps list; the same page is the app's Get started and Configure page | Set up, demo product line, firmware versions and SBOM upload, organisation and SRP representatives, release gate, data sources |
 | `jiraServiceManagement:queuePage` "CRA overview" | Service project › Queues › Apps | What is due next, exposure cases, firmware × open cases |
 | `jira:issuePanel` "CRA case" | On exposure cases and customer reports | Exposure, Fix, Notifications, Evidence and History tabs; evidence suggestions on reports |
 | `jira:customField` × 2 | Case view, queues, JQL | "CRA status", "CRA next deadline" |
@@ -50,7 +140,7 @@ UI Kit only (`render: native`), Forge KVS for case documents, runtime nodejs24.x
 
 The full judge walkthrough, including enabling the MCP tools, is in [submission/JUDGE-INSTALL.md](submission/JUDGE-INSTALL.md). Short version:
 1. Install from the distribution link.
-2. Go to **Apps › CRA Desk** and click **Set up CRA Desk**. The keys default to CRA and CRA2; choose others if those are taken.
+2. Open **Settings (⚙) › Marketplace apps**, choose **CRA Desk** in the sidebar's Apps list and click **Set up CRA Desk**. The keys default to CRA and CRA2; choose others if those are taken.
 3. Click **Load demo product line**. It adds 3 products and 7 firmware versions built from real OpenWrt SBOMs, then runs the first check. On our demo site the whole load took 20 s, and the check took 8 s from reading the lists to the fifth case.
 4. Open **CRA vulnerability desk › Queues › Apps › CRA overview**, then case CRA-5.
 
@@ -67,7 +157,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 78 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 80 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.
@@ -82,7 +172,7 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install). `--stop-after N` leaves the site as it is after step N.
 - `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
-- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files. `--assess CRA-5` captures a new case, and `--waiting CRA-5` a case whose final report waits for the fix (after `golden-journey.sh --stop-after 7`).
+- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files. `--assess CRA-5` captures a new case, `--affected CRA-5` an affected case with evidence and no clocks yet (after `golden-journey.sh --stop-after 4`), and `--waiting CRA-5` a case whose final report waits for the fix (after `golden-journey.sh --stop-after 7`).
 
 ### Looking at the screens without a browser (optional)
 
@@ -110,6 +200,7 @@ app/
   test/                 node:test suites and real fixtures (CVE records, NVD answers, OpenWrt SBOMs)
 scripts/                development scripts (above)
 submission/             film script, judge install, Devpost text, architecture, agent skill for MCP clients
+submission/diagrams/    user flow and architecture: Mermaid sources, SVG and PNG
 USER.md DATA.md SPEC.md JUDGING-PLAN.md DECISIONS.md   research and design records
 ```
 

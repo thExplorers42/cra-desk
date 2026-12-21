@@ -37,6 +37,10 @@ export function fmt(iso, timeZone = 'UTC') {
   }
 }
 
+/** Pickers show "21 Dec 2026" and "07:01" like the rest of the app, whatever the browser's locale; weeks start on Monday. */
+export const DATE_PICKER_FORMAT = { dateFormat: 'D MMM YYYY', weekStartDay: 1 };
+export const TIME_PICKER_FORMAT = { timeFormat: 'HH:mm' };
+
 export function fmtDay(iso) {
   if (!iso) return '';
   try {

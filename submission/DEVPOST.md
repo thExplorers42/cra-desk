@@ -2,6 +2,8 @@
 
 Paste these fields into the Devpost form. The items marked *(human)* are filled in at submission time.
 
+Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `agent-drafts.png`) with the editor's image button. Add the first two to the image gallery as well.
+
 - **Project name:** CRA Desk
 - **Tagline:** The EU Cyber Resilience Act vulnerability desk in Jira Service Management. The list starts the investigation; you start the clock.
 - **Category:** Apps for Specialized Industries (manufacturing: makers of connected products)
@@ -35,6 +37,39 @@ We ran the 156 vulnerabilities that CISA KEV added between 11 Sep and 18 Dec 202
 
 CRA Desk moves the investigation before the clock and keeps the legal decisions with a person.
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+flowchart TD
+    subgraph investigate["Investigate. No legal clock has started"]
+        direction LR
+        check["Every night, CRA Desk checks new exploited CVEs against your firmware SBOMs"]
+        report["A customer reports compromised devices. CRA Desk suggests the report as evidence"]
+        decide["You confirm the suggested decisions: affected or not affected"]
+        aware["You record awareness of exploitation, which starts the Article 14 clocks"]
+        check -- "opens a case" --> decide
+        report --> decide
+        decide --> aware
+    end
+    subgraph file["Report and fix, under the clock"]
+        direction LR
+        draft["CRA Desk prepares the SRP fields with sources, and the Rovo agent drafts the text"]
+        submit["You submit on ENISA's reporting platform and record the reference"]
+        gate["A build agent asks CRA Desk over MCP: may the fixed firmware ship?"]
+        fix["Engineering releases the fix in Jira. The final-report clock starts"]
+        draft --> submit --> gate --> fix
+    end
+    investigate --> file
+
+    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    class check,report,draft,gate app
+    class decide,aware,submit,fix person
+    style investigate fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+    style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+```
+
+*Blue: what CRA Desk does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
+
 - **The overnight check.**
   - Every night it reads the EUVD exploited list (CISA KEV and EU KEV) and checks each new entry against the SBOM of every firmware version you ship. The firmware versions live in Assets.
   - It opens a Jira Service Management case only when shipped firmware is in range. On our demo site, the check went from reading the lists to five open cases in 8 seconds.
@@ -63,6 +98,61 @@ CRA Desk moves the investigation before the clock and keeps the legal decisions 
 
 ## How we built it (technology requirement)
 
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 230}}}%%
+flowchart LR
+    subgraph people["People"]
+        cust["Customers report problems in the portal"]
+        lead["Product security lead"]
+        eng["Firmware team"]
+        agents["Build agents and AI clients"]
+    end
+    subgraph atl["Atlassian"]
+        jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
+        assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
+        cra2["Jira, project CRA2: fix tasks and firmware versions"]
+        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        mcp["MCP server of the app: 6 read-only tools"]
+    end
+    subgraph forge["CRA Desk, a Forge app"]
+        actions["8 actions for Rovo, 6 of them also MCP tools"]
+        jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
+        ui["UI Kit: admin page, CRA overview, CRA case panel"]
+        engine["Engine: SBOM matching, Article 14 deadlines, SRP field drafts, release gate"]
+        kvs[("Forge KVS: case documents, CVE index")]
+        triggers["Triggers: nightly check, hourly reminders, work item created, version released"]
+    end
+    srp["ENISA Single Reporting Platform: a web form, no API"]
+    feeds["Public data, read only: CISA KEV, ENISA EUVD, NVD, cve.org"]
+
+    cust --> jsm
+    lead == "decides in the CRA case panel" ==> jsm
+    lead == "asks in Rovo chat" ==> rovo
+    lead -. "submits by hand" .-> srp
+    eng -- "plans and releases fixes" --> cra2
+    agents -- "may this build ship?" --> mcp
+    jsm <-- "events, cases" --> forge
+    assets <-- "firmware, SBOMs" --> forge
+    cra2 -- "version released" --> forge
+    rovo -- "actions" --> forge
+    mcp -- "tools" --> forge
+    feeds -- "read nightly" --> forge
+
+    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    classDef outside fill:#FFFFFF,stroke:#8590A2,color:#172B4D,stroke-dasharray: 5 4
+    classDef product fill:#F7F8F9,stroke:#8590A2,color:#172B4D
+    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    class cust,lead,eng person
+    class agents,srp,feeds outside
+    class jsm,assets,cra2,rovo,mcp product
+    class triggers,jobs,ui,actions,engine,kvs app
+    style people fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style atl fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
+    style forge fill:#F5F9FF,stroke:#0C66E4,color:#0C66E4
+```
+
+*Thick arrows: a person decides. Dotted arrow: done by hand, outside Atlassian. Yellow: people. Grey: Atlassian products. Blue: the parts of the Forge app. Dashed: systems outside Atlassian. Public data is only read; no customer data leaves Atlassian.*
+
 CRA Desk is a Forge app (`nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
 
 | Forge module | Use |
@@ -82,7 +172,7 @@ Setup creates everything it needs:
 - a Jira software project for fix tasks and releases;
 - an Assets schema for products, firmware versions and SBOM components.
 
-The legal and matching logic lives in a pure engine with no Forge imports, tested with 78 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in 46 seconds.
+The legal and matching logic lives in a pure engine with no Forge imports, tested with 80 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in 46 seconds.
 
 Outbound calls are GET requests to four public sources: CISA, ENISA EUVD, NVD and cve.org. No customer data leaves Atlassian.
 
@@ -118,6 +208,23 @@ The **CRA Desk analyst** (`rovo:agent`) works on the same facts as the case pane
 - it saves drafts only after the person says so (`save-field-draft`).
 
 The drafts appear in the case panel with an **Agent draft** label and the source "Drafted by the CRA Desk analyst agent; check it". The person can edit them (relabelled as theirs) or revert them.
+
+```mermaid
+sequenceDiagram
+    actor Lead as Product security lead
+    participant Agent as Rovo agent<br/>CRA Desk analyst
+    participant App as CRA Desk
+    Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
+    Agent->>App: draft-srp-fields (read only)
+    App-->>Agent: the case's facts, each with its source
+    Agent-->>Lead: proposed text for each field, with sources
+    Lead->>Agent: Save them.
+    Agent->>App: save-field-draft, once per field
+    App-->>Agent: saved as Agent draft
+    Lead->>App: opens Notifications in the CRA case panel
+    App-->>Lead: fields labelled Agent draft, to edit or revert
+    Note over Lead,App: The agent cannot record awareness or a submission. A person submits on ENISA's SRP.
+```
 
 The agent's **reusable `rovo:skill`**, *cra-article-14-triage*, encodes the triage method:
 - one line per version with the rule and source;
@@ -176,4 +283,4 @@ CRA Desk helps prepare and track CRA Article 14 notifications. It is not legal a
 
 ## AI assistance
 
-*(human: review and adjust)* This entry was built with an AI coding agent (Claude Code), directed by the entrant: research, code, tests and documents. Libraries used: the Forge SDKs, React, esbuild and react-test-renderer. No pre-existing project code was used. The commit history shows the build.
+*(human: review and adjust)* This entry was built with an AI coding agent (Claude Code), directed by the entrant: research, code, tests, documents and diagrams. Libraries used: the Forge SDKs, React, esbuild and react-test-renderer. The diagrams are written in Mermaid and exported with mermaid-cli. No pre-existing project code was used. The commit history shows the build.

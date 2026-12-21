@@ -100,7 +100,7 @@ async function shot(name, url, waitText, before) {
 
 try {
   await shot(`issue-${caseKey}`, `${site}/browse/${caseKey}`, 'CRA case');
-  await shot('admin', `${site}/jira/settings/apps/${APP_ID}/${ENV_ID}`, 'Checks every newly exploited vulnerability');
+  await shot('admin', `${site}/jira/settings/apps/get-started/${APP_ID}/${ENV_ID}`, 'Checks every newly exploited vulnerability');
   await shot('overview', `${site}/jira/servicedesk/projects/${project}/queues`, 'Due next', async () => {
     const link = page.getByRole('link', { name: 'CRA overview' }).first();
     await link.waitFor({ timeout: 45000 });

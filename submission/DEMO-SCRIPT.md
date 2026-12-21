@@ -84,6 +84,7 @@ Spoken words: about 316, roughly 2:15 at a calm 140 words a minute, which leaves
 1. Run `scripts/demo-reset.sh` (about 2 minutes). The case history then genuinely shows the case opened the night before ("Last night CRA Desk checked…").
 2. If an admin has not yet enabled the MCP tools, do it now: BLOCKERS.md step 1. The reset keeps the installation, so once enabled they stay enabled.
 3. Open CRA-5 and make sure the CRA case panel shows. If it does not, use **Show for all work items** (BLOCKERS.md step 3).
+4. JSM gives every new service project two default SLAs, and the case view shows them ("Time to first response within 1h", "Time to resolution within 24h"). On camera, "24h" next to the 24-hour early warning invites confusion. Remove both in the CRA project under **Space settings › SLAs** (the reset recreates the project, so do it after each reset), or keep that part of the case view out of frame.
 
 **Browser:**
 - Signed-in Chrome, 1920×1080, Jira in English, light theme, zoom 110%.

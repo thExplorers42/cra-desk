@@ -10,7 +10,7 @@
 2. Choose your site and approve the permissions. The app reads and writes Jira work items, JSM request types and Assets objects. It reads four public vulnerability feeds (CISA, ENISA EUVD, NVD and cve.org).
 
 ## 2. Set up (about 30 seconds)
-1. In Jira, go to **Apps › Manage your apps › CRA Desk**, or open the app's **Get started** link.
+1. In Jira, open **Settings (⚙) › Marketplace apps**, then choose **CRA Desk** in the sidebar's **Apps** list. (The app's **Get started** link opens the same page.)
 2. Click **Set up CRA Desk**. The project keys default to **CRA** (the service project for exposure cases) and **CRA2** (firmware fix tasks and releases). Change them if your site already uses these keys. Setup creates:
    - the JSM service project, its internal request type "Exposure case", and the fields "CRA status" and "CRA next deadline" on the case screen;
    - the software project for firmware fixes;
@@ -21,6 +21,8 @@ If a step says "CRA Desk is still starting on this site: its job queue is not re
 
 ## 3. Show the case panel on every work item (once)
 Open any case, for example **CRA-5**. Click the **CRA case** button under the summary. In the panel's **…** menu, choose **Show for all work items**.
+
+The case also shows JSM's own SLAs, which every new service project gets ("Time to first response", "Time to resolution"). They are not CRA deadlines; CRA Desk's clocks are in its panel, in the "CRA next deadline" field and on the CRA overview. If they distract, remove them in the CRA project under **Space settings › SLAs** (Jira now calls projects spaces).
 
 ## 4. The journey in five minutes
 1. **Overview.** Open the **CRA vulnerability desk** project, then **Queues › Apps › CRA overview**. You see:
@@ -70,7 +72,7 @@ The agent never records awareness or decides on its own, and never claims anythi
 The tools are check-exposure, release-gate, list-deadlines, get-case, find-cases and draft-srp-fields. They are read-only; writing stays in Jira and in Rovo, where a person confirms. For an agent that checks builds in CI, a ready-made skill file is in [`submission/skills/cra-desk-release-gate/SKILL.md`](skills/cra-desk-release-gate/SKILL.md) (MIT).
 
 ## 7. Your own firmware (optional)
-Go to **Apps › CRA Desk › Product line › Add firmware version**. Upload a CycloneDX or SPDX JSON SBOM, choose the product, version, status and markets, then click **Add and check**. The **Release gate** tab checks an SBOM without saving it.
+Open **Settings (⚙) › Marketplace apps › CRA Desk**, then **Product line › Add firmware version**. Upload a CycloneDX or SPDX JSON SBOM, choose the product, version, status and markets, then click **Add and check**. The **Release gate** tab checks an SBOM without saving it.
 
 ## Clean up
 Uninstalling CRA Desk removes its stored cases and settings. The projects (CRA, CRA2) and the Assets schema "CRA Desk products" stay, and you can delete them in Jira settings and Assets.

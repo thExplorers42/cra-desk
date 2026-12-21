@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor Lead as Product security lead
+    participant Agent as Rovo agent<br/>CRA Desk analyst
+    participant App as CRA Desk
+    Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
+    Agent->>App: draft-srp-fields (read only)
+    App-->>Agent: the case's facts, each with its source
+    Agent-->>Lead: proposed text for each field, with sources
+    Lead->>Agent: Save them.
+    Agent->>App: save-field-draft, once per field
+    App-->>Agent: saved as Agent draft
+    Lead->>App: opens Notifications in the CRA case panel
+    App-->>Lead: fields labelled Agent draft, to edit or revert
+    Note over Lead,App: The agent cannot record awareness or a submission. A person submits on ENISA's SRP.

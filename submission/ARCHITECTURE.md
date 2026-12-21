@@ -2,7 +2,7 @@
 
 ![CRA Desk: how it fits together](architecture.png)
 
-The source is [architecture.svg](architecture.svg) (hand-drawn, editable).
+The source is [architecture.svg](architecture.svg) (hand-drawn, editable). Simpler Mermaid versions of the user flow and of this picture are at the top of the README and in its "How it works" section; their sources and PNG copies are in [diagrams/](diagrams/).
 
 ## One vulnerability, end to end
 
@@ -27,10 +27,31 @@ The source is [architecture.svg](architecture.svg) (hand-drawn, editable).
 6. **Fix.** Releasing the CRA2 version (`avi:jira:released:version`) records the fix as available for that product and starts the final-report clock. It also marks the firmware as on the market.
 7. **Gate.** `release-gate` (`src/engine/gate.js`) checks any SBOM, or a recorded firmware version, against the whole exploited index. It answers pass, review or fail, and counts what it could not check. It is used on the admin page, by the Rovo agent and over MCP.
 
+### The agent drafts, a person decides
+
+The Rovo agent reads the case through actions and writes only narrative field drafts, and only when the person asks:
+
+```mermaid
+sequenceDiagram
+    actor Lead as Product security lead
+    participant Agent as Rovo agent<br/>CRA Desk analyst
+    participant App as CRA Desk
+    Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
+    Agent->>App: draft-srp-fields (read only)
+    App-->>Agent: the case's facts, each with its source
+    Agent-->>Lead: proposed text for each field, with sources
+    Lead->>Agent: Save them.
+    Agent->>App: save-field-draft, once per field
+    App-->>Agent: saved as Agent draft
+    Lead->>App: opens Notifications in the CRA case panel
+    App-->>Lead: fields labelled Agent draft, to edit or revert
+    Note over Lead,App: The agent cannot record awareness or a submission. A person submits on ENISA's SRP.
+```
+
 ## Design choices that matter
 
 - **Two timestamps, kept apart.** *Signal received* is automatic: the vulnerability appeared on a list. *Awareness determined* is a person's decision, with a reasonable degree of certainty, that it is exploited in their product (Commission Guidance C/2026/6013 paras 213 and 218). Only the second starts a clock, so the slow investigation can run before anyone is under one.
-- **Per product.** There is one notification per product where the vulnerability is exploited. The awareness dialog preselects the products that the linked evidence names.
+- **Per product.** There is one notification per product where the vulnerability is exploited. The awareness dialog preselects the products that the linked evidence names. When a case already has clocks running for a product, adding another product shows that one as "clocks already running" and does not offer it again.
 - **The final report counts from the fix, not from the notification.** For an actively exploited vulnerability, Art 14(2)(c) counts the final report from when a corrective measure is available. The SRP's own counters do not (ENISA SRP FAQ Q26), so CRA Desk computes from the legal trigger.
 - **A pure engine.** Matching, version logic, code presence, deadlines, drafts, case state and the gate live in `src/engine/` with no Forge imports. They are tested with `node:test` against real CVE records, NVD answers and OpenWrt SBOMs. The backend is thin glue around them.
 - **The case document is the source of truth.** The case lives in KVS. The Jira work item carries a marker entity property (which drives the panel's display condition) and two custom fields for queues and JQL.
@@ -66,7 +87,7 @@ The source is [architecture.svg](architecture.svg) (hand-drawn, editable).
 
 ## How it was verified
 
-- `npm test`: 78 tests. They cover the engine on real records, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
+- `npm test`: 80 tests. They cover the engine on real records, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
 - `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install (21 Dec 2026).
 - `scripts/demo-reset.sh`: clear the app's storage, delete, setup and demo load, about 2 minutes, keeping the installation (and so the admin's MCP tools setting). `--reinstall` uninstalls and reinstalls instead, about 5 minutes. On a fresh install the check went from reading the lists to five open cases in 8 s.
 - `forge lint`: no issues. `forge logs` shows each action and trigger as `action <name>: ok (<ms>)`.
