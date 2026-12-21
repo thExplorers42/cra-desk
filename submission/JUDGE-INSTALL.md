@@ -1,7 +1,7 @@
 # CRA Desk: install and try it (about 15 minutes)
 
 ## What you need
-- An Atlassian Cloud site with **Jira**, **Jira Service Management with Assets** and **Rovo**, for example a free developer site.
+- An Atlassian Cloud site with **Jira**, **Jira Service Management with Assets** and **Rovo**. A Forge demo site works (`forge site provision`: Jira, JSM and Rovo with demo data). A free Cloud developer site does not include Rovo, so use a demo site to try the agent.
 - Site admin rights. Setup creates two projects and an Assets schema; enabling MCP tools is an admin setting.
 - For the MCP part: an MCP client such as Claude Code, Claude Desktop, Cursor or VS Code.
 
