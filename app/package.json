@@ -6,7 +6,7 @@
   "scripts": {
     "test": "node --test \"test/**/*.test.mjs\""
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "@forge/api": "^8.6.1",
     "@forge/bridge": "^7.5.1",

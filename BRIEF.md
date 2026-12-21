@@ -15,7 +15,7 @@ Makers also need a way for outsiders to report vulnerabilities, and must know wh
 - **Verify every legal detail** against the official text on EUR-Lex: Regulation (EU) 2024/2847, Articles 13–14, and the applicability dates.
 
 Evidence files:
-- /Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/research/round3/d-specialized-industries/SUMMARY.md, forcing.md, voices.csv
+- The shared Codegeist research pack (not part of this repository): `codegeist-context/research/round3/d-specialized-industries/` SUMMARY.md, forcing.md, voices.csv
 - Practitioner complaints are thin. The pressure is legal, so look for more real practitioner discussion: PSIRT teams, product security, r/cybersecurity, OpenSSF, Eclipse ORC WG.
 
 ## Pitch line (video only)

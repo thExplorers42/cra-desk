@@ -168,6 +168,10 @@ npm test                  # 90 tests: version ranges, SBOM parsing, code presenc
 
 Then follow the install steps above. `forge lint` should report no issues.
 
+- **Rovo.** The agent needs a site with Rovo. A Forge demo site (`forge site provision`) has Jira, JSM with Assets, and Rovo; a free Cloud developer site has no Rovo.
+- **MCP tools.** They are off on each site until a site admin enables them: admin.atlassian.com › **Apps › Sites ›** your site **› Connected apps › CRA Desk › View app details**, then under "Expose tools to MCP-compatible apps" choose **Enable tools**, then **Enable**. Your server address is `https://mcp.atlassian.com/forge/<app id>`, where `<app id>` is the part after `app/` in `app.id` of `app/manifest.yml` (written by `forge register`).
+- **No other configuration.** The app itself needs no API keys or environment variables: the vulnerability feeds it reads are public. Only the optional test harness below uses a variable and a local `.env` file.
+
 ### The test harness (optional, for the developer's own site)
 
 The scripts in `scripts/` drive the real backend on a site without a browser. They read `FORGE_EMAIL`, `FORGE_API_TOKEN` and `FORGE_TEST_SITE` from the file named by `CRA_DESK_ENV` (default: `../../codegeist-context/.env` from this folder) and never print them. Everything they print has the site host and e-mail addresses masked.
@@ -231,3 +235,11 @@ The demo maker (Nordhafen Networks GmbH), its products, version numbers, markets
 - **Matching.** Matching covers the Linux kernel (per-branch fixes from the kernel CNA) and CPE-identified packages with NVD ranges, including letter-suffix versions such as OpenSSH 9.8p1. Vulnerabilities without product data in NVD yet are counted as not analysed.
 - **Law.** Deadlines follow Art 14 as calendar hours from the awareness time a person records (Commission Guidance C/2026/6013 paras 213, 217 and 218). Weekend and holiday handling is not addressed by the CRA; CRA Desk does not extend deadlines. This is not legal advice.
 - **No SRP submission.** The SRP has no API. CRA Desk prepares the fields and records what was submitted.
+
+## AI assistance
+
+This project was built with an AI coding agent (Claude Code), directed by the entrant: research, code, tests, documents and diagrams. Libraries: the Forge SDKs and React in the app; esbuild and react-test-renderer for the tests. The diagrams are written in Mermaid. No pre-existing project code was used; the commit history shows the build.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Data from the sources above keeps its own terms.

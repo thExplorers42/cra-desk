@@ -41,8 +41,4 @@
 - `scripts/preview/`: the local Atlaskit preview and the live screenshot script (dev only).
 - Keys and URLs are in `.secrets/` (git-ignored, never printed).
 
-**Buddy watch:**
-- MCL resumed itself at the 04:40 UTC reset. Checked at 05:21 and 06:25 UTC: running, no action needed.
-- About 09:00 UTC: MCL had stopped on Claude-mon's limit (08:14, resets 11:00). As CRA ended its turn, MCL was moved to Claude-yog and resumed (COORDINATION.md). Account order now: yog → shi → mon; vik and sau are not used.
-
 _Last updated: 2026-12-21 09:00 UTC_

@@ -1,0 +1,341 @@
+# CRA Desk: Devpost submission pack (Codegeist 2026)
+
+Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of **22 Dec 2026, 20:00 UTC**. Nothing has been published yet: there is no public repo, no video and no Devpost entry. Steps marked **HUMAN** need the user.
+
+| | |
+|---|---|
+| Elevator pitch | **Hacked routers. 24 hours to warn the EU.** |
+| Category | Apps for Specialized Industries |
+| Bonus prizes | Best app with Atlassian MCP (lead), Best Agents |
+| Video | **VIDEO: none yet** (the film is being made separately) |
+| Install link | not created yet, **HUMAN** (section 5) |
+| Repo | `github.com/thexplorers42/cra-desk`, **PUSH-READY: yes** (section 7) |
+| Images | 9 files in [`devpost/`](devpost/) (section 8) |
+
+---
+
+## 1. Name and elevator pitch
+
+**Name:** CRA Desk
+
+**Elevator pitch options** (about 8 words or fewer):
+
+| # | Pitch | Words | Why, and the catch |
+|---|---|---|---|
+| 1 | **Hacked routers. 24 hours to warn the EU.** | 8 | Stakes, one hard number and who is watching. It holds back the twist: the check has already run, and the clock starts only when a person says so. It matches both thumbnails. **My pick.** |
+| 2 | Your routers were rooted. Is it your firmware? | 8 | A question that puts the reader in the security lead's chair. It echoes the customer's question in the film ("Is our firmware affected?"), which the YouTube thumbnail also asks. |
+| 3 | Is it your firmware? You have 24 hours. | 8 | The same question with the clock, but a little generic. |
+| 4 | 178 exploited bugs since September. Which hit yours? | 8 | Concrete and real (21 Dec 2026), but it comes from a live list, so the number goes stale. |
+| 5 | Exploited tonight. Checked by morning. Reported by you. | 8 | Good rhythm and shows the human gate, but softer than a hard deadline. |
+| 6 | The list starts the investigation. You start the clock. | 9 | The app's own tagline. It is precise, but it explains the twist instead of teasing it, so it works better as the film's last line. |
+| 7 | Rooted at 17:50. Early warning due in 24 hours. | 9 | From the first script ("ten to six"). The film no longer names a time, so it would not match the video. |
+
+**Pick: 1, "Hacked routers. 24 hours to warn the EU."**
+
+---
+
+## 2. Category and bonus prizes
+
+**Category: Apps for Specialized Industries.** CRA Desk serves one regulated industry: makers of connected products sold in the EU, such as routers and gateways. Its user is the product security lead, who has had to meet the reporting duty of Article 14 of the Cyber Resilience Act since 11 Sep 2026.
+
+**Bonus prizes to opt into (an entry wins at most one, so MCP goes first):**
+1. Best app with Atlassian MCP
+2. Best Agents (Rovo)
+
+**Not opted into:**
+- Teamwork Graph: the app neither writes to nor reads from the Teamwork Graph.
+- Best Marketplace published app: the app is not published or submitted for listing.
+
+### Write-up: Best app with Atlassian MCP (paste)
+
+> CRA Desk's `rovo:mcp` module exposes six read-only tools through the Atlassian MCP server: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. The main client is a build engineer's coding agent. Before a release, it sends the firmware's full SBOM (CycloneDX or SPDX JSON) to `release-gate` and gets pass, review or fail, with each exploited CVE and the version that fixes it. Every call runs as the signed-in person (OAuth) and is checked against that person's Jira permissions. On 21 Dec 2026 a real MCP client called all six tools. On the production installation, the gate answered PASS for Branch Router 3.1's 17 KB OpenWrt SBOM, and FAIL for 3.0 on three exploited kernel CVEs, each answer in under a second. An open-source `SKILL.md` (MIT) teaches third-party agents to use the gate.
+>
+> **Judges: switch on the MCP tools first.** Go to admin.atlassian.com › Apps › Sites › your site › Connected apps › CRA Desk › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. Then connect a client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+
+### Write-up: Best Agents (paste)
+
+> The CRA Desk analyst (`rovo:agent`) works from the same facts as the case panel, through eight `action` modules and a reusable `rovo:skill` (cra-article-14-triage, MIT). It does four things:
+> - explains a case version by version, with sources;
+> - answers questions such as "is Edge Gateway 4.1 affected?" from the live CVE record;
+> - lists the deadlines due next;
+> - drafts the narrative fields of ENISA's reporting form.
+>
+> It saves drafts only when the person says so, after Rovo's own review card. In the case panel, the drafts carry an "Agent draft" label and can be edited or reverted. It never records awareness or a submission, and every action first checks the caller's Jira permissions. On 21 Dec 2026, in Rovo chat, it explained the CVE-2026-52910 case and drafted three notification fields, which it saved only after the person confirmed. `forge logs` shows each call made with that person's account.
+
+---
+
+## 3. Devpost story ("About the project")
+
+Paste everything from "### Inspiration" to the end of "### AI assistance" (between the two rules below). The image paths point to `submission/devpost/`. Upload those files through Devpost's gallery uploader first, then replace each `devpost/…` path with its Devpost CDN URL (hackathon-submit skill, section 4, step 3). Devpost renders `###` headings.
+
+---
+
+### Inspiration
+
+Since 11 September 2026, EU law has given a router maker 24 hours to warn ENISA once it learns its firmware is exploited. Today, the checking starts after the alarm.
+
+### What it does
+
+Every night, CRA Desk checks newly exploited vulnerabilities against the SBOM of every firmware version in Assets. A match opens a Jira Service Management case with the answer ready: a verdict per version, with its source, and whether the vulnerable code ships at all. Customer reports of rooted devices are suggested as evidence. No legal clock runs until a person records awareness. Then CRA Desk tracks the 24-hour, 72-hour and final-report deadlines and prepares ENISA's form fields, with a Rovo agent drafting the text. Build agents ask over MCP: may this firmware ship?
+
+**Measured on our demo site, 21 Dec 2026:** five cases in under 7 s; in four, the vulnerable code isn't shipped or isn't reachable.
+
+![The CRA case panel's Exposure tab for CVE-2026-52910 on the demo site. The summary line reads "4 in range · 2 have the fix · 1 not shipped yet". Each firmware version is listed with its kernel version, its verdict (in range, or not affected because it includes the fix), the fixed kernel version and a suggested decision. The code-presence note says net/core/filter.c is core networking, built into every Linux kernel.](devpost/gallery-1-answer-first.png)
+
+![The CRA case panel for CVE-2026-53266. The version numbers are in range, but the vulnerable code is ebtables, and no ebtables module package is in any SBOM. CRA Desk suggests "not affected" for every version in range and names the kernel option to confirm: CONFIG_BRIDGE_NF_EBTABLES is not built in.](devpost/gallery-2-noise-removed.png)
+
+![The Notifications tab after a person recorded awareness for Branch Router. The early warning is due in 23 h 14 min (within 24 hours, Art 14(2)(a)) and the vulnerability notification in 2 days 23 h (within 72 hours, Art 14(2)(b)). The final report waits for a corrective or mitigating measure, then is due within 14 days (Art 14(2)(c)). Each stage has Prepare and Record buttons.](devpost/gallery-3-clocks.png)
+
+![Two Rovo chat panels with the CRA Desk analyst agent. Left: it explains the CVE-2026-52910 case version by version, citing the CVE record of the kernel's CNA. Right: asked to "Save them.", Rovo first shows its own "Please review" card for the "Save notification field draft" action, with the case key, field ID, product and value.](devpost/gallery-4-rovo-agent.png)
+
+![A terminal transcript, typeset unchanged, of a real MCP client calling release-gate on the production installation on 21 Dec 2026 at 13:58 UTC. Branch Router 3.1's 17 KB OpenWrt SBOM gets "PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs." Branch Router 3.0 gets "fail", with CVE-2026-46300 fixed in 6.12.91, CVE-2026-52910 fixed in 6.12.94 and CVE-2026-53362 fixed in 6.12.95.](devpost/gallery-5-mcp-release-gate.png)
+
+![User flow in two stages. Investigate, with no legal clock running: every night CRA Desk checks new exploited CVEs against the firmware SBOMs and opens a case; a customer report is suggested as evidence; a person confirms the decisions and records awareness, which starts the Article 14 clocks. Report and fix, under the clock: CRA Desk prepares the SRP fields and the Rovo agent drafts the text; a person submits on ENISA's platform; a build agent asks over MCP whether the fixed firmware may ship; releasing the fix in Jira starts the final-report clock.](devpost/diagram-user-flow.png)
+
+### How we built it
+
+A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with eight actions, and `rovo:mcp`. Its engine is JavaScript with 90 tests.
+
+![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the CRA Desk analyst agent) and the app's MCP server (6 read-only tools). The CRA Desk Forge app contains 8 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
+
+### How it meets the Forge requirement
+
+CRA Desk is built entirely on Forge (`app/manifest.yml`, runtime `nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
+- `jira:adminPage` (setup, demo product line, firmware upload, release gate), `jiraServiceManagement:queuePage` ("CRA overview"), `jira:issuePanel` ("CRA case") and two `jira:customField` ("CRA status", "CRA next deadline");
+- two `scheduledTrigger` (nightly check, hourly reminders), two `trigger` (work item created, version released) and a `consumer` on a Forge queue for jobs;
+- `rovo:agent`, `rovo:skill` and eight `action` modules, plus `rovo:mcp` with six read-only tools.
+
+Its data lives in Jira, JSM, Assets and Forge KVS. Its only outbound calls are GET requests for public vulnerability data (CISA, ENISA EUVD, NVD, cve.org). No customer data leaves Atlassian.
+
+### Challenges we ran into
+
+- **Reading the law precisely.** Appearing on an exploited list is not "awareness". The clocks start when a person records exploitation in their own product, and the final report counts from the fix.
+- **Kernel version ranges.** The kernel CNA gives a fixed version per stable branch, while NVD often gives one coarse range. CRA Desk uses the CNA's ranges first and flags disagreements.
+- **"Is the code even there?"** We map a CVE's files to kernel subsystems and OpenWrt module packages. The result is a suggestion with evidence, never a silent "not affected".
+- **Surprises on a live site.** Jira hides app fields that aren't on a screen. JSM's default automation reopens resolved requests on any comment. Forge queues refuse pushes right after a deploy.
+
+### Accomplishments that we're proud of
+
+- The whole journey passes a 10-step scripted check on a live site: 63 s on the final code, and 46 s on a fresh install.
+- Real data end to end: live exploited lists, real CVE records and real OpenWrt SBOMs.
+- Every agent draft shows its source and can be edited or reverted. The agent and the MCP tools answer only with what the caller can see in Jira, and a JSM customer's calls were refused.
+
+### What's next
+
+Next come Yocto and Buildroot SBOMs with kernel-config upload, customer replies drafted from the same verdicts, and a Marketplace listing.
+
+### Try it
+
+- **You need** a site with **Jira Service Management Standard, Premium or Enterprise** (CRA Desk keeps firmware in Assets) and **Rovo** for the agent. A Forge demo site (`forge site provision`) has both. Free Cloud developer sites have no Rovo.
+- **Install** with the link below. Then go to **Settings (⚙) › Marketplace apps › CRA Desk**, click **Set up CRA Desk**, then **Load demo product line** (about 20 seconds), and open the case for **CVE-2026-52910**. The lists are live, so case keys can differ, which is why the guide names each case by its CVE.
+- **Switch on the MCP tools** (an admin does this once per site): go to admin.atlassian.com › Apps › Sites › your site › Connected apps › CRA Desk › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+
+### Links
+
+- Install link: *(HUMAN: the production sharing link, section 5)*
+- Judge guide (about 15 minutes): https://github.com/thexplorers42/cra-desk/blob/main/submission/JUDGE-INSTALL.md
+- Code (MIT): https://github.com/thexplorers42/cra-desk
+- Agent skill for MCP clients: https://github.com/thexplorers42/cra-desk/blob/main/submission/skills/cra-desk-release-gate/SKILL.md
+- Video: *(HUMAN: YouTube link)*
+
+CRA Desk helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and its customers are fictional; the firmware contents and the vulnerability data are real.
+
+### AI assistance
+
+This entry was built with an AI coding agent (Claude Code), directed by the entrant: research, code, tests, documents and diagrams. No pre-existing project code was used. The first commit is from 20 Dec 2026, and the commit history shows the build. *(HUMAN, after the film is cut: add its voice credit, for example "The film's narration uses an AI voice.")*
+
+---
+
+## 4. Built with (lowercase tags, type each one and press Enter)
+
+`forge, forge-ui-kit, jira-service-management, atlassian-assets, jira, rovo, atlassian-mcp, mcp, forge-kvs, forge-async-events, javascript, node.js, react, cisa-kev, enisa-euvd, nvd-api, cve, cyclonedx, spdx, openwrt, mermaid`
+
+Left out on purpose, because they are development tools only: esbuild and react-test-renderer (tests), and Atlaskit and playwright-core (local screen previews).
+
+---
+
+## 5. Judge install
+
+**No installation link exists yet.** `submission/JUDGE-INSTALL.md` step 1 still says "(install link, added when the app is shared)". **HUMAN** steps, in this order:
+
+1. **After the film is final, remove the test-harness key from production** (BLOCKERS.md 5, about 5 minutes):
+   ```bash
+   cd apps/cra-desk
+   scripts/forge.sh variables unset -e production CRA_HARNESS_KEY
+   scripts/forge.sh deploy -e production --non-interactive
+   scripts/harness.sh status        # must now fail with 404
+   ```
+2. **Turn on sharing and copy the production link.** Open developer.atlassian.com/console/myapps, choose **CRA Desk**, open **Distribution** and turn on sharing. The console asks a few privacy and security questions first. Facts for the answers:
+   - CRA Desk keeps its case documents and settings in Forge storage. They include Atlassian account IDs: who did each step, and the SRP representatives. It also creates work items and Assets objects on the customer's own site.
+   - Its only outbound calls are GET requests for public vulnerability data (`manifest.yml` › `external.fetch`, all `inScopeEUD: false`). No customer data leaves Atlassian.
+   - It needs no API keys from the customer.
+
+   Then choose the **Production** environment and copy the installation link.
+3. **Paste the link** into:
+   - `submission/JUDGE-INSTALL.md`, step 1;
+   - `README.md`, "Install and try it", step 1;
+   - `submission/DEVPOST.md`;
+   - Devpost: "Try it out", the story's Links section, and any installation question.
+
+   Commit, then push (section 7).
+4. **Recommended, about 15 minutes:** do a clean install on a second site that has never had CRA Desk, using the link and following JUDGE-INSTALL.md word for word (BLOCKERS.md 4). This judge path has not been tested yet.
+
+The judges' MCP step, which they do on their own site, is in the bonus write-up, in the story's "Try it" section and in JUDGE-INSTALL.md section 6.
+
+---
+
+## 6. Video
+
+**VIDEO: none yet.** `submission/film/` has no MP4. The film (about 2:50) is being recorded separately on the production installation. When it exists, use the fields below. The Codegeist rules want it **under 5 minutes and public on YouTube**, showing the project working and the bonus prize parts (the Rovo agent and the MCP release gate).
+
+**TITLE (DRAFT):**
+- `CRA Desk · hacked routers, 24 hours to warn the EU` (pick: it matches the elevator pitch and the thumbnails)
+- `CRA Desk · is it our firmware? 24 hours to answer`
+
+Don't use "Friday, ten to six": the film no longer names a day or a time. Keep the twist out of the title.
+
+**DESCRIPTION (DRAFT):**
+> Two routers rooted, and 24 hours to warn the EU. CRA Desk is a Forge app for Jira Service Management. Every night it checks newly exploited vulnerabilities against the SBOM of each firmware version you ship. It runs the Cyber Resilience Act Article 14 clocks once a person records awareness, and it lets build agents ask over MCP whether firmware may ship. It is not legal advice and does not submit anything to ENISA.
+>
+> Try it: (install link) · Code: https://github.com/thexplorers42/cra-desk · Built for Atlassian Codegeist 2026.
+>
+> In this film:
+> - the maker (Nordhafen Networks GmbH), its products and the customer are fictional;
+> - the firmware contents are real OpenWrt SBOMs, and the exploited lists, CVE records and fixed versions are live data, read on 21 Dec 2026;
+> - the SRP reference DEMO-EW-0001 is a demo value, and nothing was submitted to ENISA;
+> - every step was recorded on 21 Dec 2026, and waits are cut;
+> - an AI agent drove the browser, and the narrator is a dramatised product security lead.
+
+**CREDITS (DRAFT skeleton; confirm each line after the cut):**
+> - Narration: AI voice (Azure AI Foundry text-to-speech). *(planned; confirm)*
+> - Music: a simple pulse synthesized for this film, with no third-party music. *(planned; confirm)*
+> - Data: CISA Known Exploited Vulnerabilities catalog (CC0 1.0). ENISA EUVD (reproduction authorised with acknowledgement; no endorsement implied). This product uses the NVD API but is not endorsed or certified by the NVD. CVE records © The MITRE Corporation (CVE Terms of Use). OpenWrt release SBOMs from downloads.openwrt.org.
+
+**Upload settings:**
+- Visibility: **Public**. The rules say "public on YouTube", while the hackathon-submit skill's default is Unlisted.
+- "No, it's not made for kids".
+- Altered or synthetic content: the footage is real screen recording, and the narrator is a fictional person with an AI voice (no real person's voice is cloned). The user decides how to answer.
+- Thumbnail: [`devpost/youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) (0.25 MB), unless the film comes with its own `submission/film/thumbnail.png`.
+- After the upload, add the link to Devpost's video field and to the README under "Built for Atlassian Codegeist 2026 on Forge." (`Demo video: https://youtu.be/<id>`).
+
+---
+
+## 7. Repo readiness: `github.com/thexplorers42/cra-desk`
+
+**Proposed name:** `thexplorers42/cra-desk` (public). It is a hackathon project, so it goes in the org, not a personal account.
+
+**What was checked on 21 Dec 2026** (no secret values were printed):
+- **Secrets:** no `.env`, key or credential file and no token pattern in any commit on `main`. No values from the local `.env` files appear in any commit, including the Forge account email and the demo site's host. `.env`, `.env.*`, `.secrets/`, `.forge/`, `.dev/` and `*.log` are ignored.
+- **Emails:** the only email addresses are the commit author identity (kept on purpose) and public role mailboxes in real public data: CVE records, NVD and a Fedora announcement list in the test fixtures and research notes. There is no personal or third-party private address, so nothing needs redacting.
+- **Private identifiers:** the account IDs in the test fixtures are zeroed placeholders. The only `atlassian.net` hosts are `example.atlassian.net` and three public PSIRT portals cited in `research/voices.md`. OCR of every committed image and every image in `submission/devpost/` found no account name, email or site host.
+- **Large files:** nothing over 5 MB in history. The largest file is `app/src/data/kev-index.json` (2.1 MB), and the repository is about 8 MB.
+- **Video:** none in history. `.gitignore` now keeps `*.mp4`, `*.mov`, `*.webm`, `*.mkv`, `*.m4v`, `submission/film/raw/` and audio under `submission/film/` out of git.
+- **Setup from scratch:** the README covers `forge register`, deploy, install, setup, the Rovo requirement, the MCP switch and endpoint, "no API keys needed", and the optional test-harness variables (`CRA_DESK_ENV` → `FORGE_EMAIL`, `FORGE_API_TOKEN`, `FORGE_TEST_SITE`). `npm test` passes 90 of 90 (Node 26, 21 Dec 2026).
+- **Fixed in the pack's commit:** an MIT `LICENSE` and `"license": "MIT"` in `app/package.json`; the video ignore rules; Rovo, MCP and configuration notes in the README, plus "AI assistance" and "License" sections; an absolute local path in `BRIEF.md` replaced; an internal note about agent accounts removed from `STATUS.md`.
+- **Not rewritten (information only):** older commits still contain absolute local paths (`/Users/<name>/…` in `BRIEF.md` and in early versions of four scripts) and that agent-account note. Neither is a secret, and the current files are clean. History is left as it is, because the film is being made in this repository and a rewrite would break that work.
+
+  Optional, only once nobody else is working in the repo. This replaces the local paths; the old note stays, and it is harmless:
+  ```bash
+  git branch backup/pre-public
+  printf '%s==>%s\n' "$HOME/" '~/' > /tmp/cra-paths.txt
+  uvx --from git-filter-repo git-filter-repo --refs main --replace-text /tmp/cra-paths.txt --force
+  ```
+
+**Push commands (HUMAN, after the user's "yes"):**
+```bash
+cd apps/cra-desk
+git log --oneline -3                 # check what is on main; the film work may have added commits
+git status --short                   # untracked film files are not pushed
+gh repo create thexplorers42/cra-desk --public --source . --remote origin
+git push -u origin main              # main only; never --all or --mirror (local backup branches and refs/t3/* stay local)
+gh repo view thexplorers42/cra-desk --json owner -q .owner.login   # must print thexplorers42 (any case)
+```
+
+**PUSH-READY: yes.** `main` holds no secrets, no private emails, no site host, no large files and no video. It has a licence, ignore rules for the film, and a README that sets the app up from scratch. Caveats:
+- The film work may add commits before the push. Look at them first: `git log <the pack's commit>..main`.
+- The history keeps the old local paths mentioned above, unless the user wants the optional rewrite.
+
+---
+
+## 8. Images (`submission/devpost/`)
+
+All are real screens of CRA Desk on the demo site, or real transcripts and diagrams. There is no fake UI. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
+
+| File | Size | Use | What it is |
+|---|---|---|---|
+| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "CRA Desk" with the hook "Hacked routers. 24 hours to warn the EU." over two tilted real cards (Exposure and Notifications) |
+| [`youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) | 1280×720, 0.25 MB | YouTube thumbnail | The real customer report from the film's recording ("Two Branch Router units on firmware 3.0 were rooted"), with "24 hours to warn the EU. Is it our firmware?" It does not give the twist away |
+| [`gallery-1-answer-first.png`](devpost/gallery-1-answer-first.png) | 1400×1620, 0.25 MB | Gallery and story | "The case opens with the answer": the Exposure tab for CVE-2026-52910 |
+| [`gallery-2-noise-removed.png`](devpost/gallery-2-noise-removed.png) | 1400×1602, 0.28 MB | Gallery and story | "The noise, removed": CVE-2026-53266, ebtables not shipped |
+| [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1410, 0.30 MB | Gallery and story | "The clocks start when a person says so": the Notifications tab |
+| [`gallery-4-rovo-agent.png`](devpost/gallery-4-rovo-agent.png) | 1400×1345, 0.30 MB | Gallery and story | "A Rovo agent that drafts, then waits": two real Rovo chat panels |
+| [`gallery-5-mcp-release-gate.png`](devpost/gallery-5-mcp-release-gate.png) | 1400×1318, 0.26 MB | Gallery and story | "A release gate for build agents, over MCP": the real transcript (`proof/mcp-release-gate-transcript-2026-12-21.txt`), typeset unchanged |
+| [`diagram-user-flow.png`](devpost/diagram-user-flow.png) | 1400×531, 0.16 MB | Gallery and story | The README's user-flow Mermaid diagram (`diagrams/user-flow.mmd`) |
+| [`diagram-architecture.png`](devpost/diagram-architecture.png) | 1400×892, 0.25 MB | Gallery and story | The README's architecture Mermaid diagram (`diagrams/architecture.mmd`) |
+
+**Gallery order and captions** (upload in this order):
+1. gallery-1: "The case opens with the answer."
+2. gallery-2: "The noise, removed."
+3. gallery-3: "The clocks start when a person says so."
+4. gallery-4: "A Rovo agent that drafts, then waits."
+5. gallery-5: "A build agent asks: may 3.1 ship?"
+6. diagram-user-flow: "Investigate first. Then the clock."
+7. diagram-architecture: "One Forge app across JSM, Assets, Jira and Rovo."
+
+Gallery 4 puts two real Rovo panels side by side, each cropped from a full frame (`gallery/03-rovo-answer.png`, `gallery/04-rovo-confirm.png`). Gallery 5 typesets the real terminal text in a larger font, because the original screenshot (`gallery/07-mcp-release-gate.png`) is unreadable at 1400 px. Its footer says so.
+
+---
+
+## 9. Final checklist
+
+**Done:**
+- [x] Pitch options and a pick, category, bonus choices and both bonus write-ups (including the MCP switch line).
+- [x] Devpost story at the skill's lengths, with "How it meets the Forge requirement", the testing note (Rovo-enabled site, Forge demo site), the MCP switch, links and an AI-assistance disclosure.
+- [x] Built-with tags.
+- [x] Nine images in `submission/devpost/`: real screens, viewed at 320 px, OCR-checked.
+- [x] Repo made push-ready: LICENSE, video ignore rules, README setup notes, AI disclosure, no local paths in the current files, main scanned. 90 of 90 tests pass.
+- [x] A draft YouTube title, description and credits.
+
+**Needs the user (HUMAN):**
+- [ ] When the film is final: remove `CRA_HARNESS_KEY` from production and redeploy (section 5, step 1).
+- [ ] Turn on sharing and copy the production install link, then paste it into JUDGE-INSTALL.md, README.md, DEVPOST.md and Devpost (section 5).
+- [ ] Recommended: a clean install on a second site with that link (BLOCKERS.md 4).
+- [ ] Say "yes" to create `thexplorers42/cra-desk` and push `main` (section 7).
+- [ ] Upload the film (Public, under 5 minutes), set the thumbnail, confirm the credits, and put the link into Devpost and the README (section 6).
+- [ ] Devpost:
+  - create the project with its name and elevator pitch;
+  - paste the story, then upload the thumbnail and the seven gallery images and swap the story's image paths for their CDN URLs;
+  - add the built-with tags, the links (install, repo, video), the category, both bonus prizes with their write-ups, and the required answers;
+  - tick the rules boxes, submit, and confirm "Submitted" appears exactly once.
+- [ ] Review the AI-assistance wording in the story and in README.md.
+- [ ] Optional: tick "Show for all work items" on the demo site's CRA case panel (BLOCKERS.md 3).
+
+---
+
+## Number sources
+
+Every number in this pack, and where it comes from. Paths are relative to the repository root.
+
+| Claim | Used in | Source |
+|---|---|---|
+| 1,896 exploited CVEs read (EUVD and CISA KEV) on 21 Dec 2026 | gallery 5 and its alt text | `submission/proof/demo-load-steps-2026-12-21.txt` line 14; `mcp-release-gate-transcript-2026-12-21.txt` line 17 |
+| 178 added since 11 Sep 2026; 5 name a product in the firmware | pitch option 4 | `demo-load-steps-2026-12-21.txt` line 15; production repeat in `production-walk-2026-12-21.txt` |
+| Five cases in under 7 s (lists read 08:36:31.067, fifth case 08:36:37.947 UTC) | story | `demo-load-steps-2026-12-21.txt` lines 2, 14, 20 |
+| Demo load about 20 s (08:36:18 → 08:36:38) | story's Try it section | `demo-load-steps-2026-12-21.txt` lines 5, 21 |
+| Four of five cases suggested "not affected" (code not present ×3, not in execute path ×1): "isn't shipped or isn't reachable" | story | `demo-load-steps-2026-12-21.txt` lines 16–19 |
+| CVE-2026-52910: 4 of 6 shipped versions affected; "4 in range · 2 have the fix · 1 not shipped yet" | gallery 1 | `demo-load-steps-2026-12-21.txt` line 20; `submission/gallery/01-exposure-cra5.png`; `JUDGE-INSTALL.md` section 4 step 2 |
+| CVE-2026-53266: ebtables, CONFIG_BRIDGE_NF_EBTABLES | gallery 2 | `submission/gallery/02-exposure-noise-cra1.png`; `demo-load-steps-2026-12-21.txt` line 16 |
+| 24 h, 72 h, final report 14 days after the fix; "23 h 14 min left", "2 days 23 h left" | story, gallery 3 | CRA Art 14(2); `submission/gallery/05-notifications.png`; `golden-journey-2026-12-21-v5.27.txt` lines 7, 9, 11 |
+| Release gate PASS: 13 identified products (46 packages) against 1896 exploited CVEs; 84 packages not checked | MCP write-up, gallery 5 | `mcp-release-gate-transcript-2026-12-21.txt` lines 16–17; `golden-journey-2026-12-21-v5.27.txt` line 10 |
+| 17 KB OpenWrt SBOM for Branch Router 3.1 | MCP write-up, gallery 5 | `mcp-release-gate-transcript-2026-12-21.txt` line 3 |
+| Branch Router 3.0 FAIL on three exploited kernel CVEs, each with its fixed version | MCP write-up, gallery 5 | `mcp-release-gate-transcript-2026-12-21.txt` lines 21–36 |
+| "Each answer in under a second" (719 ms and 367 ms) | MCP write-up | `mcp-release-gate-transcript-2026-12-21.txt` lines 35, 37 |
+| A real MCP client called all six tools as the signed-in person | MCP write-up | `submission/proof/forge-logs-mcp-client-2026-12-21.txt` (incl. line 24, draft-srp-fields) |
+| Rovo: explained the case, drafted three fields, saved after confirmation, each call with the person's account | Agents write-up | `submission/proof/rovo-chat-2026-12-21.md` lines 5–6, 15–25; production repeat in `production-walk-2026-12-21.txt` |
+| JSM customer and no-account calls refused | Accomplishments | `submission/proof/access-check-2026-12-21.txt` lines 18–20 |
+| 8 actions, 6 MCP tools, 2 custom fields, 2 scheduled triggers, 2 triggers, the module list | story, write-ups | `app/manifest.yml` |
+| 90 tests | story, section 7 | `cd app && npm test`, run on 21 Dec 2026: 90 pass, 0 fail; `README.md` |
+| Journey 10 of 10 PASS in 63 s (final code) and 46 s (fresh install) | Accomplishments | `submission/proof/golden-journey-2026-12-21-v5.27.txt` line 14; `golden-journey-2026-12-21.txt` line 13 |
+| 3 products, 7 firmware versions | images, JUDGE-INSTALL | `demo-load-steps-2026-12-21.txt` lines 6–13 |
+| First commit 20 Dec 2026 (23:05 UTC) | AI assistance | `git log --reverse` |
+| Largest file 2.1 MB, repo about 8 MB | section 7 | `git ls-files` sizes, `git count-objects -vH` |

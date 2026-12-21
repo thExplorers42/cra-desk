@@ -10,3 +10,15 @@ node_modules/
 .secrets/
 /.dev/
 scripts/preview/.bundle.*
+
+# Demo film: videos, raw footage and audio stay out of git until the film is public
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4v
+submission/film/raw/
+submission/film/**/*.wav
+submission/film/**/*.mp3
+submission/film/**/*.m4a
+submission/film/**/*.aac
