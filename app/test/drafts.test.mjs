@@ -79,7 +79,9 @@ test('edits win over drafts, are labelled, and length limits are checked', () =>
   const title = field(s, '2');
   assert.equal(title.overLimit, true);
   assert.equal(title.length, 256);
-  assert.equal(title.source, 'Edited by Dana Weber');
+  assert.equal(title.source, 'Edited');
+  assert.equal(title.editedBy, 'Dana Weber');
+  assert.equal(title.origin, 'person');
   assert.match(title.appDraft, /^Branch Router/);
   assert.equal(s.ready, false);
   assert.deepEqual(s.overLimit, ['Title']);
