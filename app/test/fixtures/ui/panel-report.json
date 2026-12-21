@@ -1,13 +1,13 @@
 {
  "mode": "report",
  "issue": {
-  "id": "66465",
+  "id": "66541",
   "key": "CRA-6"
  },
  "report": {
   "kind": "report",
   "suggestion": {
-   "caseId": "66449",
+   "caseId": "66516",
    "caseKey": "CRA-5",
    "cveId": "CVE-2026-52910",
    "strength": "strong",
@@ -21,12 +21,30 @@
     "rooted",
     "compromised"
    ],
-   "at": "2026-12-21T03:33:28.404Z"
+   "at": "2026-12-21T04:53:47.540Z"
   },
   "linkedCase": "CRA-5",
-  "linkedAt": "2026-12-21T03:34:05.857Z"
+  "linkedAt": "2026-12-21T04:53:54.142Z"
  },
  "openCases": [
+  {
+   "key": "CRA-3",
+   "cveId": "CVE-2025-39682",
+   "title": "CVE-2025-39682 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+   "state": "needs_assessment"
+  },
+  {
+   "key": "CRA-2",
+   "cveId": "CVE-2025-39964",
+   "title": "CVE-2025-39964 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+   "state": "needs_assessment"
+  },
+  {
+   "key": "CRA-4",
+   "cveId": "CVE-2026-46300",
+   "title": "CVE-2026-46300 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not in execute path)",
+   "state": "needs_assessment"
+  },
   {
    "key": "CRA-5",
    "cveId": "CVE-2026-52910",

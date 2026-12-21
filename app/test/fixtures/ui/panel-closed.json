@@ -1,7 +1,7 @@
 {
  "mode": "case",
  "issue": {
-  "id": "66445",
+  "id": "66512",
   "key": "CRA-1"
  },
  "case": {
@@ -19,14 +19,14 @@
   },
   "signal": {
    "dateAdded": "2026-09-18",
-   "firstSeenAt": "2026-12-21T01:11:44.580Z",
+   "firstSeenAt": "2026-12-21T04:17:59.017Z",
    "listedBy": [
     "CISA KEV"
    ]
   },
   "state": "closed",
   "stateText": "Closed",
-  "closedAt": "2026-12-21T03:31:34.369Z",
+  "closedAt": "2026-12-21T04:54:26.992Z",
   "closedBy": "557058:00000000-0000-4000-8000-000000000001",
   "title": "CVE-2026-53266 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
   "suggestion": {
@@ -44,7 +44,7 @@
    "shipped": 6,
    "unknown": 0
   },
-  "analysedAt": "2026-12-21T01:11:44.580Z",
+  "analysedAt": "2026-12-21T04:17:59.017Z",
   "sources": {
    "cna": true,
    "cnaName": "Linux",
@@ -99,15 +99,16 @@
     },
     "needsDecision": true,
     "decision": {
-     "at": "2026-12-21T03:24:55.984Z",
+     "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "",
+     "note": "Confirmed the CRA Desk suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
      "justificationLabel": "Vulnerable code not present"
-    }
+    },
+    "coveredBy": null
    },
    {
     "firmwareKey": "edge-gateway@4.1",
@@ -149,7 +150,8 @@
      "text": "Not affected: the version is outside the affected range."
     },
     "needsDecision": false,
-    "decision": null
+    "decision": null,
+    "coveredBy": null
    },
    {
     "firmwareKey": "branch-router@2.8",
@@ -197,15 +199,16 @@
     },
     "needsDecision": true,
     "decision": {
-     "at": "2026-12-21T03:24:55.984Z",
+     "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "",
+     "note": "Confirmed the CRA Desk suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
      "justificationLabel": "Vulnerable code not present"
-    }
+    },
+    "coveredBy": null
    },
    {
     "firmwareKey": "branch-router@3.0",
@@ -255,15 +258,16 @@
     },
     "needsDecision": true,
     "decision": {
-     "at": "2026-12-21T03:24:55.984Z",
+     "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "",
+     "note": "Confirmed the CRA Desk suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
      "justificationLabel": "Vulnerable code not present"
-    }
+    },
+    "coveredBy": null
    },
    {
     "firmwareKey": "branch-router@3.1",
@@ -299,7 +303,8 @@
      "text": "Not affected: the version is outside the affected range."
     },
     "needsDecision": false,
-    "decision": null
+    "decision": null,
+    "coveredBy": null
    },
    {
     "firmwareKey": "wi-fi-6-access-point@1.2",
@@ -347,15 +352,16 @@
     },
     "needsDecision": true,
     "decision": {
-     "at": "2026-12-21T03:24:55.984Z",
+     "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "",
+     "note": "Confirmed the CRA Desk suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
      "justificationLabel": "Vulnerable code not present"
-    }
+    },
+    "coveredBy": null
    },
    {
     "firmwareKey": "wi-fi-6-access-point@1.6",
@@ -396,7 +402,8 @@
      "text": "Not affected: the version is outside the affected range."
     },
     "needsDecision": false,
-    "decision": null
+    "decision": null,
+    "coveredBy": null
    }
   ],
   "suggestedDecisions": [],
@@ -407,37 +414,17 @@
   "possibleEvidence": [],
   "trail": [
    {
-    "at": "2026-12-21T03:31:34.370Z",
+    "at": "2026-12-21T04:54:26.992Z",
     "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
+    "what": "Closed the case: Not affected: the vulnerable module is not shipped."
    },
    {
-    "at": "2026-12-21T03:31:30.247Z",
+    "at": "2026-12-21T04:54:25.450Z",
     "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Reopened the case (closed 2026-12-21T03:28:29.455Z)."
+    "what": "Recorded Edge Gateway 3.4: not affected (vulnerable code not present); Branch Router 2.8: not affected (vulnerable code not present); Branch Router 3.0: not affected (vulnerable code not present); Wi-Fi 6 Access Point 1.2: not affected (vulnerable code not present). Note: Confirmed the CRA Desk suggestion."
    },
    {
-    "at": "2026-12-21T03:28:29.455Z",
-    "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
-   },
-   {
-    "at": "2026-12-21T03:28:27.168Z",
-    "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Reopened the case (closed 2026-12-21T03:24:57.880Z)."
-   },
-   {
-    "at": "2026-12-21T03:24:57.880Z",
-    "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
-   },
-   {
-    "at": "2026-12-21T03:24:55.984Z",
-    "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Recorded Edge Gateway 3.4: not affected (vulnerable code not present); Branch Router 2.8: not affected (vulnerable code not present); Branch Router 3.0: not affected (vulnerable code not present); Wi-Fi 6 Access Point 1.2: not affected (vulnerable code not present)."
-   },
-   {
-    "at": "2026-12-21T01:11:44.581Z",
+    "at": "2026-12-21T04:17:59.017Z",
     "by": null,
     "what": "Opened by the CRA Desk check: CVE-2026-53266 is on the exploited list (CISA KEV, added 2026-09-18) and touches firmware you ship. No legal clock has started."
    }
@@ -458,9 +445,9 @@
  },
  "nowWall": {
   "date": "2026-12-21",
-  "time": "04:37"
+  "time": "05:54"
  },
- "now": "2026-12-21T03:37:38.345Z",
+ "now": "2026-12-21T04:54:52.332Z",
  "justifications": [
   {
    "value": "component_not_present",

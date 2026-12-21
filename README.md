@@ -67,7 +67,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 71 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 76 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.
@@ -82,6 +82,19 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install).
 - `scripts/demo-reset.sh` puts the site back to a fresh install with the demo loaded. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own.
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
+- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files.
+
+### Looking at the screens without a browser (optional)
+
+The UI Kit screens can be drawn locally with the real Atlaskit components, from the saved resolver output above. Nothing is sent anywhere.
+
+```bash
+npm --prefix scripts/preview install       # Atlaskit, esbuild and playwright-core (dev only)
+node scripts/preview/render.mjs             # renders each screen and dialog to .dev/ui/*.json
+node scripts/preview/shoot.mjs              # draws them with Atlaskit in headless Chrome: .dev/shots/*.png
+```
+
+The frame around each screen (the issue column width, the page title) only imitates Jira, so use the shots for layout and wording, not as a final picture. For the real thing, `node scripts/preview/site-shots.mjs [CRA-5]` opens the site in a browser profile that is already signed in (set `CRA_DESK_BROWSER_PROFILE`) and saves the case panel, admin page and CRA overview to `.dev/site-shots/`. It stops with a clear message if the profile is not signed in or is open in another browser.
 
 ### Repository layout
 

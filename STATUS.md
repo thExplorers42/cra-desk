@@ -41,7 +41,9 @@
 - Keys and URLs are in `.secrets/` (git-ignored, never printed).
 
 **Buddy watch:**
-- MCL (shi) stopped at 00:35 on shi's limit, which resets at 04:40 UTC.
-- Check after 04:40 and resume it on shi.
+- MCL (shi) resumed itself at the 04:40 UTC reset and is running. No action was needed.
+- Next check about 05:25 UTC.
 
-_Last updated: 2026-12-21 04:33 UTC_
+**Now (optional polish):** a local Atlaskit preview of the three screens, from real backend answers. It follows the coordinator's 04:10 note: the agent browser cannot open the demo site yet. With it I can look at the screens and fix what looks off. Next comes a one-command screenshot script for the real site, for when the browser is signed in.
+
+_Last updated: 2026-12-21 04:41 UTC_

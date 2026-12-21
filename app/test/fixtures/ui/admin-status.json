@@ -4,21 +4,21 @@
  "demoLoaded": true,
  "projects": {
   "firmware": {
-   "id": "10217",
+   "id": "10223",
    "key": "CRA2",
    "name": "CRA firmware releases",
    "taskIssueTypeId": "10002"
   },
   "service": {
-   "caseIssueTypeId": "10002",
-   "id": "10216",
+   "caseIssueTypeId": "10005",
+   "id": "10222",
    "key": "CRA",
    "name": "CRA vulnerability desk",
-   "serviceDeskId": "26"
+   "serviceDeskId": "30"
   }
  },
  "assets": {
-  "schemaId": "17",
+  "schemaId": "19",
   "schemaKey": "CRAD"
  },
  "fieldsFound": true,
@@ -51,7 +51,7 @@
     "specVersion": "1.4",
     "total": 131
    },
-   "objectKey": "CRAD-4746",
+   "objectKey": "CRAD-4864",
    "demo": true
   },
   {
@@ -75,7 +75,7 @@
     "specVersion": "1.4",
     "total": 134
    },
-   "objectKey": "CRAD-4756",
+   "objectKey": "CRAD-4874",
    "demo": true
   },
   {
@@ -97,7 +97,7 @@
     "specVersion": "1.4",
     "total": 116
    },
-   "objectKey": "CRAD-4761",
+   "objectKey": "CRAD-4879",
    "demo": true
   },
   {
@@ -121,7 +121,7 @@
     "specVersion": "1.4",
     "total": 130
    },
-   "objectKey": "CRAD-4773",
+   "objectKey": "CRAD-4891",
    "demo": true
   },
   {
@@ -139,7 +139,7 @@
     "specVersion": "1.4",
     "total": 130
    },
-   "objectKey": "CRAD-4778",
+   "objectKey": "CRAD-4896",
    "demo": true
   },
   {
@@ -161,7 +161,7 @@
     "specVersion": "1.4",
     "total": 133
    },
-   "objectKey": "CRAD-4783",
+   "objectKey": "CRAD-4901",
    "demo": true
   },
   {
@@ -184,31 +184,31 @@
     "specVersion": "1.4",
     "total": 135
    },
-   "objectKey": "CRAD-4784",
+   "objectKey": "CRAD-4902",
    "demo": true
   }
  ],
  "products": [
   {
    "name": "Branch Router",
-   "objectKey": "CRAD-4731",
+   "objectKey": "CRAD-4849",
    "productType": "Important"
   },
   {
    "name": "Edge Gateway",
-   "objectKey": "CRAD-4730",
+   "objectKey": "CRAD-4848",
    "productType": "Default"
   },
   {
    "name": "Wi-Fi 6 Access Point",
-   "objectKey": "CRAD-4732",
+   "objectKey": "CRAD-4850",
    "productType": "Default"
   }
  ],
  "lastRuns": [
   {
-   "at": "2026-12-21T01:11:43.322Z",
-   "trigger": "manual",
+   "at": "2026-12-21T04:17:57.632Z",
+   "trigger": "after demo load",
    "since": "2026-09-11",
    "exploited": 1896,
    "candidates": 178,
@@ -240,46 +240,6 @@
     }
    },
    "errors": [],
-   "index": {
-    "builtAt": "2026-12-21T00:09:21.829Z",
-    "count": 1896,
-    "origin": "bundled snapshot"
-   }
-  },
-  {
-   "at": "2026-12-21T01:09:01.740Z",
-   "trigger": "after demo load",
-   "since": "2026-09-11",
-   "exploited": 1896,
-   "candidates": 178,
-   "touching": [
-    "CVE-2026-53266",
-    "CVE-2025-39964",
-    "CVE-2025-39682",
-    "CVE-2026-46300",
-    "CVE-2026-52910"
-   ],
-   "created": [],
-   "updated": [],
-   "notAffectedByVersion": [],
-   "sources": {
-    "cisaKev": {
-     "catalogVersion": "2026.12.18",
-     "entries": 1861,
-     "ok": true
-    },
-    "euvd": {
-     "entries": 1896,
-     "ok": true
-    }
-   },
-   "errors": [
-    "CVE-2026-53266: could not open or update the case (POST /rest/api/3/issue failed (400): The field value is not valid Atlassian Document Format (ADF) content.)",
-    "CVE-2025-39964: could not open or update the case (POST /rest/api/3/issue failed (400): The field value is not valid Atlassian Document Format (ADF) content.)",
-    "CVE-2025-39682: could not open or update the case (POST /rest/api/3/issue failed (400): The field value is not valid Atlassian Document Format (ADF) content.)",
-    "CVE-2026-46300: could not open or update the case (POST /rest/api/3/issue failed (400): The field value is not valid Atlassian Document Format (ADF) content.)",
-    "CVE-2026-52910: could not open or update the case (POST /rest/api/3/issue failed (400): The field value is not valid Atlassian Document Format (ADF) content.)"
-   ],
    "index": {
     "builtAt": "2026-12-21T00:09:21.829Z",
     "count": 1896,

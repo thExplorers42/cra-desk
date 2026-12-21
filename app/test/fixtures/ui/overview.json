@@ -1,6 +1,6 @@
 {
  "setupDone": true,
- "now": "2026-12-21T03:37:40.535Z",
+ "now": "2026-12-21T04:54:53.874Z",
  "timeZone": "Europe/Berlin",
  "projects": {
   "service": "CRA",
@@ -10,29 +10,29 @@
   "due": [
    {
     "caseKey": "CRA-5",
-    "caseId": "66449",
+    "caseId": "66516",
     "cveId": "CVE-2026-52910",
     "product": "Branch Router",
     "notificationType": "Actively exploited vulnerability",
     "stage": "notification",
     "label": "Vulnerability notification",
     "rule": "Within 72 hours of becoming aware (Art 14(2)(b))",
-    "dueAt": "2026-12-24T03:00:00.000Z",
-    "dueText": "24 Dec 2026, 04:00 CET (03:00 UTC)",
+    "dueAt": "2026-12-24T04:54:00.000Z",
+    "dueText": "24 Dec 2026, 05:54 CET (04:54 UTC)",
     "left": "2 days 23 h left",
     "overdue": false
    },
    {
     "caseKey": "CRA-5",
-    "caseId": "66449",
+    "caseId": "66516",
     "cveId": "CVE-2026-52910",
     "product": "Branch Router",
     "notificationType": "Actively exploited vulnerability",
     "stage": "final",
     "label": "Final report",
     "rule": "No later than 14 days after a corrective or mitigating measure is available (Art 14(2)(c))",
-    "dueAt": "2027-01-04T03:24:04.115Z",
-    "dueText": "4 Jan 2027, 04:24 CET (03:24 UTC)",
+    "dueAt": "2027-01-04T04:54:14.544Z",
+    "dueText": "4 Jan 2027, 05:54 CET (04:54 UTC)",
     "left": "13 days 23 h left",
     "overdue": false
    }
@@ -42,15 +42,15 @@
  "cases": [
   {
    "key": "CRA-5",
-   "id": "66449",
+   "id": "66516",
    "cveId": "CVE-2026-52910",
    "title": "CVE-2026-52910 \u00b7 Linux kernel \u00b7 4 of 6 shipped versions affected",
    "state": "reporting",
    "stateText": "Reporting \u00b7 vulnerability notification due",
    "nextDeadline": {
     "label": "Vulnerability notification",
-    "dueAt": "2026-12-24T03:00:00.000Z",
-    "dueText": "24 Dec 2026, 04:00 CET (03:00 UTC)",
+    "dueAt": "2026-12-24T04:54:00.000Z",
+    "dueText": "24 Dec 2026, 05:54 CET (04:54 UTC)",
     "left": "2 days 23 h left",
     "overdue": false
    },
@@ -69,11 +69,11 @@
   },
   {
    "key": "CRA-4",
-   "id": "66448",
+   "id": "66515",
    "cveId": "CVE-2026-46300",
    "title": "CVE-2026-46300 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not in execute path)",
-   "state": "closed",
-   "stateText": "Closed",
+   "state": "needs_assessment",
+   "stateText": "Needs assessment",
    "nextDeadline": null,
    "listedBy": [
     "CISA KEV"
@@ -85,11 +85,11 @@
   },
   {
    "key": "CRA-3",
-   "id": "66447",
+   "id": "66514",
    "cveId": "CVE-2025-39682",
    "title": "CVE-2025-39682 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
-   "state": "closed",
-   "stateText": "Closed",
+   "state": "needs_assessment",
+   "stateText": "Needs assessment",
    "nextDeadline": null,
    "listedBy": [
     "CISA KEV"
@@ -101,11 +101,11 @@
   },
   {
    "key": "CRA-2",
-   "id": "66446",
+   "id": "66513",
    "cveId": "CVE-2025-39964",
    "title": "CVE-2025-39964 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
-   "state": "closed",
-   "stateText": "Closed",
+   "state": "needs_assessment",
+   "stateText": "Needs assessment",
    "nextDeadline": null,
    "listedBy": [
     "CISA KEV"
@@ -117,7 +117,7 @@
   },
   {
    "key": "CRA-1",
-   "id": "66445",
+   "id": "66512",
    "cveId": "CVE-2026-53266",
    "title": "CVE-2026-53266 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
    "state": "closed",
@@ -139,9 +139,14 @@
    "n": 1
   },
   {
+   "state": "needs_assessment",
+   "label": "Needs assessment",
+   "n": 3
+  },
+  {
    "state": "closed",
    "label": "Closed",
-   "n": 4
+   "n": 1
   }
  ],
  "firmware": [
@@ -159,6 +164,20 @@
    ],
    "kernel": "5.15.189",
    "cases": [
+    {
+     "caseKey": "CRA-2",
+     "cveId": "CVE-2025-39964",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
+     "caseKey": "CRA-4",
+     "cveId": "CVE-2026-46300",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
     {
      "caseKey": "CRA-5",
      "cveId": "CVE-2026-52910",
@@ -198,6 +217,20 @@
    "kernel": "5.15.167",
    "cases": [
     {
+     "caseKey": "CRA-2",
+     "cveId": "CVE-2025-39964",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
+     "caseKey": "CRA-4",
+     "cveId": "CVE-2026-46300",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
      "caseKey": "CRA-5",
      "cveId": "CVE-2026-52910",
      "standing": "affected",
@@ -221,6 +254,13 @@
    ],
    "kernel": "6.12.71",
    "cases": [
+    {
+     "caseKey": "CRA-4",
+     "cveId": "CVE-2026-46300",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
     {
      "caseKey": "CRA-5",
      "cveId": "CVE-2026-52910",
@@ -254,6 +294,27 @@
    "kernel": "6.6.73",
    "cases": [
     {
+     "caseKey": "CRA-3",
+     "cveId": "CVE-2025-39682",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
+     "caseKey": "CRA-2",
+     "cveId": "CVE-2025-39964",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
+     "caseKey": "CRA-4",
+     "cveId": "CVE-2026-46300",
+     "standing": "suggested_not_affected",
+     "decided": false,
+     "state": "needs_assessment"
+    },
+    {
      "caseKey": "CRA-5",
      "cveId": "CVE-2026-52910",
      "standing": "affected",
@@ -279,8 +340,8 @@
   }
  ],
  "lastCheck": {
-  "at": "2026-12-21T01:11:43.322Z",
-  "trigger": "manual",
+  "at": "2026-12-21T04:17:57.632Z",
+  "trigger": "after demo load",
   "exploited": 1896,
   "candidates": 178,
   "since": "2026-09-11",

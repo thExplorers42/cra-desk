@@ -175,12 +175,12 @@ export function computeStages(n, { now = new Date(), timeZone = 'UTC' } = {}) {
       due.final = addCalendarDays(fix, 14, zone);
       beforeAwareness = fix.getTime() < awareness.getTime();
     } else {
-      waiting.final = 'A corrective or mitigating measure being available. Record it when it is.';
+      waiting.final = 'A corrective or mitigating measure to become available. Record it when it is.';
     }
   } else {
     const basis = submissionTime(subs.notification) || (subs.notification && subs.notification.kind === 'covered' ? submissionTime(subs.ew) : null);
     if (basis) due.final = addCalendarMonths(basis, 1, zone);
-    else waiting.final = 'The incident notification being submitted. Record the submission when it is.';
+    else waiting.final = 'The incident notification to be submitted. Record the submission when it is.';
   }
 
   return STAGES[type].map((s) => {

@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, User,
 } from '@forge/react';
 import { events } from '@forge/bridge';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural, lowerFirst } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
 
@@ -315,7 +315,7 @@ function AwarenessModal({ data, onClose, act }) {
       {preview ? (
         <SectionMessage appearance="warning" title="The clocks will run from this time">
           <Stack space="space.050">
-            {preview.map((s) => <Text key={s.key}>{`${s.label}: ${s.dueAt ? `due ${fmt(s.dueAt, c.timeZone)}` : s.waitingFor}`}</Text>)}
+            {preview.map((s) => <Text key={s.key}>{`${s.label}: ${s.dueAt ? `due ${fmt(s.dueAt, c.timeZone)}` : `waiting for ${lowerFirst(s.waitingFor)}`}`}</Text>)}
           </Stack>
         </SectionMessage>
       ) : null}
