@@ -3,10 +3,16 @@ import { kvs, WhereConditions } from '@forge/kvs';
 import { chunkIndex } from '../engine/kevindex.js';
 import snapshot from '../data/kev-index.json';
 
+/**
+ * Storage keys allow letters, digits and : . _ - # and spaces. Firmware keys carry an "@" and a
+ * free-text version, so other characters are written as #<hex>#, which keeps keys unique.
+ */
+export const safeKeyPart = (s) => String(s).replace(/[^a-zA-Z0-9._-]/g, (c) => `#${c.codePointAt(0).toString(16)}#`);
+
 const K = {
   config: 'config',
   firmwareList: 'fw:list',
-  firmware: (id) => `fw:${id}`,
+  firmware: (id) => `fw:${safeKeyPart(id)}`,
   syncState: 'sync:state',
   indexMeta: 'kix:meta',
   indexChunk: (n) => `kix:${n}`,

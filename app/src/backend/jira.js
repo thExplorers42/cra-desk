@@ -91,28 +91,4 @@ export async function searchIssues(jql, { fields = ['summary', 'status'], proper
 
 /* ------------------------------------------------------------------ ADF -- */
 
-export const adf = {
-  doc: (...content) => ({ type: 'doc', version: 1, content: content.flat().filter(Boolean) }),
-  p: (...parts) => ({ type: 'paragraph', content: parts.flat().filter(Boolean).map((x) => (typeof x === 'string' ? { type: 'text', text: x } : x)) }),
-  text: (text, marks) => ({ type: 'text', text, ...(marks ? { marks } : {}) }),
-  strong: (text) => ({ type: 'text', text, marks: [{ type: 'strong' }] }),
-  code: (text) => ({ type: 'text', text, marks: [{ type: 'code' }] }),
-  link: (text, href) => ({ type: 'text', text, marks: [{ type: 'link', attrs: { href } }] }),
-  ul: (...items) => ({ type: 'bulletList', content: items.flat().filter(Boolean).map((i) => ({ type: 'listItem', content: [Array.isArray(i) || typeof i === 'string' ? adf.p(i) : i] })) }),
-  heading: (level, text) => ({ type: 'heading', attrs: { level }, content: [{ type: 'text', text }] }),
-  panel: (panelType, ...content) => ({ type: 'panel', attrs: { panelType }, content: content.flat().filter(Boolean) }),
-  rule: () => ({ type: 'rule' }),
-  mention: (accountId, text) => ({ type: 'mention', attrs: { id: accountId, text: text || '' } }),
-  /** A work item as a smart link when the site URL is known, else its key as text. */
-  issue: (siteUrl, key) => (siteUrl ? { type: 'inlineCard', attrs: { url: `${siteUrl}/browse/${key}` } } : { type: 'text', text: key }),
-};
-
-/** Plain text of an ADF document (for scanning customer reports). */
-export function adfToText(node) {
-  if (!node) return '';
-  if (typeof node === 'string') return node;
-  if (node.type === 'text') return node.text || '';
-  if (node.type === 'hardBreak') return '\n';
-  const inner = (node.content || []).map(adfToText).join(node.type === 'doc' || node.type === 'bulletList' || node.type === 'orderedList' ? '\n' : '');
-  return node.type === 'paragraph' || node.type === 'heading' || node.type === 'listItem' ? `${inner}\n` : inner;
-}
+export { adf, adfToText } from '../engine/adf.js';

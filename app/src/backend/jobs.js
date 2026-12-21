@@ -21,6 +21,7 @@ export async function startJob(type, payload = {}, by = null, { beforePush } = {
 export { getJob };
 
 function summarise(type, r) {
+  if (type === 'setup') return { text: 'Setup complete.' };
   if (!r) return null;
   if (type === 'check' || type === 'demo' || type === 'nightly') {
     const c = r.check || r;
@@ -33,7 +34,6 @@ function summarise(type, r) {
     };
   }
   if (type === 'refresh-index') return { text: `Exploited index rebuilt: ${r.count} CVEs (${r.unanalysed} without product data in NVD).` };
-  if (type === 'setup') return { text: 'Setup complete.' };
   if (type === 'add-firmware') return { text: `${r.product} ${r.version} added (${r.sbomStats.total} packages, ${r.sbomStats.identified} with an identifier).` };
   return null;
 }
@@ -50,7 +50,9 @@ export async function runJob(event) {
   console.log(`job ${id} started`);
   try {
     let result;
-    if (type === 'setup') {
+    if (type === 'ping') {
+      result = null;
+    } else if (type === 'setup') {
       await runSetup({ accountId: by, serviceKey: payload.serviceKey, firmwareKey: payload.firmwareKey, report });
     } else if (type === 'demo') {
       await loadDemoProductLine({ report });

@@ -3,9 +3,9 @@
 // issue id; a small summary rides on the work item as the "cra-desk" issue property
 // (the case panel's display condition), and the app fields "CRA status" and
 // "CRA next deadline" mirror it for queues and JQL. Key steps are also internal comments.
-import { jira, route, adf, setIssueProperty, setAppFieldValue } from './jira.js';
+import { jira, route, setIssueProperty, setAppFieldValue } from './jira.js';
 import { getCaseKey, setCaseKey, getReporting, setReporting, getCaseDoc, setCaseDoc } from './store.js';
-import { VEX_JUSTIFICATIONS } from '../engine/exposure.js';
+import { caseDescription } from '../engine/casetext.js';
 import { addTrail, computeState, statusText, caseNextDeadline, STATE_TEXT } from '../engine/casework.js';
 
 /** Small marker property: the CRA case panel shows on work items that carry it. */
@@ -77,43 +77,7 @@ export function newCaseDoc({ analysis, signal, vuln, sources }) {
 
 /* ------------------------------------------------------------- the issue -- */
 
-function rowLine(r, label) {
-  const fw = `${r.product} ${r.version}${r.component && r.component.version ? ` (${label || r.component.name} ${r.component.version})` : ''}`;
-  if (r.verdict.status === 'not_affected') return [adf.strong(`${fw}: not affected. `), r.verdict.explanation];
-  if (r.verdict.status === 'unknown') return [adf.strong(`${fw}: needs a manual check. `), r.verdict.explanation];
-  const s = r.suggestion && r.suggestion.status === 'not_affected' ? ` Suggested: not affected (${VEX_JUSTIFICATIONS[r.suggestion.justification].toLowerCase()}).` : '';
-  return [adf.strong(`${fw}: in the affected range. `), r.verdict.explanation, s];
-}
-
-export function caseDescription(doc) {
-  const rows = doc.analysis.rows;
-  const shipped = rows.filter((r) => r.shipped);
-  const dev = rows.filter((r) => !r.shipped);
-  const listed = doc.signal.listedBy.length ? doc.signal.listedBy.join(' and ') : 'the exploited list';
-  const sourcesLinks = [
-    adf.link('CVE record', `https://www.cve.org/CVERecord?id=${doc.cveId}`),
-    ' · ',
-    adf.link('NVD', `https://nvd.nist.gov/vuln/detail/${doc.cveId}`),
-  ];
-  if (doc.euvdId) sourcesLinks.push(' · ', adf.link('EUVD', `https://euvd.enisa.europa.eu/vulnerability/${doc.euvdId}`));
-  if (doc.signal.listedBy.includes('CISA KEV')) sourcesLinks.push(' · ', adf.link('CISA KEV', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'));
-  return adf.doc(
-    adf.panel('info', adf.p(
-      `CRA Desk opened this case because ${doc.cveId} is listed by ${listed}${doc.signal.dateAdded ? ` (added ${doc.signal.dateAdded})` : ''} and touches firmware you ship. `,
-      adf.strong('No legal clock has started.'),
-      ' Being on an exploited list is a signal to assess, not a reporting obligation. If you find it is exploited in your product, record when you became aware in the CRA case panel.',
-    )),
-    doc.vuln.name ? adf.p(adf.strong(doc.vuln.name)) : null,
-    doc.vuln.description ? adf.p(doc.vuln.description.slice(0, 600)) : null,
-    adf.heading(3, 'Firmware you ship'),
-    adf.ul(...shipped.map((r) => rowLine(r, doc.vuln.componentLabel))),
-    dev.length ? adf.heading(3, 'Firmware in development') : null,
-    dev.length ? adf.ul(...dev.map((r) => rowLine(r, doc.vuln.componentLabel))) : null,
-    adf.heading(3, 'Suggestion'),
-    adf.p(doc.analysis.suggestion.text, ' A person confirms every decision in the CRA case panel.'),
-    adf.p('Sources: ', ...sourcesLinks, '. This product uses the NVD API but is not endorsed or certified by the NVD.'),
-  );
-}
+export { caseDescription };
 
 /** Create the JSM request for a case. */
 export async function createCaseIssue(cfg, doc) {

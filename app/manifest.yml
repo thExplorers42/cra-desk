@@ -323,6 +323,14 @@ modules:
           required: false
           description: Optional reason, in a sentence.
 
+  webtrigger:
+    # Development test harness (src/backend/harness.js): answers 404 unless CRA_HARNESS_KEY is set,
+    # which is only ever done in the development environment.
+    - key: test-harness
+      function: harness
+      urlFormat: v2
+      response:
+        type: dynamic
   function:
     - key: ui-resolver
       handler: index.uiResolver
@@ -353,6 +361,8 @@ modules:
       handler: index.actSaveFieldDraft
     - key: act-record-decision
       handler: index.actRecordDecision
+    - key: harness
+      handler: index.harness
 
 resources:
   - key: admin-ui
@@ -386,6 +396,8 @@ permissions:
     - write:cmdb-attribute:jira
     - read:cmdb-object:jira
     - write:cmdb-object:jira
+    - read:cmdb-icon:jira
+    - read:cmdb-config:jira
     - storage:app
   external:
     fetch:

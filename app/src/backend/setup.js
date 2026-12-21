@@ -116,6 +116,39 @@ async function linkTypeId() {
 }
 
 /**
+ * Show the two read-only app fields ("CRA status", "CRA next deadline") on the view screen of the
+ * case issue type, so agents see them on the work item and can add them as queue columns.
+ * Only screens that belong to the service project alone are changed: the issue type screen scheme
+ * must be used by this project only, the screen scheme by that scheme only, and the screen name must
+ * start with the project key (Jira names the screens it creates for a project that way).
+ */
+async function showFieldsOnCaseScreen(project, issueTypeId, fieldIds) {
+  const its = await jira('GET', route`/rest/api/3/issuetypescreenscheme/project?projectId=${project.id}`);
+  const entry = (its.values || [])[0];
+  if (!entry || (entry.projectIds || []).map(String).join() !== String(project.id)) return 'the screens are shared with other projects';
+  const schemeId = String(entry.issueTypeScreenScheme.id);
+  const mapping = await jira('GET', route`/rest/api/3/issuetypescreenscheme/mapping?issueTypeScreenSchemeId=${schemeId}`);
+  const m = (mapping.values || []).find((x) => String(x.issueTypeId) === String(issueTypeId)) || (mapping.values || []).find((x) => x.issueTypeId === 'default');
+  if (!m) return 'no screen scheme for the case issue type';
+  const ss = await jira('GET', route`/rest/api/3/screenscheme?id=${m.screenSchemeId}&expand=issueTypeScreenSchemes`);
+  const scheme = (ss.values || [])[0];
+  const users = scheme && scheme.issueTypeScreenSchemes ? (scheme.issueTypeScreenSchemes.values || []).map((x) => String(x.id)) : [];
+  if (!scheme || users.some((id) => id !== schemeId)) return 'the screen scheme is shared with other projects';
+  const screenId = scheme.screens.view || scheme.screens.default;
+  const screens = await jira('GET', route`/rest/api/3/screens?id=${screenId}`);
+  const screen = (screens.values || [])[0];
+  if (!screen || !String(screen.name).startsWith(`${project.key}: `)) return 'the view screen is not specific to this project';
+  const tabs = await jira('GET', route`/rest/api/3/screens/${screenId}/tabs`);
+  if (!tabs.length) return 'the view screen has no tab';
+  const tabId = tabs[0].id;
+  const present = new Set((await jira('GET', route`/rest/api/3/screens/${screenId}/tabs/${tabId}/fields`)).map((f) => f.id));
+  for (const fieldId of fieldIds.filter(Boolean)) {
+    if (!present.has(fieldId)) await jira('POST', route`/rest/api/3/screens/${screenId}/tabs/${tabId}/fields`, { fieldId });
+  }
+  return null;
+}
+
+/**
  * Run setup. `report(step)` is called after each step so the admin page can show progress.
  */
 export async function runSetup({ accountId, serviceKey, firmwareKey, report = async () => {} }) {
@@ -150,6 +183,9 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
   cfg.requestTypeId = await ensureRequestType(serviceDeskId, caseIssueType.id);
   await saveConfig(cfg);
   await report(`Internal request type "${REQUEST_TYPE.name}" ready`);
+
+  const notShown = await showFieldsOnCaseScreen(service, caseIssueType.id, [fields.status, fields.deadline]).catch((e) => e.message);
+  await report(notShown ? `CRA status and CRA next deadline not added to the case screen (${notShown}); a Jira admin can add them` : 'CRA status and CRA next deadline shown on exposure cases');
 
   const firmware = await ensureProject({
     known: cfg.projects.firmware,

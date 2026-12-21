@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Calls the development test harness (app/src/backend/harness.js) and prints its JSON answer.
+# Usage: scripts/harness.sh <op> ['{"json":"fields"}']
+#   e.g. scripts/harness.sh status
+#        scripts/harness.sh job '{"type":"setup","accountId":"@ME"}'
+#        scripts/harness.sh panel '{"fn":"getCase","issueKey":"CRA-1"}'
+# "@ME" anywhere in the JSON becomes the account id of the API-token user (looked up once, never printed).
+# Needs .secrets/harness.key (same value as CRA_HARNESS_KEY in the development environment) and
+# .secrets/url-test-harness (from: forge webtrigger create -f test-harness ...). Both are git-ignored.
+# Output is masked: the site host and e-mail addresses never reach the terminal.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+SECRETS="$HERE/../.secrets"
+op="$1"; extra="${2:-}"; [[ -z "$extra" ]] && extra='{}'
+if [[ "$extra" == *"@ME"* ]]; then
+  if [[ ! -s "$SECRETS/me-account-id" ]]; then
+    "$HERE/site.sh" GET /rest/api/3/myself | jq -r '.accountId' > "$SECRETS/me-account-id"
+  fi
+  extra="${extra//@ME/$(cat "$SECRETS/me-account-id")}"
+fi
+body="$(jq -c --arg op "$op" '. + {op: $op}' <<< "$extra")"
+ENV_FILE=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env
+HOST="$(set -a; source "$ENV_FILE"; set +a; h="${FORGE_TEST_SITE#https://}"; printf '%s' "${h%/}")"
+mask() { sed -E -e "s/${HOST//./\\.}/<site>/g" -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g'; }
+curl -sS --max-time 120 -X POST -H "x-cra-harness: $(tr -d '\n' < "$SECRETS/harness.key")" -H 'Content-Type: application/json' \
+  --data "$body" -w '\n' "$(cat "$SECRETS/url-test-harness")" | mask

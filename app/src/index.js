@@ -94,3 +94,6 @@ export const actFindCases = actions.findCases;
 export const actDraftFields = actions.draftFields;
 export const actSaveFieldDraft = actions.saveFieldDraft;
 export const actRecordDecision = actions.recordDecision;
+
+// Development test harness (inert unless CRA_HARNESS_KEY is set; see src/backend/harness.js).
+export { harness } from './backend/harness.js';

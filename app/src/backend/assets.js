@@ -8,7 +8,8 @@ export const SCHEMA = { name: 'CRA Desk products', key: 'CRAD', description: 'Pr
 export const STATUS_LABELS = { on_market: 'On the market', end_of_support: 'Support ended', in_development: 'In development' };
 const STATUS_FROM_LABEL = Object.fromEntries(Object.entries(STATUS_LABELS).map(([k, v]) => [v, k]));
 
-/** Object types and attributes. type: text | textarea | int | select | ref */
+/** Object types and attributes. type: text | textarea | int | select | ref.
+ * Assets allows at most 70 characters in an object type description; attribute descriptions are kept as short. */
 export const TYPES = {
   product: {
     name: 'Product',
@@ -24,12 +25,12 @@ export const TYPES = {
   component: {
     name: 'Component',
     icon: 'Integrated Circuit',
-    description: 'An identified SBOM component (a product with a CPE) shipped in firmware.',
+    description: 'An identified SBOM component (with a CPE) shipped in firmware.',
     attributes: [
       { key: 'packageName', name: 'Package', type: 'text' },
       { key: 'version', name: 'Version', type: 'text' },
       { key: 'cpe', name: 'CPE product', type: 'text', description: 'vendor:product from the CPE in the SBOM' },
-      { key: 'packages', name: 'Packages', type: 'int', description: 'Number of SBOM packages that carry this CPE (kernel modules carry the kernel CPE).' },
+      { key: 'packages', name: 'Packages', type: 'int', description: 'SBOM packages with this CPE (kernel modules carry the kernel CPE).' },
       { key: 'licence', name: 'Licence', type: 'text' },
     ],
   },
@@ -46,7 +47,7 @@ export const TYPES = {
       { key: 'builtFrom', name: 'Built from', type: 'text' },
       { key: 'sbom', name: 'SBOM', type: 'text', description: 'Format and coverage of the SBOM CRA Desk checks.' },
       { key: 'components', name: 'Components', type: 'ref', target: 'component', refType: 'Dependency', multi: true },
-      { key: 'notChecked', name: 'Not checked', type: 'textarea', description: 'Packages without a CPE: they cannot be matched to vulnerability records.' },
+      { key: 'notChecked', name: 'Not checked', type: 'textarea', description: 'Packages without a CPE, so not matched to vulnerability records.' },
     ],
   },
 };
