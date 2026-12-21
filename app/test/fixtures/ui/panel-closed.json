@@ -1,0 +1,512 @@
+{
+ "mode": "case",
+ "issue": {
+  "id": "66445",
+  "key": "CRA-1"
+ },
+ "case": {
+  "cveId": "CVE-2026-53266",
+  "euvdId": "EUVD-2026-39217",
+  "vuln": {
+   "componentLabel": "Linux kernel",
+   "cvss": {
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "description": "Linux Kernel contains an out-of-bounds write vulnerability in the ebtables SNAT target which allows an ARP sender hardware address rewrite to write directly into a nonlinear socket-buffer fragment backed by a splice-imported file page. The impacted product(s) could be end-of-life (EoL) and/or end-of-service (EoS). Users are advised to discontinue use and/or transition to a supported version.",
+   "name": "Linux Kernel Out-of-Bounds Write Vulnerability"
+  },
+  "signal": {
+   "dateAdded": "2026-09-18",
+   "firstSeenAt": "2026-12-21T01:11:44.580Z",
+   "listedBy": [
+    "CISA KEV"
+   ]
+  },
+  "state": "closed",
+  "stateText": "Closed",
+  "closedAt": "2026-12-21T03:31:34.369Z",
+  "closedBy": "557058:00000000-0000-4000-8000-000000000001",
+  "title": "CVE-2026-53266 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+  "suggestion": {
+   "confidence": "high",
+   "justification": "vulnerable_code_not_present",
+   "kind": "not_affected",
+   "text": "Suggested: not affected (vulnerable code not present) for the 4 shipped versions in range."
+  },
+  "counts": {
+   "affected": 0,
+   "codeAbsent": 4,
+   "inDevelopmentAffected": 0,
+   "inRange": 4,
+   "notAffectedByVersion": 2,
+   "shipped": 6,
+   "unknown": 0
+  },
+  "analysedAt": "2026-12-21T01:11:44.580Z",
+  "sources": {
+   "cna": true,
+   "cnaName": "Linux",
+   "index": "bundled snapshot",
+   "nvd": true
+  },
+  "rows": [
+   {
+    "firmwareKey": "edge-gateway@3.4",
+    "product": "Edge Gateway",
+    "version": "3.4",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Austria",
+     "Netherlands",
+     "Denmark"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "5.15.189"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 5.15.189 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "absent",
+     "reasons": [
+      "net/bridge/netfilter/ebt_snat.c is ebtables (bridge firewall); no ebtables (bridge firewall) module package is in the SBOM. Confirm CONFIG_BRIDGE_NF_EBTABLES is not built in (=y) in the firmware kernel configuration."
+     ],
+     "suggestion": "vulnerable_code_not_present"
+    },
+    "suggestion": {
+     "basis": "code",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Suggested: not affected (vulnerable code not present)."
+    },
+    "needsDecision": true,
+    "decision": {
+     "at": "2026-12-21T03:24:55.984Z",
+     "by": "557058:00000000-0000-4000-8000-000000000001",
+     "justification": "vulnerable_code_not_present",
+     "note": "",
+     "source": "person",
+     "status": "not_affected",
+     "statusLabel": "Not affected",
+     "justificationLabel": "Vulnerable code not present"
+    }
+   },
+   {
+    "firmwareKey": "edge-gateway@4.1",
+    "product": "Edge Gateway",
+    "version": "4.1",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Austria",
+     "Netherlands",
+     "Denmark",
+     "Belgium"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 37,
+     "version": "6.6.144"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.6.144 is marked unaffected in the Linux record (fixed from 6.6.143).",
+     "fixedIn": "6.6.143",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null
+   },
+   {
+    "firmwareKey": "branch-router@2.8",
+    "product": "Branch Router",
+    "version": "2.8",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Poland",
+     "Czechia"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "5.15.167"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 5.15.167 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "absent",
+     "reasons": [
+      "net/bridge/netfilter/ebt_snat.c is ebtables (bridge firewall); no ebtables (bridge firewall) module package is in the SBOM. Confirm CONFIG_BRIDGE_NF_EBTABLES is not built in (=y) in the firmware kernel configuration."
+     ],
+     "suggestion": "vulnerable_code_not_present"
+    },
+    "suggestion": {
+     "basis": "code",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Suggested: not affected (vulnerable code not present)."
+    },
+    "needsDecision": true,
+    "decision": {
+     "at": "2026-12-21T03:24:55.984Z",
+     "by": "557058:00000000-0000-4000-8000-000000000001",
+     "justification": "vulnerable_code_not_present",
+     "note": "",
+     "source": "person",
+     "status": "not_affected",
+     "statusLabel": "Not affected",
+     "justificationLabel": "Vulnerable code not present"
+    }
+   },
+   {
+    "firmwareKey": "branch-router@3.0",
+    "product": "Branch Router",
+    "version": "3.0",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "Poland",
+     "Czechia",
+     "Slovakia",
+     "Austria"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 32,
+     "version": "6.12.71"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "absent",
+     "reasons": [
+      "net/bridge/netfilter/ebt_snat.c is ebtables (bridge firewall); no ebtables (bridge firewall) module package is in the SBOM. Confirm CONFIG_BRIDGE_NF_EBTABLES is not built in (=y) in the firmware kernel configuration."
+     ],
+     "suggestion": "vulnerable_code_not_present"
+    },
+    "suggestion": {
+     "basis": "code",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Suggested: not affected (vulnerable code not present)."
+    },
+    "needsDecision": true,
+    "decision": {
+     "at": "2026-12-21T03:24:55.984Z",
+     "by": "557058:00000000-0000-4000-8000-000000000001",
+     "justification": "vulnerable_code_not_present",
+     "note": "",
+     "source": "person",
+     "status": "not_affected",
+     "statusLabel": "Not affected",
+     "justificationLabel": "Vulnerable code not present"
+    }
+   },
+   {
+    "firmwareKey": "branch-router@3.1",
+    "product": "Branch Router",
+    "version": "3.1",
+    "firmwareStatus": "in_development",
+    "statusLabel": "In development",
+    "shipped": false,
+    "markets": [],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 32,
+     "version": "6.12.122"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null
+   },
+   {
+    "firmwareKey": "wi-fi-6-access-point@1.2",
+    "product": "Wi-Fi 6 Access Point",
+    "version": "1.2",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "France",
+     "Italy"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 1,
+     "version": "6.6.73"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "affected"
+     },
+     "explanation": "kernel 6.6.73 is affected according to the Linux record: below the fix for the 6.6 branch (6.6.143).",
+     "fixedIn": "6.6.143",
+     "status": "affected"
+    },
+    "exposure": {
+     "confidence": "high",
+     "presence": "absent",
+     "reasons": [
+      "net/bridge/netfilter/ebt_snat.c is ebtables (bridge firewall); no ebtables (bridge firewall) module package is in the SBOM. Confirm CONFIG_BRIDGE_NF_EBTABLES is not built in (=y) in the firmware kernel configuration."
+     ],
+     "suggestion": "vulnerable_code_not_present"
+    },
+    "suggestion": {
+     "basis": "code",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Suggested: not affected (vulnerable code not present)."
+    },
+    "needsDecision": true,
+    "decision": {
+     "at": "2026-12-21T03:24:55.984Z",
+     "by": "557058:00000000-0000-4000-8000-000000000001",
+     "justification": "vulnerable_code_not_present",
+     "note": "",
+     "source": "person",
+     "status": "not_affected",
+     "statusLabel": "Not affected",
+     "justificationLabel": "Vulnerable code not present"
+    }
+   },
+   {
+    "firmwareKey": "wi-fi-6-access-point@1.6",
+    "product": "Wi-Fi 6 Access Point",
+    "version": "1.6",
+    "firmwareStatus": "on_market",
+    "statusLabel": "On the market",
+    "shipped": true,
+    "markets": [
+     "Germany",
+     "France",
+     "Italy",
+     "Spain"
+    ],
+    "component": {
+     "cpeKey": "linux:linux_kernel",
+     "name": "kernel",
+     "packages": 34,
+     "version": "6.12.122"
+    },
+    "verdict": {
+     "basis": "cve5",
+     "conflict": false,
+     "corroboration": {
+      "basis": "nvd",
+      "status": "not_affected"
+     },
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "status": "not_affected"
+    },
+    "exposure": null,
+    "suggestion": {
+     "basis": "version",
+     "confidence": "high",
+     "justification": "vulnerable_code_not_present",
+     "status": "not_affected",
+     "text": "Not affected: the version is outside the affected range."
+    },
+    "needsDecision": false,
+    "decision": null
+   }
+  ],
+  "suggestedDecisions": [],
+  "fixes": [],
+  "notifications": [],
+  "nextDeadline": null,
+  "evidence": [],
+  "possibleEvidence": [],
+  "trail": [
+   {
+    "at": "2026-12-21T03:31:34.370Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
+   },
+   {
+    "at": "2026-12-21T03:31:30.247Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Reopened the case (closed 2026-12-21T03:28:29.455Z)."
+   },
+   {
+    "at": "2026-12-21T03:28:29.455Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
+   },
+   {
+    "at": "2026-12-21T03:28:27.168Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Reopened the case (closed 2026-12-21T03:24:57.880Z)."
+   },
+   {
+    "at": "2026-12-21T03:24:57.880Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Closed the case: Not affected: the vulnerable code is not in our kernel builds."
+   },
+   {
+    "at": "2026-12-21T03:24:55.984Z",
+    "by": "557058:00000000-0000-4000-8000-000000000001",
+    "what": "Recorded Edge Gateway 3.4: not affected (vulnerable code not present); Branch Router 2.8: not affected (vulnerable code not present); Branch Router 3.0: not affected (vulnerable code not present); Wi-Fi 6 Access Point 1.2: not affected (vulnerable code not present)."
+   },
+   {
+    "at": "2026-12-21T01:11:44.581Z",
+    "by": null,
+    "what": "Opened by the CRA Desk check: CVE-2026-53266 is on the exploited list (CISA KEV, added 2026-09-18) and touches firmware you ship. No legal clock has started."
+   }
+  ],
+  "timeZone": "Europe/Berlin",
+  "srpPortalUrl": "https://portal.cra-srp.enisa.europa.eu/"
+ },
+ "organisation": {
+  "timeZone": "Europe/Berlin",
+  "primaryRep": "557058:00000000-0000-4000-8000-000000000001",
+  "backupRep": null,
+  "manufacturer": "Nordhafen Networks GmbH (fictional demo maker)",
+  "mainEstablishment": "DE"
+ },
+ "projects": {
+  "service": "CRA",
+  "firmware": "CRA2"
+ },
+ "nowWall": {
+  "date": "2026-12-21",
+  "time": "04:37"
+ },
+ "now": "2026-12-21T03:37:38.345Z",
+ "justifications": [
+  {
+   "value": "component_not_present",
+   "label": "Component not present"
+  },
+  {
+   "value": "vulnerable_code_not_present",
+   "label": "Vulnerable code not present"
+  },
+  {
+   "value": "vulnerable_code_not_in_execute_path",
+   "label": "Vulnerable code not in execute path"
+  },
+  {
+   "value": "vulnerable_code_cannot_be_controlled_by_adversary",
+   "label": "Vulnerable code cannot be controlled by an adversary"
+  },
+  {
+   "value": "inline_mitigations_already_exist",
+   "label": "Inline mitigations already exist"
+  }
+ ],
+ "decisions": [
+  {
+   "value": "affected",
+   "label": "Affected"
+  },
+  {
+   "value": "not_affected",
+   "label": "Not affected"
+  },
+  {
+   "value": "under_investigation",
+   "label": "Under investigation"
+  }
+ ],
+ "notificationTypes": [
+  {
+   "key": "aev",
+   "label": "Actively exploited vulnerability",
+   "article": "Art 14(2)"
+  },
+  {
+   "key": "si",
+   "label": "Severe incident",
+   "article": "Art 14(4)"
+  }
+ ]
+}

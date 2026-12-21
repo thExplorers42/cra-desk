@@ -1,0 +1,314 @@
+{
+ "setupDone": true,
+ "now": "2026-12-21T03:37:40.535Z",
+ "timeZone": "Europe/Berlin",
+ "projects": {
+  "service": "CRA",
+  "firmware": "CRA2"
+ },
+ "deadlines": {
+  "due": [
+   {
+    "caseKey": "CRA-5",
+    "caseId": "66449",
+    "cveId": "CVE-2026-52910",
+    "product": "Branch Router",
+    "notificationType": "Actively exploited vulnerability",
+    "stage": "notification",
+    "label": "Vulnerability notification",
+    "rule": "Within 72 hours of becoming aware (Art 14(2)(b))",
+    "dueAt": "2026-12-24T03:00:00.000Z",
+    "dueText": "24 Dec 2026, 04:00 CET (03:00 UTC)",
+    "left": "2 days 23 h left",
+    "overdue": false
+   },
+   {
+    "caseKey": "CRA-5",
+    "caseId": "66449",
+    "cveId": "CVE-2026-52910",
+    "product": "Branch Router",
+    "notificationType": "Actively exploited vulnerability",
+    "stage": "final",
+    "label": "Final report",
+    "rule": "No later than 14 days after a corrective or mitigating measure is available (Art 14(2)(c))",
+    "dueAt": "2027-01-04T03:24:04.115Z",
+    "dueText": "4 Jan 2027, 04:24 CET (03:24 UTC)",
+    "left": "13 days 23 h left",
+    "overdue": false
+   }
+  ],
+  "waiting": []
+ },
+ "cases": [
+  {
+   "key": "CRA-5",
+   "id": "66449",
+   "cveId": "CVE-2026-52910",
+   "title": "CVE-2026-52910 \u00b7 Linux kernel \u00b7 4 of 6 shipped versions affected",
+   "state": "reporting",
+   "stateText": "Reporting \u00b7 vulnerability notification due",
+   "nextDeadline": {
+    "label": "Vulnerability notification",
+    "dueAt": "2026-12-24T03:00:00.000Z",
+    "dueText": "24 Dec 2026, 04:00 CET (03:00 UTC)",
+    "left": "2 days 23 h left",
+    "overdue": false
+   },
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "dateAdded": "2026-12-09",
+   "component": "Linux kernel",
+   "affected": [
+    "Edge Gateway 3.4",
+    "Branch Router 2.8",
+    "Branch Router 3.0",
+    "Wi-Fi 6 Access Point 1.2"
+   ],
+   "evidence": 1
+  },
+  {
+   "key": "CRA-4",
+   "id": "66448",
+   "cveId": "CVE-2026-46300",
+   "title": "CVE-2026-46300 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not in execute path)",
+   "state": "closed",
+   "stateText": "Closed",
+   "nextDeadline": null,
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "dateAdded": "2026-10-28",
+   "component": "Linux kernel",
+   "affected": [],
+   "evidence": 0
+  },
+  {
+   "key": "CRA-3",
+   "id": "66447",
+   "cveId": "CVE-2025-39682",
+   "title": "CVE-2025-39682 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+   "state": "closed",
+   "stateText": "Closed",
+   "nextDeadline": null,
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "dateAdded": "2026-09-18",
+   "component": "Linux kernel",
+   "affected": [],
+   "evidence": 0
+  },
+  {
+   "key": "CRA-2",
+   "id": "66446",
+   "cveId": "CVE-2025-39964",
+   "title": "CVE-2025-39964 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+   "state": "closed",
+   "stateText": "Closed",
+   "nextDeadline": null,
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "dateAdded": "2026-09-18",
+   "component": "Linux kernel",
+   "affected": [],
+   "evidence": 0
+  },
+  {
+   "key": "CRA-1",
+   "id": "66445",
+   "cveId": "CVE-2026-53266",
+   "title": "CVE-2026-53266 \u00b7 Linux kernel \u00b7 suggested not affected (vulnerable code not present)",
+   "state": "closed",
+   "stateText": "Closed",
+   "nextDeadline": null,
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "dateAdded": "2026-09-18",
+   "component": "Linux kernel",
+   "affected": [],
+   "evidence": 0
+  }
+ ],
+ "counts": [
+  {
+   "state": "reporting",
+   "label": "Reporting",
+   "n": 1
+  },
+  {
+   "state": "closed",
+   "label": "Closed",
+   "n": 4
+  }
+ ],
+ "firmware": [
+  {
+   "key": "edge-gateway@3.4",
+   "product": "Edge Gateway",
+   "version": "3.4",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "Austria",
+    "Netherlands",
+    "Denmark"
+   ],
+   "kernel": "5.15.189",
+   "cases": [
+    {
+     "caseKey": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "standing": "affected",
+     "decided": true,
+     "state": "reporting"
+    }
+   ]
+  },
+  {
+   "key": "edge-gateway@4.1",
+   "product": "Edge Gateway",
+   "version": "4.1",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "Austria",
+    "Netherlands",
+    "Denmark",
+    "Belgium"
+   ],
+   "kernel": "6.6.144",
+   "cases": []
+  },
+  {
+   "key": "branch-router@2.8",
+   "product": "Branch Router",
+   "version": "2.8",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "Poland",
+    "Czechia"
+   ],
+   "kernel": "5.15.167",
+   "cases": [
+    {
+     "caseKey": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "standing": "affected",
+     "decided": true,
+     "state": "reporting"
+    }
+   ]
+  },
+  {
+   "key": "branch-router@3.0",
+   "product": "Branch Router",
+   "version": "3.0",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "Poland",
+    "Czechia",
+    "Slovakia",
+    "Austria"
+   ],
+   "kernel": "6.12.71",
+   "cases": [
+    {
+     "caseKey": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "standing": "affected",
+     "decided": true,
+     "state": "reporting"
+    }
+   ]
+  },
+  {
+   "key": "branch-router@3.1",
+   "product": "Branch Router",
+   "version": "3.1",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [],
+   "kernel": "6.12.122",
+   "cases": []
+  },
+  {
+   "key": "wi-fi-6-access-point@1.2",
+   "product": "Wi-Fi 6 Access Point",
+   "version": "1.2",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "France",
+    "Italy"
+   ],
+   "kernel": "6.6.73",
+   "cases": [
+    {
+     "caseKey": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "standing": "affected",
+     "decided": true,
+     "state": "reporting"
+    }
+   ]
+  },
+  {
+   "key": "wi-fi-6-access-point@1.6",
+   "product": "Wi-Fi 6 Access Point",
+   "version": "1.6",
+   "status": "on_market",
+   "statusLabel": "On the market",
+   "markets": [
+    "Germany",
+    "France",
+    "Italy",
+    "Spain"
+   ],
+   "kernel": "6.12.122",
+   "cases": []
+  }
+ ],
+ "lastCheck": {
+  "at": "2026-12-21T01:11:43.322Z",
+  "trigger": "manual",
+  "exploited": 1896,
+  "candidates": 178,
+  "since": "2026-09-11",
+  "created": [
+   "CRA-1",
+   "CRA-2",
+   "CRA-3",
+   "CRA-4",
+   "CRA-5"
+  ],
+  "updated": [],
+  "errors": [],
+  "sources": {
+   "cisaKev": {
+    "catalogVersion": "2026.12.18",
+    "entries": 1861,
+    "ok": true
+   },
+   "euvd": {
+    "entries": 1896,
+    "ok": true
+   }
+  }
+ },
+ "index": {
+  "builtAt": "2026-12-21T00:09:21.829Z",
+  "count": 1896,
+  "unanalysed": 29,
+  "origin": "bundled snapshot"
+ }
+}

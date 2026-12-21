@@ -1,0 +1,205 @@
+// Render smoke test for the three UI Kit screens (admin page, case panel, CRA overview).
+// The screens are bundled with esbuild against test doubles of @forge/react and @forge/bridge, then
+// rendered with react-test-renderer from answers the real backend gave on the development site
+// (test/fixtures/ui, captured by scripts/capture-ui-fixtures.sh). Every button is clicked, and the
+// buttons that appear after a click (modals) are clicked too. Any exception, React warning or
+// DynamicTable key problem fails the test.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdirSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'esbuild';
+import TestRenderer from 'react-test-renderer';
+
+const { act } = TestRenderer;
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+const app = fileURLToPath(new URL('..', import.meta.url));
+const outDir = `${app}node_modules/.cache/cra-ui-test`;
+const fixture = (name) => JSON.parse(readFileSync(`${app}test/fixtures/ui/${name}.json`, 'utf8'));
+
+mkdirSync(outDir, { recursive: true });
+const bundles = {};
+async function bundle(screen) {
+  if (bundles[screen]) return bundles[screen];
+  const outfile = `${outDir}/${screen}.mjs`;
+  await build({
+    entryPoints: [`${app}src/frontend/${screen}.jsx`],
+    bundle: true,
+    format: 'esm',
+    platform: 'node',
+    outfile,
+    external: ['react'],
+    alias: { '@forge/react': `${app}test/ui/forge-react-mock.jsx`, '@forge/bridge': `${app}test/ui/forge-bridge-mock.js` },
+    jsx: 'transform',
+    logLevel: 'silent',
+  });
+  bundles[screen] = pathToFileURL(outfile).href;
+  return bundles[screen];
+}
+
+let run = 0;
+const settle = async () => {
+  for (let i = 0; i < 6; i += 1) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+};
+
+/** Render a screen with an invoke() handler. Returns the renderer and the problems logged. */
+async function render(screen, invoke, productContext = {}) {
+  const problems = [];
+  const original = console.error;
+  console.error = (...args) => problems.push(args.map(String).join(' ').slice(0, 300));
+  globalThis.__forge = { invoke, productContext, listeners: [] };
+  run += 1;
+  await import(`${await bundle(screen)}?run=${run}`);
+  const element = globalThis.__forge.rendered;
+  let r;
+  try {
+    await act(async () => { r = TestRenderer.create(element); });
+    await settle();
+  } finally {
+    console.error = original;
+  }
+  return { r, problems, restore: () => { console.error = original; } };
+}
+
+function textOf(node) {
+  if (node === null || node === undefined) return '';
+  if (typeof node === 'string') return node;
+  if (Array.isArray(node)) return node.map(textOf).join(' ');
+  return textOf(node.children);
+}
+
+const buttons = (r) => r.root.findAll((n) => (n.type === 'Button' || n.type === 'LoadingButton') && typeof n.props.onClick === 'function');
+/** Text of React children (from props, so it works on any instance found in the current tree). */
+function elText(x) {
+  if (x === null || x === undefined || typeof x === 'boolean') return '';
+  if (typeof x === 'string' || typeof x === 'number') return String(x);
+  if (Array.isArray(x)) return x.map(elText).join('');
+  return x.props ? elText(x.props.children) : '';
+}
+const label = (b) => elText(b.props.children);
+
+async function click(r, b) {
+  const problems = [];
+  const original = console.error;
+  console.error = (...args) => problems.push(args.map(String).join(' ').slice(0, 300));
+  try {
+    await act(async () => { await b.props.onClick(); });
+    await settle();
+  } finally {
+    console.error = original;
+  }
+  return problems;
+}
+
+/** Click every button (fresh render each time), then every new button the click revealed. */
+async function clickEverything(screen, invoke, productContext) {
+  const base = await render(screen, invoke, productContext);
+  assert.deepEqual(base.problems, [], `${screen}: problems on first render`);
+  const count = buttons(base.r).length;
+  const seen = [];
+  for (let i = 0; i < count; i += 1) {
+    const a = await render(screen, invoke, productContext);
+    const before = new Set(buttons(a.r).map(label));
+    const b = buttons(a.r)[i];
+    const name = label(b);
+    const p1 = await click(a.r, b);
+    assert.deepEqual(p1, [], `${screen}: problems after clicking "${name}"`);
+    seen.push(name);
+    const after = buttons(a.r).map((x, j) => [label(x), j]);
+    const revealed = after.filter(([l]) => !before.has(l));
+    for (const [, j] of revealed) {
+      const c = await render(screen, invoke, productContext);
+      await click(c.r, buttons(c.r)[i]);
+      const inner = buttons(c.r)[j];
+      if (!inner) continue;
+      const innerName = label(inner);
+      const p2 = await click(c.r, inner);
+      assert.deepEqual(p2, [], `${screen}: problems after "${name}" then "${innerName}"`);
+      seen.push(`${name} > ${innerName}`);
+    }
+  }
+  return { text: textOf(base.r.toJSON()), seen };
+}
+
+/* ----------------------------------------------------------- case panel -- */
+
+const caseFixture = fixture('panel-case');
+const drafts = { ew: fixture('panel-draft-ew'), notification: fixture('panel-draft-notification'), final: fixture('panel-draft-final') };
+
+function panelInvoke(getCase) {
+  return async (name, payload = {}) => {
+    if (name === 'getCase') return getCase;
+    if (name === 'getDraft') return drafts[payload.stage] || drafts.ew;
+    return getCase; // every change answers with the fresh case state
+  };
+}
+
+test('case panel: an affected case with a running clock renders, and every button works', async (t) => {
+  const { text, seen } = await clickEverything('panel', panelInvoke(caseFixture));
+  t.diagnostic(`clicked ${seen.length}: ${seen.join(' | ')}`);
+  for (const s of ['CVE-2026-52910', 'Vulnerability notification', 'Branch Router', 'Early warning', 'Final report', 'Exposure', 'Evidence', 'History']) {
+    assert.ok(text.includes(s), `panel text should include "${s}"`);
+  }
+  assert.ok(seen.length >= 10, `expected to click at least 10 buttons, clicked ${seen.length}`);
+});
+
+test('case panel: the SRP fields of a stage show sources and agent drafts', async () => {
+  const { r } = await render('panel', panelInvoke(caseFixture));
+  const prepare = buttons(r).find((b) => /prepare|fields|review/i.test(label(b)));
+  assert.ok(prepare, `a button opens the stage fields; buttons: ${buttons(r).map(label).join(' | ')}`);
+  await click(r, prepare);
+  const text = textOf(r.toJSON());
+  assert.ok(text.includes('General information'), 'the stage fields modal lists General information');
+});
+
+test('case panel: report, closed and empty work items, and a failing backend', async () => {
+  const report = await clickEverything('panel', panelInvoke(fixture('panel-report')));
+  assert.ok(report.text.includes('CRA-5'), 'the report panel names the linked case');
+  const closed = await clickEverything('panel', panelInvoke(fixture('panel-closed')));
+  assert.ok(/closed/i.test(closed.text), 'a closed case says it is closed');
+  const none = await render('panel', panelInvoke({ mode: 'none', message: 'CRA Desk has nothing on this work item.' }));
+  assert.ok(textOf(none.r.toJSON()).includes('nothing on this work item'));
+  const failing = await render('panel', async () => ({ error: 'The case could not be read.' }));
+  assert.deepEqual(failing.problems, []);
+  assert.ok(textOf(failing.r.toJSON()).includes('The case could not be read.'));
+});
+
+/* ----------------------------------------------------------- admin page -- */
+
+function adminInvoke(status) {
+  return async (name) => {
+    if (name === 'adminStatus') return status;
+    if (name === 'startJob') return { jobId: 'check-test' };
+    if (name === 'jobStatus') return { id: 'check-test', type: 'check', state: 'done', steps: [{ at: new Date().toISOString(), msg: 'Checked' }], summary: { text: '0 cases opened.' } };
+    if (name === 'previewGate') return { result: 'pass', findings: [], review: [], text: 'PASS' };
+    if (name === 'saveOrganisation') return status.organisation;
+    return {};
+  };
+}
+
+test('admin page: a set-up site renders every tab, and every button works', async (t) => {
+  const { text, seen } = await clickEverything('admin', adminInvoke(fixture('admin-status')));
+  t.diagnostic(`clicked ${seen.length}: ${seen.join(' | ')}`);
+  assert.ok(seen.length >= 5, `expected to click at least 5 buttons, clicked ${seen.length}`);
+  for (const s of ['Edge Gateway', 'Branch Router 3.1', 'Organisation', 'Release gate', 'CISA']) {
+    assert.ok(text.includes(s), `admin text should include "${s}"`);
+  }
+});
+
+test('admin page: a new site shows setup first', async () => {
+  const fresh = { setupDone: false, demoLoaded: false, projects: null, assets: null, fieldsFound: false, organisation: null, since: '2026-09-11', firmware: [], products: [], lastRuns: [], index: { count: 1896, origin: 'bundled snapshot' }, memberStates: [], attribution: [], lastJob: null };
+  const { text } = await clickEverything('admin', adminInvoke(fresh));
+  assert.ok(/set up/i.test(text), 'a new site is asked to set up');
+});
+
+/* ---------------------------------------------------------- CRA overview -- */
+
+test('CRA overview: deadlines, cases and firmware in the service project', async () => {
+  const ov = fixture('overview');
+  const invoke = async (name) => (name === 'overview' ? ov : name === 'overviewCheckNow' ? { jobId: 'check-test' } : { id: 'check-test', state: 'done', steps: [], summary: { text: 'ok' } });
+  const { text } = await clickEverything('overview', invoke, { extension: { project: { key: 'CRA' } } });
+  for (const s of ['CRA-5', 'Vulnerability notification', 'Branch Router']) assert.ok(text.includes(s), `overview text should include "${s}"`);
+  const elsewhere = await render('overview', invoke, { extension: { project: { key: 'OTHER' } } });
+  assert.ok(/another project|CRA/.test(textOf(elsewhere.r.toJSON())), 'outside the service project the page points to CRA');
+});

@@ -1,0 +1,37 @@
+{
+ "mode": "report",
+ "issue": {
+  "id": "66465",
+  "key": "CRA-6"
+ },
+ "report": {
+  "kind": "report",
+  "suggestion": {
+   "caseId": "66449",
+   "caseKey": "CRA-5",
+   "cveId": "CVE-2026-52910",
+   "strength": "strong",
+   "reasons": [
+    "mentions CVE-2026-52910",
+    "names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0)",
+    "describes exploitation (\"exploited\", \"rooted\", \"compromised\")"
+   ],
+   "words": [
+    "exploited",
+    "rooted",
+    "compromised"
+   ],
+   "at": "2026-12-21T03:33:28.404Z"
+  },
+  "linkedCase": "CRA-5",
+  "linkedAt": "2026-12-21T03:34:05.857Z"
+ },
+ "openCases": [
+  {
+   "key": "CRA-5",
+   "cveId": "CVE-2026-52910",
+   "title": "CVE-2026-52910 \u00b7 Linux kernel \u00b7 4 of 6 shipped versions affected",
+   "state": "reporting"
+  }
+ ]
+}
