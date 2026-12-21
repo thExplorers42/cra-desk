@@ -204,7 +204,7 @@ We ship an open-source **`SKILL.md` for third-party agents** (`submission/skills
 
 In the film, the firmware team's agent asks "may Branch Router 3.1 ship?". On 21 Dec 2026 the gate answered PASS: 13 identified products (46 packages) checked against 1,896 exploited CVEs, and 84 packages without an identifier not checked. The gate reads the live lists, so a vulnerability listed tomorrow can turn the same build into a fail; that is why the agent asks before each release. Releasing the version in Jira then starts the final-report clock on the security lead's case.
 
-**Judges:** the MCP tools are off by default on each site. An admin enables them in admin.atlassian.com under Apps › Sites › your site › Connected apps › CRA Desk › Enable tools. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+**Judges:** the MCP tools are off by default on each site. An admin enables them in admin.atlassian.com under Apps › Sites › your site › Connected apps › CRA Desk › View app details, then under "Expose tools to MCP-compatible apps" Enable tools › Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
 ## Bonus: Best Agents
 
