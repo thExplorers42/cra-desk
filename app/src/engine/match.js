@@ -49,14 +49,22 @@ function inRange(version, m) {
  * @param {object} nvdCve the "cve" object of an NVD API 2.0 vulnerability
  */
 export function assessWithNvd(component, nvdCve) {
-  const relevant = nvdCpeMatches(nvdCve)
-    .filter((m) => m.vulnerable)
+  return assessWithCpeMatches(component, nvdCpeMatches(nvdCve).filter((m) => m.vulnerable), 'nvd');
+}
+
+/**
+ * Evaluate one component against a list of vulnerable CPE match entries
+ * (NVD shape: criteria, versionStartIncluding, ..., versionEndExcluding).
+ * Used for live NVD records and for the compact exploited-product index.
+ */
+export function assessWithCpeMatches(component, matches, basis = 'nvd') {
+  const relevant = matches
     .map((m) => ({ m, cpe: parseCpe(m.criteria) }))
     .filter((x) => x.cpe && `${x.cpe.vendor}:${x.cpe.product}` === component.cpeKey);
 
-  if (relevant.length === 0) return null; // NVD says nothing about this product
+  if (relevant.length === 0) return null; // the source says nothing about this product
   const v = component.matchVersion;
-  if (!v) return verdict(STATUS.UNKNOWN, 'nvd', 'The SBOM gives no version for this component.');
+  if (!v) return verdict(STATUS.UNKNOWN, basis, 'The SBOM gives no version for this component.');
 
   let undecidable = null;
   for (const { m, cpe } of relevant) {
@@ -65,14 +73,14 @@ export function assessWithNvd(component, nvdCve) {
       const exact = cpe.update ? `${cpe.version}-${cpe.update}` : cpe.version;
       if (!isComparable(v, exact)) { undecidable = m; continue; }
       if (compareVersions(v, exact) === 0) {
-        return verdict(STATUS.AFFECTED, 'nvd', `${component.name} ${v} is listed as vulnerable (${m.criteria}).`, { criteria: m.criteria });
+        return verdict(STATUS.AFFECTED, basis, `${component.name} ${v} is listed as vulnerable (${m.criteria}).`, { criteria: m.criteria });
       }
       continue;
     }
     const r = inRange(v, m);
     if (r === null) { undecidable = m; continue; }
     if (r) {
-      return verdict(STATUS.AFFECTED, 'nvd', `${component.name} ${v} is inside the affected range ${describeRange(m)}.`, {
+      return verdict(STATUS.AFFECTED, basis, `${component.name} ${v} is inside the affected range ${describeRange(m)}.`, {
         criteria: m.criteria,
         range: pickRange(m),
         fixedIn: m.versionEndExcluding || null,
@@ -80,10 +88,10 @@ export function assessWithNvd(component, nvdCve) {
     }
   }
   if (undecidable) {
-    return verdict(STATUS.UNKNOWN, 'nvd', `${component.name} ${v} cannot be compared with NVD's version ranges (${describeRange(undecidable)}). Check it by hand.`);
+    return verdict(STATUS.UNKNOWN, basis, `${component.name} ${v} cannot be compared with the version ranges (${describeRange(undecidable)}). Check it by hand.`);
   }
   const fix = fixForBranch(v, relevant.map((x) => x.m));
-  return verdict(STATUS.NOT_AFFECTED, 'nvd', `${component.name} ${v} is outside every affected range in NVD${fix ? ` (fixed from ${fix} on this branch)` : ''}.`, { fixedIn: fix });
+  return verdict(STATUS.NOT_AFFECTED, basis, `${component.name} ${v} is outside every affected range${fix ? ` (fixed from ${fix} on this branch)` : ''}.`, { fixedIn: fix });
 }
 
 function pickRange(m) {
@@ -105,7 +113,7 @@ function fixForBranch(version, matches) {
 
 const PRODUCT_ALIASES = {
   // cpeKey: names a CNA may use as vendor / product in CVE JSON 5 records
-  'linux:linux_kernel': { vendors: ['linux'], products: ['linux', 'kernel', 'linux kernel'] },
+  'linux:linux_kernel': { vendors: ['linux', 'the linux kernel organization'], products: ['linux', 'kernel', 'linux kernel'] },
   'openbsd:openssh': { vendors: ['openbsd'], products: ['openssh'] },
   'openssl:openssl': { vendors: ['openssl'], products: ['openssl'] },
 };
@@ -168,7 +176,11 @@ export function assessWithCve5(component, cveRecord) {
   const files = [...new Set(entries.flatMap((e) => e.programFiles || []))];
   const fixedIn = fixFromCve5(entries, v);
   if (affected) {
-    const how = affected.rule ? describeCve5Rule(affected.rule) : `default status "affected" (no fix listed for ${branchOf(v)})`;
+    const how = affected.rule
+      ? describeCve5Rule(affected.rule)
+      : fixedIn
+        ? `below the fix for the ${branchOf(v)} branch (${fixedIn})`
+        : `affected by default, and no fix is listed for the ${branchOf(v)} branch`;
     return verdict(STATUS.AFFECTED, 'cve5', `${component.name} ${v} is affected according to the ${cveRecord.cveMetadata.assignerShortName || 'CNA'} record: ${how}.`, { programFiles: files, fixedIn });
   }
   if (results.every((r) => r.status === 'unaffected')) {
