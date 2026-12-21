@@ -80,7 +80,7 @@ Uninstalling CRA Desk removes its stored cases and settings. The projects (CRA, 
 |---|---|
 | "job queue is not ready yet" | Wait a minute after install or upgrade, then click again. |
 | No CRA case panel on a work item | Step 3, or open the **CRA case** button on that work item. |
-| The panel says nothing on a new request | The request names no CVE or product of an open case. Link it from the case's **Evidence** tab instead. |
+| No CRA case panel on a new request | CRA Desk found no open case it matches: the request names no CVE or product of an open case. Link it from the case's **Evidence** tab (**Link a report as evidence**). |
 | MCP client lists no CRA Desk tools | Step 6.1 (tools are off by default on each site). |
 | A check finds nothing new | It only opens cases for exploited CVEs added since the start date (**Organisation** tab, default 11 Sep 2026). Use **Check now** on the overview after adding firmware. |
 
