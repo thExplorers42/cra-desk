@@ -68,7 +68,7 @@ checkpoint 2
 r="$(panel linkEvidence "$REPORT" "$(jq -nc --arg k "$CASE" '{caseKey: $k}')")"; noerr "$r" "linkEvidence"
 [[ "$(jq -r '.report.linkedCase // empty' <<< "$r")" == "$CASE" ]] || fail "$REPORT not linked"
 c="$(panel getCase "$CASE")"
-d="$(panel decide "$CASE" "$(jq -c '{decisions: .case.suggestedDecisions, note: "Confirmed the CRA Desk suggestion."}' <<< "$c")")"; noerr "$d" "decide"
+d="$(panel decide "$CASE" "$(jq -c '{decisions: .case.suggestedDecisions, note: "Confirmed the Early Warning suggestion."}' <<< "$c")")"; noerr "$d" "decide"
 [[ "$(jq -r '.case.state' <<< "$d")" == affected ]] || fail "state after decide is $(jq -r '.case.state' <<< "$d")"
 pass "3. $REPORT linked as evidence ($(jq -r '.case.evidence | length' <<< "$d") on the case); decisions recorded; state: $(jq -r '.case.stateText' <<< "$d")"
 
@@ -133,7 +133,7 @@ checkpoint 9
 other="$(act find-cases '{"cveId":"CVE-2026-53266"}' | jq -r '.cases[0].key // empty')"
 if [[ -n "$other" ]]; then
   o1="$(panel getCase "$other")"
-  o2="$(panel decide "$other" "$(jq -c '{decisions: .case.suggestedDecisions, note: "Confirmed the CRA Desk suggestion."}' <<< "$o1")")"; noerr "$o2" "decide $other"
+  o2="$(panel decide "$other" "$(jq -c '{decisions: .case.suggestedDecisions, note: "Confirmed the Early Warning suggestion."}' <<< "$o1")")"; noerr "$o2" "decide $other"
   o3="$(panel closeCase "$other" '{"note":"Not affected: the vulnerable module is not shipped."}')"; noerr "$o3" "closeCase $other"
   st="$("$HERE/site.sh" GET "/rest/api/3/issue/$other?fields=status,resolution" | jq -r '"\(.fields.status.name) / \(.fields.resolution.name // "no resolution")"')"
   pass "10. $other (CVE-2026-53266): $(jq -r '.case.stateText' <<< "$o2") confirmed and closed; Jira status $st"

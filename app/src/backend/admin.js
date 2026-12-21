@@ -1,4 +1,4 @@
-// Resolvers for the admin page "CRA Desk".
+// Resolvers for the admin page "Early Warning".
 import { getConfig, saveConfig, updateConfig, loadFirmware, getSyncState, indexInfo, loadIndex, getJob as readJob } from './store.js';
 import { startJob, getJob } from './jobs.js';
 import { ATTRIBUTION } from './sources.js';
@@ -61,6 +61,7 @@ export async function adminStatus() {
       notAffectedByVersion: r.notAffectedByVersion,
       sources: r.sources,
       errors: r.errors,
+      byMonth: r.byMonth || null,
       index: r.index || null,
     })),
     index: await indexInfo(),

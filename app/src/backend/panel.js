@@ -70,7 +70,7 @@ async function openCases(cfg) {
 
 export const getCase = friendly(async ({ issueKey, issueId }) => {
   const cfg = await getConfig();
-  if (!cfg.setupDone) return { mode: 'none', message: 'CRA Desk is not set up yet. A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.' };
+  if (!cfg.setupDone) return { mode: 'none', message: 'Early Warning is not set up yet. A Jira admin can set it up in Jira settings › Marketplace apps › Early Warning.' };
   const issue = { id: issueId, key: issueKey };
   const doc = await getCaseDoc(issueId);
   if (doc) return caseResponse(cfg, issue, doc);
@@ -78,14 +78,14 @@ export const getCase = friendly(async ({ issueKey, issueId }) => {
   if (marker && marker.kind === 'report') {
     return { mode: 'report', issue, report: marker, openCases: await openCases(cfg) };
   }
-  return { mode: 'none', message: 'CRA Desk has nothing on this work item.' };
+  return { mode: 'none', message: 'Early Warning has nothing on this work item.' };
 });
 
 /** The SRP fields of one stage, drafted from the case, with edits and agent drafts on top. */
 export const getDraft = friendly(async ({ issueId, issueKey, payload }) => {
   const cfg = await getConfig();
   const doc = await loadCase({ id: issueId, key: issueKey });
-  if (!doc) throw new CaseError('This work item is not a CRA Desk case.');
+  if (!doc) throw new CaseError('This work item is not an Early Warning case.');
   const n = (doc.notifications || []).find((x) => x.id === payload.notificationId);
   if (!n) throw new CaseError('That notification is not on this case.');
   if (!['ew', 'notification', 'final'].includes(payload.stage)) throw new CaseError('Unknown stage.');
@@ -99,7 +99,7 @@ async function change({ issueKey, issueId }, fn, comment) {
   const cfg = await getConfig();
   const issue = { id: issueId, key: issueKey };
   const doc = await loadCase(issue);
-  if (!doc) throw new CaseError('This work item is not a CRA Desk case.');
+  if (!doc) throw new CaseError('This work item is not an Early Warning case.');
   const result = await fn(doc, cfg, issue);
   await saveCase(cfg, issue, doc);
   // No comments on closed cases: the default JSM automation reopens a resolved request on any comment.
@@ -111,7 +111,7 @@ async function change({ issueKey, issueId }, fn, comment) {
 }
 
 const by = (accountId) => accountId || null;
-const who = (accountId) => (accountId ? adf.mention(accountId) : 'CRA Desk');
+const who = (accountId) => (accountId ? adf.mention(accountId) : 'Early Warning');
 
 export const decide = friendly((ctx) => {
   const { decisions = [], note = '' } = ctx.payload;
@@ -141,7 +141,7 @@ export const planFix = friendly((ctx) => change(ctx, async (doc, cfg, issue) => 
     fixVersion = await jira('POST', route`/rest/api/3/version`, {
       name: versionName,
       projectId: Number(fw.id),
-      description: 'Firmware release. Releasing this version records that a corrective measure is available on the CRA Desk cases it fixes.',
+      description: 'Firmware release. Releasing this version records that a corrective measure is available on the Early Warning cases it fixes.',
     });
   }
   const fixedIn = candidate.fixedIn.length ? `${candidate.componentLabel} ${candidate.fixedIn.join(' / ')} or later` : 'the fixed component version';

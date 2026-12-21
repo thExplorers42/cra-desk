@@ -2,8 +2,9 @@
   "name": "cra-desk",
   "version": "0.1.0",
   "private": true,
-  "description": "CRA Desk: prepare and track Cyber Resilience Act Article 14 notifications in Jira Service Management.",
+  "description": "Early Warning: prepare and track Cyber Resilience Act Article 14 notifications in Jira Service Management.",
   "scripts": {
+    "build:timeline": "esbuild src/timeline/main.js --bundle --minify --format=iife --platform=browser --outfile=static/timeline/main.js && cp src/timeline/index.html src/timeline/style.css static/timeline/",
     "test": "node --test \"test/**/*.test.mjs\""
   },
   "license": "MIT",

@@ -147,7 +147,7 @@ test('case panel: an affected case with a running clock renders, and every butto
 test('case panel: a new case that needs assessment renders, and every button works', async (t) => {
   const { text, seen } = await clickEverything('panel', panelInvoke(fixture('panel-assess')));
   t.diagnostic(`clicked ${seen.length}: ${seen.join(' | ')}`);
-  for (const s of ['Needs assessment', 'No legal clock has started', 'Branch Router 3.0', 'Exposure']) {
+  for (const s of ['Needs assessment', '4 versions to decide', 'Branch Router 3.0', 'Exposure']) {
     assert.ok(text.includes(s), `panel text should include "${s}"`);
   }
   assert.ok(!text.includes('Reporting'), 'a new case is not reporting');
@@ -211,8 +211,8 @@ test('case panel: report, closed and empty work items, and a failing backend', a
   const closed = await clickEverything('panel', panelInvoke(fixture('panel-closed')));
   assert.ok(/closed/i.test(closed.text), 'a closed case says it is closed');
   assert.ok(closed.text.includes('4 in range without the vulnerable code · 2 have the fix · 1 not shipped yet'), 'the ebtables case summary line');
-  assert.ok(closed.text.includes('Code presence, for every version in range: net/bridge/netfilter/ebt_snat.c is ebtables'), 'the ebtables reason, once');
-  const none = await render('panel', panelInvoke({ mode: 'none', message: 'CRA Desk has nothing on this work item.' }));
+  assert.ok(closed.text.includes('Vulnerable code: net/bridge/netfilter/ebt_snat.c is ebtables'), 'the ebtables reason, once');
+  const none = await render('panel', panelInvoke({ mode: 'none', message: 'Early Warning has nothing on this work item.' }));
   assert.ok(textOf(none.r.toJSON()).includes('nothing on this work item'));
   const failing = await render('panel', async () => ({ error: 'The case could not be read.' }));
   assert.deepEqual(failing.problems, []);
@@ -236,7 +236,7 @@ test('admin page: a set-up site renders every tab, and every button works', asyn
   const { text, seen } = await clickEverything('admin', adminInvoke(fixture('admin-status')));
   t.diagnostic(`clicked ${seen.length}: ${seen.join(' | ')}`);
   assert.ok(seen.length >= 5, `expected to click at least 5 buttons, clicked ${seen.length}`);
-  for (const s of ['Edge Gateway', 'Branch Router 3.1', 'Organisation', 'Release gate', 'CISA']) {
+  for (const s of ['Exploited CVEs', 'Branch Router 3.1', 'Organisation', 'Release gate', 'CISA']) {
     assert.ok(text.includes(s), `admin text should include "${s}"`);
   }
 });
@@ -267,4 +267,47 @@ test('CRA overview: deadlines, cases and firmware in the service project', async
   for (const s of ['CRA-5', 'Vulnerability notification', 'Branch Router']) assert.ok(text.includes(s), `overview text should include "${s}"`);
   const elsewhere = await render('overview', invoke, { extension: { project: { key: 'OTHER' } } });
   assert.ok(/another project|CRA/.test(textOf(elsewhere.r.toJSON())), 'outside the service project the page points to CRA');
+});
+
+test('first-run tour: opens once per person, walks its steps, is remembered, and can be replayed', async () => {
+  const calls = [];
+  const seen = [];
+  const invoke = async (name, payload) => {
+    calls.push([name, payload]);
+    if (name === 'tour') return { seen };
+    if (name === 'tourSeen') return { seen: [payload.screen] };
+    return fixture('panel-assess');
+  };
+  const press = async (r, name) => {
+    const b = buttons(r).find((x) => label(x) === name);
+    assert.ok(b, `a "${name}" button; buttons: ${buttons(r).map(label).join(' | ')}`);
+    assert.deepEqual(await click(r, b), []);
+  };
+  const { r } = await render('panel', invoke);
+  const shows = (s) => textOf(r.toJSON()).includes(s);
+  assert.ok(shows('Where this case stands') && shows('1 of 4'), 'the tour opens on the first visit');
+  await press(r, 'Next');
+  await press(r, 'Next');
+  assert.equal(r.root.findAll((x) => x.type === 'Tabs')[0].props.selected, 1, 'the step about the fix shows the Fix tab');
+  await press(r, 'Next');
+  await press(r, 'Done');
+  assert.ok(!shows('4 of 4'), 'the tour closes');
+  assert.deepEqual(calls.filter(([n]) => n === 'tourSeen').map(([, p]) => p), [{ screen: 'panel' }]);
+  await press(r, 'Take the tour');
+  assert.ok(shows('1 of 4'), 'it can be replayed');
+  seen.push('panel');
+  const again = await render('panel', invoke);
+  assert.ok(!textOf(again.r.toJSON()).includes('1 of 4'), 'a person who has seen it is not shown it again');
+});
+
+test('the screens carry no demo wording', async () => {
+  for (const [screen, invoke, ctx] of [
+    ['admin', adminInvoke(fixture('admin-status'))],
+    ['panel', panelInvoke(caseFixture)],
+    ['overview', async () => fixture('overview'), { extension: { project: { key: 'CRA' } } }],
+  ]) {
+    const text = textOf((await render(screen, invoke, ctx)).r.toJSON());
+    // Only text the app writes: the fixtures' own references (DEMO-EW-0001) and run names are data.
+    assert.ok(!/\bdemo product|\bhackathon\b|\bsample\b/i.test(text), `${screen} has demo wording`);
+  }
 });

@@ -1,16 +1,18 @@
-# CRA Desk
+# Early Warning
 
 **A vulnerability desk in Jira Service Management for makers of connected products under the EU Cyber Resilience Act (CRA).**
 
 *The list starts the investigation; you start the clock.*
+
+The app was called CRA Desk until 21 Dec 2026. The repository, app ID and project keys keep the old name.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart TD
     subgraph investigate["Investigate. No legal clock has started"]
         direction LR
-        check["Every night, CRA Desk checks new exploited CVEs against your firmware SBOMs"]
-        report["A customer reports compromised devices. CRA Desk suggests the report as evidence"]
+        check["Every night, Early Warning checks new exploited CVEs against your firmware SBOMs"]
+        report["A customer reports compromised devices. Early Warning suggests the report as evidence"]
         decide["You confirm the suggested decisions: affected or not affected"]
         aware["You record awareness of exploitation, which starts the Article 14 clocks"]
         check -- "opens a case" --> decide
@@ -19,9 +21,9 @@ flowchart TD
     end
     subgraph file["Report and fix, under the clock"]
         direction LR
-        draft["CRA Desk prepares the SRP fields with sources, and the Rovo agent drafts the text"]
+        draft["Early Warning prepares the SRP fields with sources, and the Rovo agent drafts the text"]
         submit["You submit on ENISA's reporting platform and record the reference"]
-        gate["A build agent asks CRA Desk over MCP: may the fixed firmware ship?"]
+        gate["A build agent asks Early Warning over MCP: may the fixed firmware ship?"]
         fix["Engineering releases the fix in Jira. The final-report clock starts"]
         draft --> submit --> gate --> fix
     end
@@ -35,16 +37,16 @@ flowchart TD
     style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
 ```
 
-*Blue: what CRA Desk does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
+*Blue: what Early Warning does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
 
-Every night, CRA Desk checks newly exploited vulnerabilities from CISA KEV and ENISA's EU list against the software bill of materials (SBOM) of each firmware version you ship. When one touches your firmware, it opens a case with a verdict per version, and the case shows its evidence. When a person records that a vulnerability is exploited in their product, CRA Desk:
+Every night, Early Warning checks newly exploited vulnerabilities from CISA KEV and ENISA's EU list against the software bill of materials (SBOM) of each firmware version you ship. When one touches your firmware, it opens a case with a verdict per version, and the case shows its evidence. When a person records that a vulnerability is exploited in their product, Early Warning:
 - runs the Article 14 clocks;
 - prepares the fields of ENISA's Single Reporting Platform (SRP), with a Rovo agent drafting the narrative text;
 - starts the final-report clock when the fix is released in Jira.
 
 Other agents can ask it over MCP whether a firmware build may ship.
 
-> CRA Desk helps you prepare and track CRA Article 14 notifications. It is not legal advice. It does not submit anything to ENISA: the SRP has no API, and people submit there. Awareness, "not affected" and every submission are recorded by a person.
+> Early Warning helps you prepare and track CRA Article 14 notifications. It is not legal advice. It does not submit anything to ENISA: the SRP has no API, and people submit there. Awareness, "not affected" and every submission are recorded by a person.
 
 **How to use it end to end:** [USAGE-E2E.md](USAGE-E2E.md) covers installing, every screen, the Rovo agent, MCP, the triggers, resetting the demo, limits and troubleshooting, checked on the production installation.
 
@@ -52,7 +54,7 @@ Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/D
 
 ## What it does
 
-| Step in the product security lead's day | What CRA Desk does | Who decides |
+| Step in the product security lead's day | What Early Warning does | Who decides |
 |---|---|---|
 | A vulnerability is added to an exploited list | The nightly check reads the EUVD exploited list (CISA KEV and EU KEV) and matches every new entry against each firmware version's SBOM in Assets. | – |
 | "Are we affected?" | Opens one case per vulnerability that touches shipped firmware. Each version gets a verdict with its rule ("6.12.71 is below the 6.12.94 fix on the 6.12 branch"), its source (the CNA's CVE record or NVD) and a flag when the two disagree. For Linux kernel CVEs it checks whether the vulnerable code ships at all (kernel files to subsystems to module packages), and it counts the components it could not check. | A person confirms each suggested decision (VEX status and justification). |
@@ -78,10 +80,10 @@ flowchart LR
         jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
         assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
         cra2["Jira, project CRA2: fix tasks and firmware versions"]
-        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        rovo["Rovo agent Early Warning analyst: drafts with sources, saves only when asked"]
         mcp["MCP server of the app: 6 read-only tools"]
     end
-    subgraph forge["CRA Desk, a Forge app"]
+    subgraph forge["Early Warning, a Forge app"]
         actions["8 actions for Rovo, 6 of them also MCP tools"]
         jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
         ui["UI Kit: admin page, CRA overview, CRA case panel"]
@@ -124,30 +126,30 @@ The diagram sources and PNG copies are in [submission/diagrams/](submission/diag
 
 | Module | Where it appears | Purpose |
 |---|---|---|
-| `jira:adminPage` "CRA Desk" (one page, declared twice) | Settings (⚙) › Marketplace apps › **CRA Desk** in the sidebar's Apps list; the same page is the app's Get started and Configure page | Set up, demo product line, firmware versions and SBOM upload, organisation and SRP representatives, release gate, data sources |
+| `jira:adminPage` "Early Warning" (one page, declared twice) | Settings (⚙) › Marketplace apps › **Early Warning** in the sidebar's Apps list; the same page is the app's Get started and Configure page | Set up, demo product line, firmware versions and SBOM upload, organisation and SRP representatives, release gate, data sources |
 | `jiraServiceManagement:queuePage` "CRA overview" | Service project › Queues › Apps | What is due next, exposure cases, firmware × open cases |
 | `jira:issuePanel` "CRA case" | On exposure cases and customer reports | Exposure, Fix, Notifications, Evidence and History tabs; evidence suggestions on reports |
 | `jira:customField` × 2 | Case view, queues, JQL | "CRA status", "CRA next deadline" |
 | `scheduledTrigger` × 2 | – | Nightly check; hourly reminders |
 | `trigger` × 2 | – | Work item created (evidence suggestions); version released (fix available) |
 | `consumer` (Forge queue) | – | Long jobs: setup, demo load, checks, index refresh, firmware upload |
-| `rovo:agent` "CRA Desk analyst" + `rovo:skill` | Rovo chat | Explains cases, checks exposure, drafts notification text with sources, saves drafts only when asked |
+| `rovo:agent` "Early Warning analyst" + `rovo:skill` | Rovo chat | Explains cases, checks exposure, drafts notification text with sources, saves drafts only when asked |
 | `action` × 8 | Rovo agent and MCP | check-exposure, release-gate, list-deadlines, get-case, find-cases, draft-srp-fields, save-field-draft, record-decision |
-| `rovo:mcp` "CRA Desk" | Any MCP client | Six of the actions as MCP tools (all but the two that write) |
-| Assets | Assets › CRA Desk products (CRAD) | Products, firmware versions, SBOM components |
+| `rovo:mcp` "Early Warning" | Any MCP client | Six of the actions as MCP tools (all but the two that write) |
+| Assets | Assets › Early Warning products (CRAD) | Products, firmware versions, SBOM components |
 | Jira Service Management project | CRA (customer service template) | Exposure cases, customer reports, the request type "Exposure case" |
 | Jira Software project | CRA2 (Kanban) | Fix tasks and firmware release versions |
 
 UI Kit only (`render: native`), Forge KVS for case documents, runtime nodejs24.x.
 
-The Rovo actions and MCP tools read and write as the app, so every call first checks the person asking against their own Jira permissions, in one bulk permission check: case tools need access to the service project, the release gate and check-exposure need the service or the firmware project, and the two actions that write need permission to edit cases. A call that carries no account gets nothing. CRA Desk answers only with what that person can already see in Jira.
+The Rovo actions and MCP tools read and write as the app, so every call first checks the person asking against their own Jira permissions, in one bulk permission check: case tools need access to the service project, the release gate and check-exposure need the service or the firmware project, and the two actions that write need permission to edit cases. A call that carries no account gets nothing. Early Warning answers only with what that person can already see in Jira.
 
 ## Install and try it (Jira Service Management Standard, Premium or Enterprise, for Assets; Rovo for the agent)
 
 The full judge walkthrough, including enabling the MCP tools, is in [submission/JUDGE-INSTALL.md](submission/JUDGE-INSTALL.md). Short version:
-1. Install from [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira).
-2. Open **Settings (⚙) › Marketplace apps**, choose **CRA Desk** in the sidebar's Apps list and click **Set up CRA Desk**. The keys default to CRA and CRA2; choose others if those are taken.
-3. Click **Load demo product line**. It adds 3 products and 7 firmware versions built from real OpenWrt SBOMs, then runs the first check against the live lists. On our demo site on 21 Dec 2026 the whole load took 20 s, and the check took 8 s from reading the lists to the fifth case. A vulnerability listed later can add a case.
+1. Install from [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira).
+2. Open **Settings (⚙) › Marketplace apps**, choose **Early Warning** in the sidebar's Apps list and click **Set up Early Warning**. The keys default to CRA and CRA2; choose others if those are taken.
+3. Click **Load example products**. It adds 3 products and 7 firmware versions built from real OpenWrt SBOMs, then runs the first check against the live lists. On our demo site on 21 Dec 2026 the whole load took 20 s, and the check took 8 s from reading the lists to the fifth case. A vulnerability listed later can add a case.
 4. Open **CRA vulnerability desk › Queues › Apps › CRA overview**, then the case for CVE-2026-52910 (CRA-5 on a fresh site).
 
 On a site without Assets (JSM Free), setup stops before it creates anything and says which plans include Assets.
@@ -171,7 +173,7 @@ npm test                  # 90 tests: version ranges, SBOM parsing, code presenc
 Then follow the install steps above. `forge lint` should report no issues.
 
 - **Rovo.** The agent needs a site with Rovo. A Forge demo site (`forge site provision`) has Jira, JSM with Assets, and Rovo; a free Cloud developer site has no Rovo.
-- **MCP tools.** They are off on each site until a site admin enables them: admin.atlassian.com › **Apps › Sites ›** your site **› Connected apps › CRA Desk › View app details**, then under "Expose tools to MCP-compatible apps" choose **Enable tools**, then **Enable**. Your server address is `https://mcp.atlassian.com/forge/<app id>`, where `<app id>` is the part after `app/` in `app.id` of `app/manifest.yml` (written by `forge register`).
+- **MCP tools.** They are off on each site until a site admin enables them: admin.atlassian.com › **Apps › Sites ›** your site **› Connected apps › Early Warning › View app details**, then under "Expose tools to MCP-compatible apps" choose **Enable tools**, then **Enable**. Your server address is `https://mcp.atlassian.com/forge/<app id>`, where `<app id>` is the part after `app/` in `app.id` of `app/manifest.yml` (written by `forge register`).
 - **No other configuration.** The app itself needs no API keys or environment variables: the vulnerability feeds it reads are public. Only the optional test harness below uses a variable and a local `.env` file.
 
 ### The test harness (optional, for the developer's own site)
@@ -182,7 +184,7 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `scripts/harness.sh <op> '<json>'` calls one operation (status, panel, action, overview, reminders, queue-ping …).
 - `scripts/job.sh <setup|demo|check|refresh-index>` starts a job and waits for it.
 - `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install, and in 63 s on the final code). `--stop-after N` leaves the site as it is after step N.
-- `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
+- `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are Early Warning's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
 - `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files. `--assess CRA-5` captures a new case, `--affected CRA-5` an affected case with evidence and no clocks yet (after `golden-journey.sh --stop-after 4`), and `--waiting CRA-5` a case whose final report waits for the fix (after `golden-journey.sh --stop-after 7`).
 
@@ -235,8 +237,8 @@ The demo maker (Nordhafen Networks GmbH), its products, version numbers, markets
 - **SBOM coverage.** Only components with a CPE are matched (14 to 59 of 116 to 145 per demo image). The rest are counted and shown as not checked. OpenWrt's per-target SBOMs can miss device-specific packages (openwrt/openwrt#26626).
 - **Code presence is a suggestion.** "Vulnerable code not present" comes from shipped module packages. The case says which kernel option to confirm, and a person confirms it.
 - **Matching.** Matching covers the Linux kernel (per-branch fixes from the kernel CNA) and CPE-identified packages with NVD ranges, including letter-suffix versions such as OpenSSH 9.8p1. Vulnerabilities without product data in NVD yet are counted as not analysed.
-- **Law.** Deadlines follow Art 14 as calendar hours from the awareness time a person records (Commission Guidance C/2026/6013 paras 213, 217 and 218). Weekend and holiday handling is not addressed by the CRA; CRA Desk does not extend deadlines. This is not legal advice.
-- **No SRP submission.** The SRP has no API. CRA Desk prepares the fields and records what was submitted.
+- **Law.** Deadlines follow Art 14 as calendar hours from the awareness time a person records (Commission Guidance C/2026/6013 paras 213, 217 and 218). Weekend and holiday handling is not addressed by the CRA; Early Warning does not extend deadlines. This is not legal advice.
+- **No SRP submission.** The SRP has no API. Early Warning prepares the fields and records what was submitted.
 
 ## AI assistance
 

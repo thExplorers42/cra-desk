@@ -71,7 +71,7 @@ export function newCaseDoc({ analysis, signal, vuln, sources }) {
     reminders: [],
     trail: [],
   };
-  addTrail(doc, null, `Opened by the CRA Desk check: ${analysis.cveId} is on the exploited list (${(signal.listedBy || []).join(', ') || 'exploited list'}${signal.dateAdded ? `, added ${signal.dateAdded}` : ''}) and touches firmware you ship. No legal clock has started.`);
+  addTrail(doc, null, `Opened by the Early Warning check: ${analysis.cveId} is on the exploited list (${(signal.listedBy || []).join(', ') || 'exploited list'}${signal.dateAdded ? `, added ${signal.dateAdded}` : ''}) and touches firmware you ship. No legal clock has started.`);
   return doc;
 }
 

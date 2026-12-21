@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start a CRA Desk job through the development test harness and wait for it to finish.
+# Start an Early Warning job through the development test harness and wait for it to finish.
 # Usage: scripts/job.sh <setup|demo|check|refresh-index|add-firmware> ['{"payload":"fields"}']
 # Prints the job's progress steps and its summary (or error) as JSON. Exit 1 if the job failed.
 set -euo pipefail

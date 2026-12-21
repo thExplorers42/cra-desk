@@ -72,7 +72,7 @@ const OPS = {
   },
   // scripts/demo-reset.sh: clears the app's storage as an uninstall would, keeping the installation.
   'wipe-storage': (b) => {
-    if (b.confirm !== 'wipe') throw new Error('send "confirm": "wipe" to delete all CRA Desk storage');
+    if (b.confirm !== 'wipe') throw new Error('send "confirm": "wipe" to delete all Early Warning storage');
     return wipeAllStorage();
   },
   // Rovo passes the action inputs plus a context; the account is the person chatting.

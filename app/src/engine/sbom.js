@@ -19,7 +19,7 @@ export function parseSbom(input) {
   if (!doc || typeof doc !== 'object') throw new SbomError('The file is empty.');
   if (doc.bomFormat === 'CycloneDX') return parseCycloneDx(doc);
   if (typeof doc.spdxVersion === 'string') return parseSpdx(doc);
-  throw new SbomError('Unsupported SBOM format. CRA Desk reads CycloneDX JSON and SPDX 2.x JSON.');
+  throw new SbomError('Unsupported SBOM format. Early Warning reads CycloneDX JSON and SPDX 2.x JSON.');
 }
 
 function parseCycloneDx(doc) {

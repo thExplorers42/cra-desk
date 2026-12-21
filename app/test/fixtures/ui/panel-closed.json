@@ -102,7 +102,7 @@
      "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
@@ -202,7 +202,7 @@
      "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
@@ -261,7 +261,7 @@
      "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
@@ -355,7 +355,7 @@
      "at": "2026-12-21T04:54:25.450Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": "vulnerable_code_not_present",
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "not_affected",
      "statusLabel": "Not affected",
@@ -421,12 +421,12 @@
    {
     "at": "2026-12-21T04:54:25.450Z",
     "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Recorded Edge Gateway 3.4: not affected (vulnerable code not present); Branch Router 2.8: not affected (vulnerable code not present); Branch Router 3.0: not affected (vulnerable code not present); Wi-Fi 6 Access Point 1.2: not affected (vulnerable code not present). Note: Confirmed the CRA Desk suggestion."
+    "what": "Recorded Edge Gateway 3.4: not affected (vulnerable code not present); Branch Router 2.8: not affected (vulnerable code not present); Branch Router 3.0: not affected (vulnerable code not present); Wi-Fi 6 Access Point 1.2: not affected (vulnerable code not present). Note: Confirmed the Early Warning suggestion."
    },
    {
     "at": "2026-12-21T04:17:59.017Z",
     "by": null,
-    "what": "Opened by the CRA Desk check: CVE-2026-53266 is on the exploited list (CISA KEV, added 2026-09-18) and touches firmware you ship. No legal clock has started."
+    "what": "Opened by the Early Warning check: CVE-2026-53266 is on the exploited list (CISA KEV, added 2026-09-18) and touches firmware you ship. No legal clock has started."
    }
   ],
   "timeZone": "Europe/Berlin",
@@ -436,7 +436,7 @@
   "timeZone": "Europe/Berlin",
   "primaryRep": "557058:00000000-0000-4000-8000-000000000001",
   "backupRep": null,
-  "manufacturer": "Nordhafen Networks GmbH (fictional demo maker)",
+  "manufacturer": "Nordhafen Networks GmbH",
   "mainEstablishment": "DE"
  },
  "projects": {

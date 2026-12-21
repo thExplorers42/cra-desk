@@ -1,4 +1,4 @@
-// Rovo actions. The GET actions are also the MCP tools of the "CRA Desk" MCP server.
+// Rovo actions. The GET actions are also the MCP tools of the "Early Warning" MCP server.
 // Every answer names its sources. The two UPDATE actions only run after the person
 // confirms in Rovo, and what they record is labelled and reversible in the case panel.
 import { getConfig, loadFirmware, getFirmware, loadIndex, indexInfo, getCachedCve5, cacheCve5, getCaseKey } from './store.js';
@@ -75,7 +75,7 @@ function action(name, fn) {
     const started = Date.now();
     try {
       const cfg = await getConfig();
-      if (!cfg.setupDone) return { error: 'CRA Desk is not set up on this site yet. A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.' };
+      if (!cfg.setupDone) return { error: 'Early Warning is not set up on this site yet. A Jira admin can set it up in Jira settings › Marketplace apps › Early Warning.' };
       const caller = callerOf(payload, context);
       let perms = null;
       if (caller.accountId) {
@@ -83,7 +83,7 @@ function action(name, fn) {
           perms = await permissionsOf(cfg, caller.accountId);
         } catch (e) {
           console.error(`action ${name}: the access check failed`, e);
-          if (ACCESS === 'enforce') return { error: 'CRA Desk could not check your access in Jira, so it answers nothing this time. Try again in a minute.' };
+          if (ACCESS === 'enforce') return { error: 'Early Warning could not check your access in Jira, so it answers nothing this time. Try again in a minute.' };
         }
       }
       const verdict = accessVerdict(name, caller.accountId, perms, { service: cfg.projects.service.key, firmware: cfg.projects.firmware && cfg.projects.firmware.key });
@@ -101,7 +101,7 @@ function action(name, fn) {
         return { error: e.message };
       }
       console.error(`action ${name} failed`, e);
-      return { error: `CRA Desk could not answer: ${e.message}` };
+      return { error: `Early Warning could not answer: ${e.message}` };
     }
   };
 }
@@ -238,7 +238,7 @@ export const listDeadlines = action('list-deadlines', async () => {
 export const getCaseAction = action('get-case', async (p) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
-  if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
+  if (!doc) throw new CaseError(`${ref.key} is not an Early Warning case.`);
   const { organisation: org } = await organisation();
   const view = caseView(doc, { organisation: org, includeDrafts: false });
   console.log(`get-case ${ref.key}: ${view.stateText}`);
@@ -280,7 +280,7 @@ export const findCases = action('find-cases', async (p) => {
 export const draftFields = action('draft-srp-fields', async (p) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
-  if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
+  if (!doc) throw new CaseError(`${ref.key} is not an Early Warning case.`);
   const notes = doc.notifications || [];
   if (!notes.length) throw new CaseError(`No notification is open on ${ref.key}. A person records awareness in the CRA case panel first; until then no clock runs and nothing needs drafting.`);
   const product = String(p.product || '').trim().toLowerCase();
@@ -315,7 +315,7 @@ export const draftFields = action('draft-srp-fields', async (p) => {
 export const saveFieldDraft = action('save-field-draft', async (p, who) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
-  if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
+  if (!doc) throw new CaseError(`${ref.key} is not an Early Warning case.`);
   const notes = doc.notifications || [];
   const product = String(p.product || '').trim().toLowerCase();
   const n = product ? notes.find((x) => x.productName.toLowerCase().includes(product)) : notes.length === 1 ? notes[0] : null;
@@ -325,13 +325,13 @@ export const saveFieldDraft = action('save-field-draft', async (p, who) => {
   const cfg = await getConfig();
   await saveCase(cfg, ref, doc);
   console.log(`save-field-draft ${ref.key} ${n.productName} field ${p.fieldId}: saved (${saved.value.length} chars)`);
-  return { saved: true, case: ref.key, product: n.productName, fieldId: p.fieldId, note: 'Saved as an agent draft. The CRA case panel labels it "Drafted by the CRA Desk analyst agent; check it", and Revert restores the app draft.' };
+  return { saved: true, case: ref.key, product: n.productName, fieldId: p.fieldId, note: 'Saved as an agent draft. The CRA case panel labels it "Drafted by the Early Warning analyst agent; check it", and Revert restores the app draft.' };
 });
 
 export const recordDecision = action('record-decision', async (p, who) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
-  if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
+  if (!doc) throw new CaseError(`${ref.key} is not an Early Warning case.`);
   const status = String(p.status || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
   if (!DECISIONS[status]) throw new CaseError('Status must be affected, not_affected or under_investigation.');
   let justification = null;
@@ -347,7 +347,7 @@ export const recordDecision = action('record-decision', async (p, who) => {
   const text = applyDecisions(doc, rows.map((r) => ({ firmwareKey: r.firmwareKey, status, justification })), { by: accountId, note: p.note || '', source: 'Rovo agent' });
   const cfg = await getConfig();
   await saveCase(cfg, ref, doc);
-  await addComment(ref.key, adf.doc(adf.p('Decision recorded through the CRA Desk analyst agent', accountId ? [' for ', adf.mention(accountId)] : '', `: ${text}. Undo it in the CRA case panel if it is wrong.`))).catch((e) => console.warn(`comment: ${e.message}`));
+  await addComment(ref.key, adf.doc(adf.p('Decision recorded through the Early Warning analyst agent', accountId ? [' for ', adf.mention(accountId)] : '', `: ${text}. Undo it in the CRA case panel if it is wrong.`))).catch((e) => console.warn(`comment: ${e.message}`));
   console.log(`record-decision ${ref.key}: ${text}`);
   return { recorded: text, case: ref.key, note: 'Recorded and labelled as made through the agent. It can be undone in the CRA case panel.' };
 });

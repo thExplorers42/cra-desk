@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { router } from '@forge/bridge';
 import ForgeReconcilerModule, {
-  Box, Button, ButtonGroup, DatePicker, DynamicTable, EmptyState, FilePicker, Inline, Label, Link, List, ListItem, LoadingButton, Lozenge,
+  BarChart, Box, Button, ButtonGroup, DatePicker, DynamicTable, EmptyState, FilePicker, HorizontalStackBarChart, Inline, Label, Link, List, ListItem, LoadingButton, Lozenge,
   Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Select, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text,
-  Textfield, UserPicker, RequiredAsterisk,
+  Textfield, UserPicker, RequiredAsterisk, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, JobProgress, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, JobProgress, Stats, useTour, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
 import { parseSbom } from '../engine/sbom.js';
 
 // @forge/react is CommonJS; this works whichever way the bundler resolves the default import.
@@ -25,6 +26,14 @@ const STATUS_OPTIONS = [
 
 const PRODUCT_TYPES = ['Default', 'Important', 'Critical'].map((t) => ({ label: t, value: t }));
 
+const TOUR = [
+  { title: 'Checks run every night', text: 'Early Warning reads the EU and CISA exploited lists and opens a case only when one touches your firmware.', tab: 0 },
+  { title: 'Your products', text: 'Add each firmware version with its SBOM. The chart shows how much of it can be matched.', tab: 1 },
+  { title: 'Who reports', text: 'Set the time zone for deadlines and the people who submit to ENISA.', tab: 2 },
+  { title: 'Check before you ship', text: 'Drop a build here to see whether it carries a known exploited vulnerability.', tab: 3 },
+];
+
+const tabBody = xcss({ width: '100%', paddingBlock: 'space.200' });
 const running = (job) => job && (job.state === 'queued' || job.state === 'running');
 
 /* ------------------------------------------------------------------ setup -- */
@@ -33,15 +42,14 @@ function SetupCard({ busy, onStart }) {
   const [serviceKey, setServiceKey] = useState('CRA');
   const [firmwareKey, setFirmwareKey] = useState('CRA2');
   return (
-    <Section title="Set up CRA Desk">
-      <Text>Setup creates what CRA Desk works in. It takes about a minute and can be run again safely: every step checks what already exists.</Text>
+    <Section title="Set up Early Warning">
+      <Text>One click creates your workspace. It takes about a minute.</Text>
       <List type="unordered">
-        <ListItem><Text><Strong>Service project</Strong> "CRA vulnerability desk": exposure cases, customer and researcher reports, and the CRA overview page in its queues.</Text></ListItem>
-        <ListItem><Text><Strong>Software project</Strong> "CRA firmware releases": fix tasks and firmware versions. Releasing a version records that a fix is available.</Text></ListItem>
-        <ListItem><Text><Strong>Assets schema</Strong> "CRA Desk products": products, firmware versions and the components from their SBOMs.</Text></ListItem>
-        <ListItem><Text>Two read-only fields, <Strong>CRA status</Strong> and <Strong>CRA next deadline</Strong>, for queues and JQL.</Text></ListItem>
+        <ListItem><Text><Strong>CRA vulnerability desk</Strong>: a service project for cases and customer reports</Text></ListItem>
+        <ListItem><Text><Strong>CRA firmware releases</Strong>: a software project for fix tasks and versions</Text></ListItem>
+        <ListItem><Text><Strong>Early Warning products</Strong>: an Assets schema for products, firmware and SBOM components</Text></ListItem>
+        <ListItem><Text><Strong>CRA status</Strong> and <Strong>CRA next deadline</Strong>: fields for queues and JQL</Text></ListItem>
       </List>
-      <Muted>You become the primary SRP representative and the project lead. Nothing else on the site is changed.</Muted>
       <Inline space="space.200">
         <Stack space="space.050">
           <Label labelFor="serviceKey">Service project key</Label>
@@ -53,7 +61,7 @@ function SetupCard({ busy, onStart }) {
         </Stack>
       </Inline>
       <Inline>
-        <LoadingButton appearance="primary" isLoading={busy} onClick={() => onStart('setup', { serviceKey, firmwareKey })}>Set up CRA Desk</LoadingButton>
+        <LoadingButton appearance="primary" isLoading={busy} onClick={() => onStart('setup', { serviceKey, firmwareKey })}>Set up Early Warning</LoadingButton>
       </Inline>
     </Section>
   );
@@ -61,57 +69,47 @@ function SetupCard({ busy, onStart }) {
 
 /* --------------------------------------------------------------- overview -- */
 
+const MONTH = (m) => new Intl.DateTimeFormat('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(new Date(`${m}-01T00:00:00Z`));
+
 function OverviewTab({ status, busy, onStart, goTo }) {
   const last = status.lastRuns[0];
-  const tz = (status.organisation && status.organisation.timeZone) || 'UTC';
   const service = status.projects && status.projects.service;
-  const onMarket = status.firmware.filter((f) => f.status === 'on_market' || f.status === 'end_of_support').length;
+  if (!status.firmware.length) {
+    return (
+      <EmptyState header="Add your products" description="Add a firmware version with its SBOM. Early Warning checks it against every exploited vulnerability, now and every night."
+        primaryAction={<Button appearance="primary" onClick={() => goTo(1, true)}>Add firmware version</Button>}
+        secondaryAction={<LoadingButton isLoading={busy} onClick={() => onStart('demo')}>Load example products</LoadingButton>} />
+    );
+  }
+  const shipped = status.firmware.filter((f) => f.status !== 'in_development').length;
+  const months = last && last.byMonth;
   return (
     <Stack space="space.200">
-      {!status.firmware.length ? (
-        <SectionMessage appearance="discovery" title="Add your product line">
-          <Stack space="space.100">
-            <Text>CRA Desk checks exploited vulnerabilities against the SBOMs of the firmware you ship. Start with the demo product line (3 products, 7 firmware versions built from real OpenWrt SBOMs), or add your own firmware version.</Text>
-            <ButtonGroup>
-              <LoadingButton appearance="primary" isLoading={busy} onClick={() => onStart('demo')}>Load demo product line</LoadingButton>
-              <Button onClick={() => goTo(1)}>Add a firmware version</Button>
-            </ButtonGroup>
-          </Stack>
-        </SectionMessage>
+      <Inline spread="space-between" alignBlock="center">
+        <Text>{last ? `Last check ${ago(last.at)}` : 'No check has run yet'}</Text>
+        <ButtonGroup>
+          <LoadingButton isLoading={busy} onClick={() => onStart('check')}>Check now</LoadingButton>
+          {service ? <Button appearance="primary" onClick={() => router.navigate(`/jira/servicedesk/projects/${service.key}/queues`)}>Open cases</Button> : null}
+        </ButtonGroup>
+      </Inline>
+      {last ? (
+        <Stats items={[
+          { key: 'all', label: 'Exploited CVEs', value: last.exploited.toLocaleString('en'), detail: 'EUVD and CISA KEV' },
+          { key: 'new', label: 'New', value: last.candidates.toLocaleString('en'), detail: `since ${fmtDay(last.since)}`, tone: 'info' },
+          { key: 'hit', label: 'In your firmware', value: (last.touching || []).length, detail: 'opened as cases', tone: (last.touching || []).length ? 'danger' : 'success' },
+          { key: 'fw', label: 'Firmware watched', value: status.firmware.length, detail: `${shipped} shipped` },
+        ]} />
       ) : null}
-
-      <Section title="Checks" actions={<LoadingButton isLoading={busy} isDisabled={!status.firmware.length} onClick={() => onStart('check')}>Check now</LoadingButton>}>
-        {last ? (
-          <Stack space="space.100">
-            <Text>
-              <Strong>{`Last check ${ago(last.at)}`}</Strong>
-              {` (${fmt(last.at, tz)}, ${last.trigger}). `}
-              {`${last.exploited.toLocaleString('en')} exploited CVEs read; ${plural(last.candidates, 'CVE')} added since ${fmtDay(last.since)}; `}
-              {`${plural((last.touching || []).length, 'case')} for firmware you ship (${plural((last.created || []).length, 'new case')}, ${(last.updated || []).length} updated).`}
-            </Text>
-            {last.errors && last.errors.length ? <Muted>{`${plural(last.errors.length, 'warning')}: ${last.errors.slice(0, 2).join(' · ')}`}</Muted> : null}
-          </Stack>
-        ) : (
-          <Text>No check has run yet.</Text>
-        )}
-        <Muted>The check runs every night, and right after firmware is added. It reads the EUVD exploited list and the CISA KEV catalog, and opens an exposure case only when an exploited vulnerability touches firmware you ship. No legal clock starts until a person records awareness.</Muted>
-      </Section>
-
-      <Section title="Where things are">
+      {last && last.errors && last.errors.length ? <Muted>{`${plural(last.errors.length, 'warning')}: ${last.errors.slice(0, 2).join(' · ')}`}</Muted> : null}
+      {months ? (
+        <BarChart title="Exploited CVEs added per month" subtitle="EUVD and CISA KEV, last 12 months" height={260} showBorder={false} hideMenu
+          data={months.map((m) => ({ month: MONTH(m.month), cves: m.n }))} xAccessor="month" yAccessor="cves" />
+      ) : null}
+      <Section title="Workspace">
         <List type="unordered">
-          {service ? (
-            <ListItem><Text>Exposure cases: <Link href={`/jira/servicedesk/projects/${service.key}/queues`}>{`${service.name} (${service.key})`}</Link>. Open <Strong>CRA overview</Strong> under Queues › Apps for what is due next.</Text></ListItem>
-          ) : null}
-          {status.projects && status.projects.firmware ? (
-            <ListItem><Text>Fix tasks and firmware releases: <Link href={`/browse/${status.projects.firmware.key}`}>{`${status.projects.firmware.name} (${status.projects.firmware.key})`}</Link></Text></ListItem>
-          ) : null}
-          {status.assets ? (
-            <ListItem><Text>Products and SBOM components: <Link href={`/jira/assets/object-schema/${status.assets.schemaId}`}>{`Assets › CRA Desk products (${status.assets.schemaKey})`}</Link></Text></ListItem>
-          ) : null}
-          <ListItem><Text>{`${plural(status.firmware.length, 'firmware version')} on record, ${onMarket} shipped.`}</Text></ListItem>
-          {service ? (
-            <ListItem><Text>{`On a case, the CRA case button under the summary opens its panel. To keep the panel open on every case, choose Show for all work items in the panel's ••• menu once. JSM's own SLAs on cases are not CRA deadlines; remove them in ${service.key} under Space settings › SLAs if they distract.`}</Text></ListItem>
-          ) : null}
+          {service ? <ListItem><Text><Link href={`/jira/servicedesk/projects/${service.key}/queues`}>{service.name}</Link>: cases and reports. The overview is under Queues › Apps.</Text></ListItem> : null}
+          {status.projects && status.projects.firmware ? <ListItem><Text><Link href={`/browse/${status.projects.firmware.key}`}>{status.projects.firmware.name}</Link>: fix tasks and releases</Text></ListItem> : null}
+          {status.assets ? <ListItem><Text><Link href={`/jira/assets/object-schema/${status.assets.schemaId}`}>Early Warning products</Link>: products, firmware and SBOM components in Assets</Text></ListItem> : null}
         </List>
         {!status.fieldsFound ? <Muted>The CRA status and CRA next deadline fields were not found yet. Run setup again after the app upgrade finishes.</Muted> : null}
       </Section>
@@ -216,16 +214,16 @@ function AddFirmwareModal({ status, onClose, onStart }) {
   );
 }
 
-function ProductLineTab({ status, busy, onStart }) {
-  const [adding, setAdding] = useState(false);
+function ProductLineTab({ status, busy, onStart, adding, setAdding }) {
+  const covered = status.firmware.filter((f) => f.sbomStats);
   const head = {
     cells: [
-      { key: 'product', content: 'Product', isSortable: true },
+      { key: 'product', content: 'Product' },
       { key: 'version', content: 'Firmware' },
       { key: 'status', content: 'Status' },
       { key: 'markets', content: 'EU markets' },
       { key: 'kernel', content: 'Linux kernel' },
-      { key: 'sbom', content: 'SBOM coverage' },
+      { key: 'sbom', content: 'Packages matched' },
       { key: 'assets', content: 'Assets' },
     ],
   };
@@ -237,26 +235,32 @@ function ProductLineTab({ status, busy, onStart }) {
       { key: 'status', content: <FirmwareLozenge status={f.status} /> },
       { key: 'markets', content: f.markets.length ? f.markets.join(', ') : '—' },
       { key: 'kernel', content: f.kernel || '—' },
-      { key: 'sbom', content: f.sbomStats ? `${f.sbomStats.identified} of ${f.sbomStats.total} packages identified` : '—' },
+      { key: 'sbom', content: f.sbomStats ? `${f.sbomStats.identified} of ${f.sbomStats.total}` : '—' },
       { key: 'assets', content: f.objectKey ? <Link href={`/jira/assets/object/${f.objectKey}`}>{f.objectKey}</Link> : '—' },
     ],
   }));
   return (
     <Stack space="space.200">
       <Inline spread="space-between" alignBlock="center">
-        <Text>Firmware versions and their SBOMs. Products and versions live in Assets, where you can edit status and EU markets.</Text>
+        <Text>{plural(status.firmware.length, 'firmware version')}</Text>
         <ButtonGroup>
-          {!status.demoLoaded ? <LoadingButton isLoading={busy} onClick={() => onStart('demo')}>Load demo product line</LoadingButton> : null}
+          {!status.demoLoaded && !status.firmware.length ? <LoadingButton isLoading={busy} onClick={() => onStart('demo')}>Load example products</LoadingButton> : null}
           <Button appearance="primary" isDisabled={busy} onClick={() => setAdding(true)}>Add firmware version</Button>
         </ButtonGroup>
       </Inline>
+      {covered.length ? (
+        <HorizontalStackBarChart title="SBOM coverage" subtitle="Packages per firmware version that can be matched to vulnerability records" height={80 + covered.length * 34} showBorder={false} hideMenu
+          data={covered.flatMap((f) => [
+            { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.identified, coverage: 'Matched' },
+            { firmware: `${f.product} ${f.version}`, packages: f.sbomStats.total - f.sbomStats.identified, coverage: 'No identifier' },
+          ])}
+          xAccessor="firmware" yAccessor="packages" colorAccessor="coverage" colorPalette={[{ key: 'Matched', value: '#1868DB' }, { key: 'No identifier', value: '#B7B9BE' }]} />
+      ) : null}
       <DynamicTable
-        caption="Firmware on record"
         head={head}
         rows={rows}
-        emptyView={<EmptyState header="No firmware yet" description="Load the demo product line or add a firmware version with its SBOM." />}
+        emptyView={<EmptyState header="No firmware yet" description="Add a firmware version with its SBOM." />}
       />
-      {status.demoLoaded ? <Muted>The demo maker is fictional. Its SBOMs are the real OpenWrt release SBOMs from downloads.openwrt.org.</Muted> : null}
       <ModalTransition>{adding ? <AddFirmwareModal status={status} onClose={() => setAdding(false)} onStart={onStart} /> : null}</ModalTransition>
     </Stack>
   );
@@ -297,7 +301,7 @@ function OrganisationTab({ status, onSaved }) {
         <Stack space="space.050">
           <Label labelFor="manufacturer">Manufacturer name</Label>
           <Textfield id="manufacturer" value={manufacturer} onChange={(e) => setManufacturer(e.target.value)} />
-          <Muted>The SRP fills this in from your registration; CRA Desk shows it in drafts so you can check it.</Muted>
+          <Muted>Shown in notification drafts.</Muted>
         </Stack>
         <Inline space="space.200">
           <Stack space="space.050">
@@ -309,10 +313,10 @@ function OrganisationTab({ status, onSaved }) {
             <Select inputId="timeZone" options={TIME_ZONES} value={timeZone} onChange={setTimeZone} />
           </Stack>
         </Inline>
-        <Muted>Deadlines count clock hours from the awareness time you record; day and month deadlines keep the same time of day in this zone. No working-day extension is applied.</Muted>
+        <Muted>Deadlines count clock hours, including weekends and holidays.</Muted>
       </Section>
       <Section title="SRP representatives">
-        <Text>The people who submit notifications on the ENISA Single Reporting Platform. Cases with a running clock are assigned to the primary representative; reminders mention both.</Text>
+        <Text>They submit notifications to ENISA. Cases with a running clock are assigned to the primary; reminders mention both.</Text>
         <Inline space="space.200">
           <Box>
             <UserPicker label="Primary representative" name="primaryRep" defaultValue={org.primaryRep || undefined} onChange={(u) => setPrimaryRep(u ? u.id : null)} />
@@ -326,7 +330,7 @@ function OrganisationTab({ status, onSaved }) {
         <Stack space="space.050">
           <Label labelFor="since">Check exploited vulnerabilities added to the lists since</Label>
           <DatePicker id="since" value={since} onChange={setSince} {...DATE_PICKER_FORMAT} />
-          <Muted>Article 14 reporting applies from 11 September 2026. Vulnerabilities on the lists before your start date are still checked by the release gate.</Muted>
+          <Muted>Article 14 reporting applies from 11 September 2026. The release gate checks older entries too.</Muted>
         </Stack>
       </Section>
       <Inline space="space.100" alignBlock="center">
@@ -340,17 +344,19 @@ function OrganisationTab({ status, onSaved }) {
 
 /* ----------------------------------------------------------- release gate -- */
 
-const RESULT = { pass: { label: 'PASS', appearance: 'success' }, review: { label: 'REVIEW', appearance: 'moved' }, fail: { label: 'FAIL', appearance: 'removed' } };
+const RESULT = { pass: { label: 'Pass', detail: 'No known exploited vulnerability', tone: 'success' }, review: { label: 'Review', detail: 'A person should look', tone: 'warning' }, fail: { label: 'Fail', detail: 'Fix before release', tone: 'danger' } };
 
 function GateResult({ gate }) {
   const r = RESULT[gate.result];
-  const findings = [...gate.findings.map((f) => ({ ...f, kind: 'Exploited, affects this build' })), ...gate.review.map((f) => ({ ...f, kind: `Review: ${f.reason}` }))];
+  const findings = [...gate.findings.map((f) => ({ ...f, kind: 'Affects this build' })), ...gate.review.map((f) => ({ ...f, kind: `Review: ${f.reason}` }))];
   return (
     <Stack space="space.150">
-      <Inline space="space.100" alignBlock="center">
-        <Lozenge appearance={r.appearance} isBold>{r.label}</Lozenge>
-        <Text>{gate.summary.replace(/^(PASS|FAIL|REVIEW):\s*/, '')}</Text>
-      </Inline>
+      <Stats items={[
+        { key: 'result', label: 'Result', value: r.label, detail: r.detail, tone: r.tone },
+        { key: 'bad', label: 'Exploited, affects this build', value: gate.findings.length, tone: gate.findings.length ? 'danger' : 'neutral' },
+        { key: 'review', label: 'To review', value: gate.review.length, tone: gate.review.length ? 'warning' : 'neutral' },
+        { key: 'skip', label: 'Packages not checked', value: gate.notChecked.packages, detail: 'no identifier in the SBOM' },
+      ]} />
       {findings.length ? (
         <DynamicTable
           head={{ cells: [{ key: 'cve', content: 'CVE' }, { key: 'component', content: 'Component' }, { key: 'kind', content: 'Finding' }, { key: 'why', content: 'Why' }, { key: 'fix', content: 'Fixed in' }] }}
@@ -398,12 +404,12 @@ function ReleaseGateTab() {
   };
   return (
     <Stack space="space.200">
-      <Text>Check a firmware build before you release it: every identified component is matched against all known exploited vulnerabilities, including those older than your check start date.</Text>
+      <Text>Check a build's SBOM against every known exploited vulnerability before you release it.</Text>
       <FilePicker label="Build SBOM (CycloneDX or SPDX JSON)" onChange={onFile} />
       {busy ? <Loading label={`Checking ${fileName}`} /> : null}
       <ErrorBox error={error} />
       {gate ? <Section title={fileName}><GateResult gate={gate} /></Section> : null}
-      <Muted>CI pipelines and agents run the same check through the CRA Desk MCP server (tool release-gate).</Muted>
+      <Muted>Agents run the same check over MCP with the release-gate tool.</Muted>
     </Stack>
   );
 }
@@ -417,7 +423,7 @@ function DataTab({ status, busy, onStart }) {
     <Stack space="space.200">
       <Section title="Exploited-vulnerability index" actions={<LoadingButton isLoading={busy} onClick={() => onStart('refresh-index')}>Refresh from NVD now</LoadingButton>}>
         <Text>{`${ix.count.toLocaleString('en')} exploited CVEs with their affected products, as of ${fmt(ix.builtAt, tz)} (${ix.origin}).`}</Text>
-        <Muted>{`Built from every CVE NVD flags as known exploited, plus EU-only entries of the EUVD exploited list. ${ix.unanalysed} of them have no product data in NVD yet; the check reads their CVE records directly. It is refreshed every night.`}</Muted>
+        <Muted>{`Refreshed every night. ${plural(ix.unanalysed, 'CVE')} without product data in NVD ${ix.unanalysed === 1 ? 'is' : 'are'} checked against the CVE record.`}</Muted>
       </Section>
       <Section title="Recent checks">
         <DynamicTable
@@ -440,7 +446,7 @@ function DataTab({ status, busy, onStart }) {
         <List type="unordered">
           {status.attribution.map((a) => <ListItem key={a}><Text>{a}</Text></ListItem>)}
         </List>
-        <Muted>CRA Desk only reads public vulnerability data. Nothing about your products or cases leaves Atlassian.</Muted>
+        <Muted>Nothing about your products or cases leaves Atlassian.</Muted>
       </Section>
     </Stack>
   );
@@ -453,6 +459,12 @@ const App = () => {
   const [error, setError] = useState(null);
   const [job, setJob] = useState(null);
   const [tab, setTab] = useState(0);
+  const [adding, setAdding] = useState(false);
+  const tour = useTour('admin', TOUR, setTab);
+  const goTo = (i, add) => {
+    setTab(i);
+    if (add) setAdding(true);
+  };
   const following = useRef(null);
 
   const load = useCallback(async () => {
@@ -480,7 +492,8 @@ const App = () => {
   }, [load]);
 
   useEffect(() => {
-    if (status && status.lastJob && !job) {
+    // A job that finished before this visit is old news; one still running or failed is not.
+    if (status && status.lastJob && !job && status.lastJob.state !== 'done') {
       setJob(status.lastJob);
       if (running(status.lastJob)) follow(status.lastJob.id);
     }
@@ -497,16 +510,17 @@ const App = () => {
     }
   };
 
-  if (!status) return error ? <ErrorBox error={error} title="CRA Desk could not load" /> : <Loading />;
+  if (!status) return error ? <ErrorBox error={error} title="Early Warning could not load" /> : <Loading />;
   const busy = running(job);
-  const tz = (status.organisation && status.organisation.timeZone) || 'UTC';
 
   return (
     <Stack space="space.300">
-      <Stack space="space.100">
-        <Text>Checks every newly exploited vulnerability against the firmware you ship, opens an exposure case when one touches it, and helps you prepare and track CRA Article 14 notifications. You remain responsible for deciding and submitting.</Text>
-      </Stack>
-      <JobProgress job={job} timeZone={tz} />
+      <Inline spread="space-between" alignBlock="center">
+        <Text color="color.text.subtle">Exploited-vulnerability checks and Cyber Resilience Act reporting for the firmware you ship.</Text>
+        {status.setupDone ? tour.button : null}
+      </Inline>
+      {status.setupDone ? tour.card : null}
+      <JobProgress job={job} />
       <ErrorBox error={error} />
       {!status.setupDone ? (
         <SetupCard busy={busy} onStart={start} />
@@ -519,11 +533,11 @@ const App = () => {
             <Tab>Release gate</Tab>
             <Tab>Data sources</Tab>
           </TabList>
-          <TabPanel><Box paddingBlock="space.200"><OverviewTab status={status} busy={busy} onStart={start} goTo={setTab} /></Box></TabPanel>
-          <TabPanel><Box paddingBlock="space.200"><ProductLineTab status={status} busy={busy} onStart={start} /></Box></TabPanel>
-          <TabPanel><Box paddingBlock="space.200"><OrganisationTab status={status} onSaved={load} /></Box></TabPanel>
-          <TabPanel><Box paddingBlock="space.200"><ReleaseGateTab /></Box></TabPanel>
-          <TabPanel><Box paddingBlock="space.200"><DataTab status={status} busy={busy} onStart={start} /></Box></TabPanel>
+          <TabPanel><Box xcss={tabBody}><OverviewTab status={status} busy={busy} onStart={start} goTo={goTo} /></Box></TabPanel>
+          <TabPanel><Box xcss={tabBody}><ProductLineTab status={status} busy={busy} onStart={start} adding={adding} setAdding={setAdding} /></Box></TabPanel>
+          <TabPanel><Box xcss={tabBody}><OrganisationTab status={status} onSaved={load} /></Box></TabPanel>
+          <TabPanel><Box xcss={tabBody}><ReleaseGateTab /></Box></TabPanel>
+          <TabPanel><Box xcss={tabBody}><DataTab status={status} busy={busy} onStart={start} /></Box></TabPanel>
         </Tabs>
       )}
     </Stack>

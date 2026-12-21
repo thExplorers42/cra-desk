@@ -6,6 +6,7 @@ import { analyseCve, distinctProducts, oldestListedFirst } from '../engine/triag
 import { compactCve, buildIndex, toCpeMatches } from '../engine/kevindex.js';
 import { newCaseDoc, createCaseIssue, saveCase, loadCase, rememberCase, caseForCve, analysisForDoc, LISTED_BY } from './cases.js';
 import { addTrail } from '../engine/casework.js';
+import { addedByMonth } from '../engine/progress.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const NVD_PAUSE_MS = 6500; // NVD allows 5 requests per 30 seconds without an API key
@@ -62,7 +63,7 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
   const cfg = await getConfig();
   if (!cfg.setupDone) return { skipped: 'Setup has not run yet.' };
   const firmware = await loadFirmware();
-  if (!firmware.length) return { skipped: 'No firmware versions yet. Load the demo product line or add a firmware version.' };
+  if (!firmware.length) return { skipped: 'No firmware versions yet. Add a firmware version, or load the example products.' };
   const since = (cfg.sync && cfg.sync.since) || '2026-09-11';
   const result = {
     at: new Date().toISOString(),
@@ -85,6 +86,7 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
   const signals = await readSignals(result);
   if (!signals.size) throw new Error('Neither exploited list could be read. Try again later.');
   result.exploited = signals.size;
+  result.byMonth = addedByMonth([...signals.values()].map((s) => s.dateAdded));
   await report(`Read the exploited lists: ${signals.size} CVEs (EUVD ${result.sources.euvd && result.sources.euvd.ok ? 'ok' : 'unavailable'}, CISA KEV ${result.sources.cisaKev && result.sources.cisaKev.ok ? 'ok' : 'unavailable'})`);
 
   let candidates = [...signals.values()].filter((s) => s.dateAdded && s.dateAdded >= since).sort(oldestListedFirst);
@@ -173,7 +175,7 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
   state.runs = [result, ...(state.runs || [])].slice(0, 10);
   state.lastCheckAt = result.at;
   await saveSyncState(state);
-  console.log(`CRA Desk check (${trigger}): ${result.exploited} exploited, ${result.candidates} since ${since}, cases created ${result.created.join(',') || 'none'}, updated ${result.updated.join(',') || 'none'}, errors ${result.errors.length}`);
+  console.log(`Early Warning check (${trigger}): ${result.exploited} exploited, ${result.candidates} since ${since}, cases created ${result.created.join(',') || 'none'}, updated ${result.updated.join(',') || 'none'}, errors ${result.errors.length}`);
   return result;
 }
 
@@ -231,6 +233,6 @@ export async function refreshIndex({ report = async () => {} } = {}) {
   const index = buildIndex(compacted, { builtAt, source: 'NVD CVE API 2.0 (hasKev) and the EUVD exploited list' });
   await saveIndex(index);
   await report(`Exploited index rebuilt: ${index.count} CVEs, ${Object.keys(index.byProduct).length} products`);
-  console.log(`CRA Desk index refresh: ${index.count} CVEs, ${index.unanalysed.length} without product data, EU-only lookups ${euOnlyFetched}`);
+  console.log(`Early Warning index refresh: ${index.count} CVEs, ${index.unanalysed.length} without product data, EU-only lookups ${euOnlyFetched}`);
   return { count: index.count, products: Object.keys(index.byProduct).length, unanalysed: index.unanalysed.length, builtAt };
 }

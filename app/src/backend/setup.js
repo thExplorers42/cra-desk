@@ -19,8 +19,8 @@ const SOFTWARE_TEMPLATES = ['com.pyxis.greenhopper.jira:gh-simplified-kanban-cla
 
 export const REQUEST_TYPE = {
   name: 'Exposure case',
-  description: 'An exploited vulnerability that touches firmware you ship. Opened by CRA Desk.',
-  helpText: 'Internal: opened by CRA Desk. Not shown on the portal.',
+  description: 'An exploited vulnerability that touches firmware you ship. Opened by Early Warning.',
+  helpText: 'Internal: opened by Early Warning. Not shown on the portal.',
 };
 
 const DEFAULTS = {
@@ -67,7 +67,7 @@ async function ensureProject({ known, key, name, typeKey, templates, leadAccount
   if (byKey) {
     const marker = await jiraOrNull('GET', route`/rest/api/3/project/${byKey.id}/properties/cra-desk`);
     if (marker && marker.value && marker.value.role === role) return byKey; // ours, from an earlier setup
-    throw new SetupError(`A project with key ${key} already exists and was not created by CRA Desk. Choose another key.`);
+    throw new SetupError(`A project with key ${key} already exists and was not created by Early Warning. Choose another key.`);
   }
   let lastError;
   for (const template of templates) {
@@ -177,7 +177,7 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
   cfg.fields = fields;
   const info = await jira('GET', route`/rest/api/3/serverInfo`);
   cfg.siteUrl = String(info.baseUrl || '').replace(/\/$/, '') || null;
-  await report('Found the Request Type field and the CRA Desk fields');
+  await report('Found the Request Type field and the Early Warning fields');
 
   const service = await ensureProject({
     known: cfg.projects && cfg.projects.service,
@@ -186,7 +186,7 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
     typeKey: 'service_desk',
     templates: SERVICE_TEMPLATES,
     leadAccountId: accountId,
-    description: 'Exposure cases for exploited vulnerabilities in our firmware, customer and researcher reports, and CRA Article 14 notifications. Managed with CRA Desk.',
+    description: 'Exposure cases for exploited vulnerabilities in our firmware, customer and researcher reports, and CRA Article 14 notifications. Managed with Early Warning.',
     role: 'service',
   });
   const serviceDeskId = await findServiceDesk(service.id);
@@ -210,7 +210,7 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
     typeKey: 'software',
     templates: SOFTWARE_TEMPLATES,
     leadAccountId: accountId,
-    description: 'Firmware fix tasks and releases. A released version records that a corrective measure is available on the linked CRA Desk cases.',
+    description: 'Firmware fix tasks and releases. A released version records that a corrective measure is available on the linked Early Warning cases.',
     role: 'firmware',
   });
   const taskType = pickIssueType(firmware, ['Task', 'Story']);
@@ -225,6 +225,6 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
   cfg.organisation = cfg.organisation || { timeZone: 'Europe/Berlin', primaryRep: accountId || null, backupRep: null, manufacturer: '', mainEstablishment: '' };
   cfg.sync = cfg.sync || { since: '2026-09-11' };
   await saveConfig(cfg);
-  await report(`Assets schema "${'CRA Desk products'}" (${cfg.assets.schemaKey}) ready`);
+  await report(`Assets schema "${'Early Warning products'}" (${cfg.assets.schemaKey}) ready`);
   return cfg;
 }

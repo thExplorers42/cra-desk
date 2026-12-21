@@ -22,6 +22,7 @@ const K = {
   job: (id) => `job:${id}`,
   reporting: 'open:reporting',
   fixVersion: (versionId) => `fixver:${versionId}`,
+  tours: (accountId) => `tour:${safeKeyPart(accountId)}`,
 };
 
 /* ---------------------------------------------------------------- config -- */
@@ -218,6 +219,15 @@ export async function addFixVersionCase(versionId, entry) {
 export async function setReporting(list) {
   const seen = new Set();
   await kvs.set(K.reporting, list.filter((r) => r && r.id && !seen.has(r.id) && seen.add(r.id)));
+}
+
+/** Screens whose first-run tour this person has seen or skipped: ['panel', 'overview', 'admin']. */
+export async function getSeenTours(accountId) {
+  return (await kvs.get(K.tours(accountId))) || [];
+}
+
+export async function saveSeenTours(accountId, screens) {
+  await kvs.set(K.tours(accountId), screens);
 }
 
 /* ------------------------------------------------------- demo reset only -- */

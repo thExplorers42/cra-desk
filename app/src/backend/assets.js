@@ -1,9 +1,9 @@
 // Assets (JSM) as the system of record for the product line:
-// Product -> Firmware version -> Component, in the schema "CRA Desk products".
+// Product -> Firmware version -> Component, in the schema "Early Warning products".
 import { jira, jiraOrNull, route } from './jira.js';
 import { EU_NAMES, toEuCode } from '../engine/eu.js';
 
-export const SCHEMA = { name: 'CRA Desk products', key: 'CRAD', description: 'Products, firmware versions and SBOM components checked by CRA Desk.' };
+export const SCHEMA = { name: 'Early Warning products', key: 'CRAD', description: 'Products, firmware versions and SBOM components checked by Early Warning.' };
 
 export const STATUS_LABELS = { on_market: 'On the market', end_of_support: 'Support ended', in_development: 'In development' };
 const STATUS_FROM_LABEL = Object.fromEntries(Object.entries(STATUS_LABELS).map(([k, v]) => [v, k]));
@@ -45,7 +45,7 @@ export const TYPES = {
       { key: 'markets', name: 'EU markets', type: 'select', options: Object.values(EU_NAMES), multi: true, description: 'Member States where this version is made available (SRP field 5).' },
       { key: 'kernel', name: 'Linux kernel', type: 'text' },
       { key: 'builtFrom', name: 'Built from', type: 'text' },
-      { key: 'sbom', name: 'SBOM', type: 'text', description: 'Format and coverage of the SBOM CRA Desk checks.' },
+      { key: 'sbom', name: 'SBOM', type: 'text', description: 'Format and coverage of the SBOM Early Warning checks.' },
       { key: 'components', name: 'Components', type: 'ref', target: 'component', refType: 'Dependency', multi: true },
       { key: 'notChecked', name: 'Not checked', type: 'textarea', description: 'Packages without a CPE, so not matched to vulnerability records.' },
     ],
@@ -54,7 +54,7 @@ export const TYPES = {
 
 const DEFAULT_TYPE_IDS = { text: 0, int: 1, textarea: 9, select: 10 };
 
-export const ASSETS_NEEDED = 'This site has no Assets, where CRA Desk keeps your products, firmware versions and SBOM components. Assets comes with Jira Service Management Standard, Premium and Enterprise, not with Free.';
+export const ASSETS_NEEDED = 'This site has no Assets, where Early Warning keeps your products, firmware versions and SBOM components. Assets comes with Jira Service Management Standard, Premium and Enterprise, not with Free.';
 
 export async function getWorkspaceId() {
   const r = await jiraOrNull('GET', route`/rest/servicedeskapi/assets/workspace`);

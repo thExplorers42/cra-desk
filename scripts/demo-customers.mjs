@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Demo customers and a customer report for the CRA Desk golden journey.
+// Demo customers and a customer report for the Early Warning golden journey.
 //
 // Demo e-mail addresses are plus-addressed variants of the site admin's own address
 // (FORGE_EMAIL from the context pack .env), for example name+cra-demo-1@example.com. Mail sent to
@@ -56,7 +56,7 @@ async function api(method, path, body) {
 async function serviceDeskId() {
   const r = await api('GET', '/rest/servicedeskapi/servicedesk?limit=100');
   const sd = (r.json.values || []).find((x) => x.projectKey === 'CRA');
-  if (!sd) throw new Error('No service project CRA. Run CRA Desk setup first.');
+  if (!sd) throw new Error('No service project CRA. Run Early Warning setup first.');
   return sd.id;
 }
 

@@ -1,4 +1,4 @@
-// Text CRA Desk writes on case work items. Pure (no Forge calls), so the ADF can be unit-tested.
+// Text Early Warning writes on case work items. Pure (no Forge calls), so the ADF can be unit-tested.
 import { adf } from './adf.js';
 import { VEX_JUSTIFICATIONS } from './exposure.js';
 
@@ -25,7 +25,7 @@ export function caseDescription(doc) {
   if (doc.signal.listedBy.includes('CISA KEV')) sourcesLinks.push(' · ', adf.link('CISA KEV', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'));
   return adf.doc(
     adf.panel('info', adf.p(
-      `CRA Desk opened this case because ${doc.cveId} is listed by ${listed}${doc.signal.dateAdded ? ` (added ${doc.signal.dateAdded})` : ''} and touches firmware you ship. `,
+      `Early Warning opened this case because ${doc.cveId} is listed by ${listed}${doc.signal.dateAdded ? ` (added ${doc.signal.dateAdded})` : ''} and touches firmware you ship. `,
       adf.strong('No legal clock has started.'),
       ' Being on an exploited list is a signal to assess, not a reporting obligation. If you find it is exploited in your product, record when you became aware in the CRA case panel.',
     )),

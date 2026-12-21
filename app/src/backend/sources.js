@@ -17,7 +17,7 @@ export const ATTRIBUTION = [
   'Exploited lists: EUVD (ENISA) and the CISA Known Exploited Vulnerabilities catalog (CC0).',
   'This product uses the NVD API but is not endorsed or certified by the NVD.',
   'CVE records: CVE Program (cve.org); © The MITRE Corporation, used under the CVE Terms of Use.',
-  'SBOMs of the demo product line: OpenWrt Project, downloads.openwrt.org.',
+  'SBOMs of the example products: OpenWrt Project, downloads.openwrt.org.',
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

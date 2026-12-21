@@ -45,6 +45,6 @@ test('a build engineer with only the firmware project gets the gate and exposure
 test('someone with neither project is told which access they need', () => {
   const v = accessVerdict('release-gate', 'a1', outsider, projects);
   assert.equal(v.allow, false);
-  assert.match(v.reason, /^You need access to CRA or CRA2 in Jira for this\. CRA Desk answers only with what you can already see in Jira\.$/);
+  assert.match(v.reason, /^You need access to CRA or CRA2 in Jira for this\. Early Warning answers only with what you can already see in Jira\.$/);
   assert.equal(accessVerdict('get-case', 'a1', null, projects).allow, false);
 });

@@ -1,4 +1,4 @@
-// Draws a component tree saved by render.mjs (what a CRA Desk screen hands to the Atlassian host) with
+// Draws a component tree saved by render.mjs (what an Early Warning screen hands to the Atlassian host) with
 // the Atlaskit components UI Kit is built on, so a screen can be looked at without the host.
 // An approximation: the real host adds its own frame and fonts, and draws some components itself.
 import React from 'react';
@@ -17,6 +17,7 @@ import Heading from '@atlaskit/heading';
 import Link from '@atlaskit/link';
 import Lozenge from '@atlaskit/lozenge';
 import Modal, { ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition } from '@atlaskit/modal-dialog';
+import { ProgressTracker } from '@atlaskit/progress-tracker';
 import { RadioGroup } from '@atlaskit/radio';
 import SectionMessage, { SectionMessageAction } from '@atlaskit/section-message';
 import Select from '@atlaskit/select';
@@ -85,6 +86,25 @@ function person(key) {
   );
 }
 
+/** A plain stand-in for UI Kit's charts, which are not published: bars to scale, for layout only. */
+function chart(p, key) {
+  const horizontal = p.colorAccessor !== undefined;
+  const groups = new Map();
+  for (const d of p.data) groups.set(d[p.xAccessor], [...(groups.get(d[p.xAccessor]) || []), d]);
+  const max = Math.max(1, ...[...groups.values()].map((g) => g.reduce((s, d) => s + d[p.yAccessor], 0)));
+  const color = (d) => ((p.colorPalette || []).find((c) => c.key === d[p.colorAccessor]) || { value: '#1868DB' }).value;
+  return (
+    <div key={key} style={{ height: p.height || 400, boxSizing: 'border-box' }}>
+      <strong>{p.title}</strong><div style={{ color: 'var(--ds-text-subtle)' }}>{p.subtitle}</div>
+      <div style={{ display: 'flex', flexDirection: horizontal ? 'column' : 'row', gap: 8, alignItems: horizontal ? 'stretch' : 'flex-end', height: (p.height || 400) - 56 }}>
+        {[...groups].map(([k, g]) => (horizontal
+          ? <div key={k} style={{ display: 'flex', alignItems: 'center' }}><span style={{ width: 180 }}>{k}</span>{g.map((d, i) => <div key={i} style={{ width: `${(d[p.yAccessor] / max) * 75}%`, height: 18, background: color(d) }} />)}</div>
+          : <div key={k} style={{ flex: 1, textAlign: 'center' }}><div style={{ height: ((p.height || 400) - 90) * (g[0][p.yAccessor] / max), background: '#1868DB' }} />{k}</div>))}
+      </div>
+    </div>
+  );
+}
+
 function draw(node, key) {
   if (node === null || node === undefined) return null;
   if (typeof node === 'string') return node;
@@ -112,7 +132,7 @@ function draw(node, key) {
     case 'ListItem': return <li key={key}>{kids}</li>;
     case 'Tooltip': return <Tooltip key={key} content={typeof p.content === 'string' ? p.content : ''}>{(tp) => <span {...tp}>{kids}</span>}</Tooltip>;
     case 'User': return person(key);
-    case 'EmptyState': return <EmptyState key={key} header={p.header} description={p.description} primaryAction={extra.primaryAction} />;
+    case 'EmptyState': return <EmptyState key={key} header={p.header} description={p.description} primaryAction={extra.primaryAction} secondaryAction={extra.secondaryAction} />;
     case 'DynamicTable': return table(node, key);
     case 'Label': return <Label key={key} htmlFor={p.labelFor}>{kids}</Label>;
     case 'RequiredAsterisk': return <RequiredAsterisk key={key} />;
@@ -142,6 +162,9 @@ function draw(node, key) {
     case 'TabList': return <TabList key={key}>{kids}</TabList>;
     case 'Tab': return <Tab key={key}>{kids}</Tab>;
     case 'TabPanel': return <TabPanel key={key}>{kids}</TabPanel>;
+    case 'ProgressTracker': return <ProgressTracker key={key} {...pick(p, ['items', 'spacing', 'label'])} animated={false} />;
+    case 'BarChart': case 'HorizontalStackBarChart': return chart(p, key);
+    case 'Frame': return <iframe key={key} title={p.resource} className="cra-frame" src={`/${p.resource}/index.html`} style={{ width: p.width, height: p.height, border: 0 }} />;
     case 'ModalTransition': return <ModalTransition key={key}>{kids}</ModalTransition>;
     case 'Modal': return <Modal key={key} width={p.width} onClose={noop}>{kids}</Modal>;
     case 'ModalHeader': return <ModalHeader key={key}>{kids}</ModalHeader>;

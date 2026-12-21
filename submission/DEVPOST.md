@@ -1,4 +1,4 @@
-# Devpost submission text: CRA Desk
+# Devpost submission text: Early Warning
 
 Paste these fields into the Devpost form. The items marked *(human)* are filled in at submission time.
 
@@ -6,12 +6,12 @@ Devpost does not render Mermaid. Where a diagram appears below, insert the match
 
 **Image gallery:** the seven screenshots in `submission/gallery/`, in their numbered order, with the captions in `submission/gallery/README.md`. They are real frames of the demo site (cropped to the app, with no account names), and a real MCP client run.
 
-- **Project name:** CRA Desk
+- **Project name:** Early Warning
 - **Tagline:** The EU Cyber Resilience Act vulnerability desk in Jira Service Management. The list starts the investigation; you start the clock.
 - **Category:** Apps for Specialized Industries (manufacturing: makers of connected products)
 - **Bonus prizes:** Best app with Atlassian MCP; Best Agents
 - **Video:** *(human: YouTube link)*
-- **Install link:** [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira)
+- **Install link:** [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira)
 - **Repository:** *(human: link, if published)*
 
 ---
@@ -35,19 +35,19 @@ As one practitioner put it, the record of "what you knew, when you knew it, and 
 
 In our research run, we checked the 156 vulnerabilities that CISA KEV added between 11 Sep and 18 Dec 2026 against 13 real OpenWrt firmware SBOMs. Five touched the Linux kernel in those images. In four of them, the vulnerable code was not shipped or not reachable. Only one, CVE-2026-52910, really mattered, and it hit 10 of the 13 images. The work is mostly noise, and it starts at the worst moment: after the alarm, under the clock.
 
-CRA trackers already exist that run the clocks after a person qualifies a case. CRA Desk moves the investigation before that point, so the case opens with the answer already there, and it gives a build engineer's agent a release gate over MCP.
+CRA trackers already exist that run the clocks after a person qualifies a case. Early Warning moves the investigation before that point, so the case opens with the answer already there, and it gives a build engineer's agent a release gate over MCP.
 
 ## What it does
 
-CRA Desk moves the investigation before the clock and keeps the legal decisions with a person.
+Early Warning moves the investigation before the clock and keeps the legal decisions with a person.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart TD
     subgraph investigate["Investigate. No legal clock has started"]
         direction LR
-        check["Every night, CRA Desk checks new exploited CVEs against your firmware SBOMs"]
-        report["A customer reports compromised devices. CRA Desk suggests the report as evidence"]
+        check["Every night, Early Warning checks new exploited CVEs against your firmware SBOMs"]
+        report["A customer reports compromised devices. Early Warning suggests the report as evidence"]
         decide["You confirm the suggested decisions: affected or not affected"]
         aware["You record awareness of exploitation, which starts the Article 14 clocks"]
         check -- "opens a case" --> decide
@@ -56,9 +56,9 @@ flowchart TD
     end
     subgraph file["Report and fix, under the clock"]
         direction LR
-        draft["CRA Desk prepares the SRP fields with sources, and the Rovo agent drafts the text"]
+        draft["Early Warning prepares the SRP fields with sources, and the Rovo agent drafts the text"]
         submit["You submit on ENISA's reporting platform and record the reference"]
-        gate["A build agent asks CRA Desk over MCP: may the fixed firmware ship?"]
+        gate["A build agent asks Early Warning over MCP: may the fixed firmware ship?"]
         fix["Engineering releases the fix in Jira. The final-report clock starts"]
         draft --> submit --> gate --> fix
     end
@@ -72,7 +72,7 @@ flowchart TD
     style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
 ```
 
-*Blue: what CRA Desk does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
+*Blue: what Early Warning does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
 
 - **The overnight check.**
   - Every night it reads the EUVD exploited list (CISA KEV and EU KEV) and checks each new entry against the SBOM of every firmware version you ship. The firmware versions live in Assets.
@@ -81,19 +81,19 @@ flowchart TD
   - Each verdict gives the rule ("6.12.71 is below the 6.12.94 fix on the 6.12 branch"), its source (the CNA's CVE record or NVD) and the fixed release on each kernel branch.
   - For Linux kernel CVEs, a code-presence check says whether the vulnerable code ships at all. For example: "no ebtables module package is in the SBOM; confirm CONFIG_BRIDGE_NF_EBTABLES is not built in".
   - Components that cannot be checked are counted and shown, never passed silently.
-- **Suggestions a person confirms.** CRA Desk suggests the VEX decision for each version, and a person confirms it in one dialog. It also suggests which firmware already contains the fix.
+- **Suggestions a person confirms.** Early Warning suggests the VEX decision for each version, and a person confirms it in one dialog. It also suggests which firmware already contains the fix.
 - **Customer reports become evidence.**
   - A request that names the CVE or product and describes exploitation ("two Branch Router units on firmware 3.0 were rooted") is suggested as evidence for the matching case.
   - Linking it records it but does not start any clock.
 - **The clocks start only when a person says so.**
   - Being on an exploited list does not start the Article 14 clocks. Exploitation in your own product does (Commission Guidance paras 213 and 218).
-  - A person records when they became aware. CRA Desk then runs the early warning (24 h), the notification (72 h) and the final report (14 days after the fix).
+  - A person records when they became aware. Early Warning then runs the early warning (24 h), the notification (72 h) and the final report (14 days after the fix).
   - It uses calendar hours in your time zone and sends reminders 6 h and 1 h before each deadline, and when one is overdue.
   - The fields "CRA status" and "CRA next deadline" work in queues and JQL.
 - **SRP fields, ready to copy.**
   - Every field of each stage comes in the SRP glossary's order, drafted from the case's facts, each with its source.
-  - The **CRA Desk analyst** Rovo agent drafts the narrative fields. Its drafts are labelled, editable and revertable.
-  - A person submits on the SRP and records the reference. CRA Desk never submits anything.
+  - The **Early Warning analyst** Rovo agent drafts the narrative fields. Its drafts are labelled, editable and revertable.
+  - A person submits on the SRP and records the reference. Early Warning never submits anything.
 - **The fix closes the loop.**
   - "Plan fix" creates a version and a task in the firmware project.
   - Releasing that version in Jira records the fix as available and starts the final-report clock.
@@ -115,10 +115,10 @@ flowchart LR
         jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
         assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
         cra2["Jira, project CRA2: fix tasks and firmware versions"]
-        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        rovo["Rovo agent Early Warning analyst: drafts with sources, saves only when asked"]
         mcp["MCP server of the app: 6 read-only tools"]
     end
-    subgraph forge["CRA Desk, a Forge app"]
+    subgraph forge["Early Warning, a Forge app"]
         actions["8 actions for Rovo, 6 of them also MCP tools"]
         jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
         ui["UI Kit: admin page, CRA overview, CRA case panel"]
@@ -157,7 +157,7 @@ flowchart LR
 
 *Thick arrows: a person decides. Dotted arrow: done by hand, outside Atlassian. Yellow: people. Grey: Atlassian products. Blue: the parts of the Forge app. Dashed: systems outside Atlassian. Public data is only read; no customer data leaves Atlassian.*
 
-CRA Desk is a Forge app (`nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
+Early Warning is a Forge app (`nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
 
 | Forge module | Use |
 |---|---|
@@ -168,7 +168,7 @@ CRA Desk is a Forge app (`nodejs24.x`, UI Kit with native rendering). It integra
 | `scheduledTrigger` × 2 | Nightly check, hourly reminders |
 | `trigger` × 2 | Work item created (evidence), version released (fix available) |
 | `consumer` (Forge queue) | Setup, demo load, checks, index refresh, firmware upload |
-| `rovo:agent`, `rovo:skill`, `action` × 8 | The CRA Desk analyst agent, its Article 14 triage skill and its actions |
+| `rovo:agent`, `rovo:skill`, `action` × 8 | The Early Warning analyst agent, its Article 14 triage skill and its actions |
 | `rovo:mcp` | Six read-only tools for any MCP client |
 
 Setup creates everything it needs:
@@ -182,7 +182,7 @@ Outbound calls are GET requests to four public sources: CISA, ENISA EUVD, NVD an
 
 ## Bonus: Best app with Atlassian MCP
 
-CRA Desk's `rovo:mcp` module exposes six read-only tools:
+Early Warning's `rovo:mcp` module exposes six read-only tools:
 - `release-gate`
 - `check-exposure`
 - `list-deadlines`
@@ -192,7 +192,7 @@ CRA Desk's `rovo:mcp` module exposes six read-only tools:
 
 The useful client is not a chat window: it is the **build engineer's coding agent** (Claude Code, Cursor, VS Code), signed in to the site as that engineer. Before a release is tagged, it sends the build's full SBOM (CycloneDX or SPDX JSON, about 17 KB for an OpenWrt image) to `release-gate` and gets pass, review or fail in about a second. The answer comes with the exploited vulnerabilities found, their fixed versions, and what could not be checked. Shipping without known exploitable vulnerabilities is an essential requirement of the CRA (Annex I Part I(2)(a)), so the gate belongs in the release step, not in a person's memory.
 
-The MCP server signs a person in with OAuth, so the agent works with that person's access, and CRA Desk checks it on every call with Jira's own permissions: the case tools need access to the CRA service project, the gate and check-exposure need CRA or the firmware project CRA2. A pipeline with no person signed in is not something Forge MCP offers today, so we do not claim one.
+The MCP server signs a person in with OAuth, so the agent works with that person's access, and Early Warning checks it on every call with Jira's own permissions: the case tools need access to the CRA service project, the gate and check-exposure need CRA or the firmware project CRA2. A pipeline with no person signed in is not something Forge MCP offers today, so we do not claim one.
 
 **Run for real.** On 21 Dec 2026 an MCP client signed in with OAuth 2.1 called every tool on our demo site through the Forge MCP endpoint. The gate took a full 17 KB OpenWrt SBOM and answered PASS for Branch Router 3.1, and FAIL for 3.0 with three exploited kernel CVEs and the version that fixes each. `forge logs` shows every call arriving with the signed-in person and passing the access check. Called through our test harness with the account of a JSM customer, who cannot see the projects, the same actions refused to answer. The transcript, the answers and the log lines are in the repository under `submission/proof/`.
 
@@ -204,18 +204,18 @@ We ship an open-source **`SKILL.md` for third-party agents** (`submission/skills
 
 In the film, the firmware team's agent asks "may Branch Router 3.1 ship?". On 21 Dec 2026 the gate answered PASS: 13 identified products (46 packages) checked against 1,896 exploited CVEs, and 84 packages without an identifier not checked. The gate reads the live lists, so a vulnerability listed tomorrow can turn the same build into a fail; that is why the agent asks before each release. Releasing the version in Jira then starts the final-report clock on the security lead's case.
 
-**Judges:** the MCP tools are off by default on each site. An admin enables them in admin.atlassian.com under Apps › Sites › your site › Connected apps › CRA Desk › View app details, then under "Expose tools to MCP-compatible apps" Enable tools › Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+**Judges:** the MCP tools are off by default on each site. An admin enables them in admin.atlassian.com under Apps › Sites › your site › Connected apps › Early Warning › View app details, then under "Expose tools to MCP-compatible apps" Enable tools › Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
 ## Bonus: Best Agents
 
-The **CRA Desk analyst** (`rovo:agent`) works on the same facts as the case panel:
+The **Early Warning analyst** (`rovo:agent`) works on the same facts as the case panel:
 - it explains a case version by version, with sources (`get-case`);
 - it answers "is Edge Gateway 4.1 affected by CVE-2026-52910?" from the live CVE record (`check-exposure`);
 - it lists what is due (`list-deadlines`);
 - it drafts the SRP narrative fields (general information, severity, impact, user actions) from the case's facts (`draft-srp-fields`);
 - it saves drafts only after the person says so (`save-field-draft`).
 
-The drafts appear in the case panel with an **Agent draft** label and the source "Drafted by the CRA Desk analyst agent; check it". The person can edit them (relabelled as theirs) or revert them.
+The drafts appear in the case panel with an **Agent draft** label and the source "Drafted by the Early Warning analyst agent; check it". The person can edit them (relabelled as theirs) or revert them.
 
 The agent answers only with what the person asking can see in Jira: every action checks the caller's permissions first.
 
@@ -224,8 +224,8 @@ The agent answers only with what the person asking can see in Jira: every action
 ```mermaid
 sequenceDiagram
     actor Lead as Product security lead
-    participant Agent as Rovo agent<br/>CRA Desk analyst
-    participant App as CRA Desk
+    participant Agent as Rovo agent<br/>Early Warning analyst
+    participant App as Early Warning
     Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
     Agent->>App: draft-srp-fields (read only)
     App-->>Agent: the case's facts, each with its source
@@ -258,7 +258,7 @@ Other agents can use the skill and the eight actions.
 - **"Is the code even there?"** We map a CVE's program files to kernel subsystems, and those to OpenWrt module packages (checked against OpenWrt's own package definitions). The result is a suggestion with evidence, never a silent "not affected".
 - **Platform details found on a live site:**
   - Jira hides app fields that are not on a screen, so setup adds them, but only to screens the project owns.
-  - The default JSM automation reopens resolved requests on any comment, so CRA Desk never comments on closed work items.
+  - The default JSM automation reopens resolved requests on any comment, so Early Warning never comments on closed work items.
   - Forge queues refuse pushes for a minute after a deploy, so pushes are retried with a plain message.
 
 ## Accomplishments that we're proud of
@@ -287,12 +287,12 @@ Atlassian Forge, Jira Service Management, Assets, Jira, Rovo (agents, skills, ac
 
 Install with the link above, then follow `submission/JUDGE-INSTALL.md`:
 1. Set up.
-2. Load demo product line.
+2. Load example products.
 3. Open the case for CVE-2026-52910 (CRA-5 on a fresh site; the lists are live, so the guide names cases by CVE).
 
-You need Jira Service Management Standard, Premium or Enterprise, because CRA Desk keeps products and SBOMs in Assets (on a site without it, setup says so and creates nothing), and Rovo for the agent. A Forge demo site (`forge site provision`) has both; free Cloud developer sites do not include Rovo. To use the MCP tools, an admin must enable them first (see above).
+You need Jira Service Management Standard, Premium or Enterprise, because Early Warning keeps products and SBOMs in Assets (on a site without it, setup says so and creates nothing), and Rovo for the agent. A Forge demo site (`forge site provision`) has both; free Cloud developer sites do not include Rovo. To use the MCP tools, an admin must enable them first (see above).
 
-CRA Desk helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and customers are fictional; the firmware contents and vulnerability data are real.
+Early Warning helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and customers are fictional; the firmware contents and vulnerability data are real.
 
 ## AI assistance
 

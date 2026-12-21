@@ -102,7 +102,7 @@
      "at": "2026-12-21T05:26:55.047Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": null,
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "affected",
      "statusLabel": "Affected",
@@ -202,7 +202,7 @@
      "at": "2026-12-21T05:26:55.047Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": null,
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "affected",
      "statusLabel": "Affected",
@@ -261,7 +261,7 @@
      "at": "2026-12-21T05:26:55.047Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": null,
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "affected",
      "statusLabel": "Affected",
@@ -355,7 +355,7 @@
      "at": "2026-12-21T05:26:55.047Z",
      "by": "557058:00000000-0000-4000-8000-000000000001",
      "justification": null,
-     "note": "Confirmed the CRA Desk suggestion.",
+     "note": "Confirmed the Early Warning suggestion.",
      "source": "person",
      "status": "affected",
      "statusLabel": "Affected",
@@ -627,7 +627,7 @@
    {
     "at": "2026-12-21T05:26:55.047Z",
     "by": "557058:00000000-0000-4000-8000-000000000001",
-    "what": "Recorded Edge Gateway 3.4: affected; Branch Router 2.8: affected; Branch Router 3.0: affected; Wi-Fi 6 Access Point 1.2: affected. Note: Confirmed the CRA Desk suggestion."
+    "what": "Recorded Edge Gateway 3.4: affected; Branch Router 2.8: affected; Branch Router 3.0: affected; Wi-Fi 6 Access Point 1.2: affected. Note: Confirmed the Early Warning suggestion."
    },
    {
     "at": "2026-12-21T05:26:50.656Z",
@@ -642,7 +642,7 @@
    {
     "at": "2026-12-21T05:23:20.456Z",
     "by": null,
-    "what": "Opened by the CRA Desk check: CVE-2026-52910 is on the exploited list (CISA KEV, added 2026-12-09) and touches firmware you ship. No legal clock has started."
+    "what": "Opened by the Early Warning check: CVE-2026-52910 is on the exploited list (CISA KEV, added 2026-12-09) and touches firmware you ship. No legal clock has started."
    }
   ],
   "timeZone": "Europe/Berlin",
@@ -652,7 +652,7 @@
   "timeZone": "Europe/Berlin",
   "primaryRep": "557058:00000000-0000-4000-8000-000000000001",
   "backupRep": null,
-  "manufacturer": "Nordhafen Networks GmbH (fictional demo maker)",
+  "manufacturer": "Nordhafen Networks GmbH",
   "mainEstablishment": "DE"
  },
  "projects": {

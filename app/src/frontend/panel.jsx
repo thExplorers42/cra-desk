@@ -1,14 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import ForgeReconcilerModule, {
-  Badge, Box, Button, ButtonGroup, Checkbox, DatePicker, DynamicTable, Heading, Inline, Label, Link, LoadingButton, Lozenge, Modal, ModalBody,
-  ModalFooter, ModalHeader, ModalTitle, ModalTransition, RadioGroup, RequiredAsterisk, SectionMessage, SectionMessageAction, Select, Stack, Strong,
-  Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, Tooltip, User,
+  Box, Button, ButtonGroup, Checkbox, DatePicker, DynamicTable, EmptyState, Heading, Inline, Label, Link, LoadingButton, Lozenge, Modal, ModalBody,
+  ModalFooter, ModalHeader, ModalTitle, ModalTransition, ProgressTracker, RadioGroup, RequiredAsterisk, SectionMessage, SectionMessageAction, Select, Stack, Strong,
+  Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, Tooltip, User, xcss,
 } from '@forge/react';
 import { events } from '@forge/bridge';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, Timeline, useTour, fmt, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
 import { exposureLine, shortVerdict, sharedCodeReason } from '../engine/exposureview.js';
+import { caseSteps, exposureMap, lanesOf } from '../engine/progress.js';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -36,7 +37,7 @@ const WAITING_NEXT = {
 };
 const REQUIREMENT = { Mandatory: 'removed', Required: 'moved', 'Required if available': 'default', Optional: 'default' };
 
-const Who = ({ id }) => (id ? <User accountId={id} /> : <Text>CRA Desk</Text>);
+const Who = ({ id }) => (id ? <User accountId={id} /> : <Text>Early Warning</Text>);
 
 /* ------------------------------------------------------------ small parts -- */
 
@@ -133,6 +134,39 @@ function DecideModal({ data, preset, onClose, act }) {
   );
 }
 
+const STANDING = {
+  affected: { label: 'Affected', background: 'color.background.danger' },
+  in_range: { label: 'In range', background: 'color.background.danger' },
+  likely_not: { label: 'Likely not affected', background: 'color.background.neutral' },
+  not_affected: { label: 'Not affected', background: 'color.background.success' },
+  clear: { label: 'Not affected', background: 'color.background.success' },
+  unknown: { label: 'Check by hand', background: 'color.background.warning' },
+};
+
+/** Every product with its firmware versions side by side, coloured by how each stands on this case. */
+function ExposureMap({ rows }) {
+  const products = exposureMap(rows);
+  const columns = Math.max(3, ...products.map((p) => p.versions.length));
+  return (
+    <Stack space="space.075">
+      {products.map((p) => (
+        <Inline key={p.product} space="space.100" alignBlock="center" grow="fill">
+          <Box xcss={xcss({ width: '27%' })}><Text weight="medium">{p.product}</Text></Box>
+          {p.versions.map((v) => (
+            <Box key={v.key} xcss={xcss({ width: `${70 / columns}%`, paddingBlock: 'space.075', paddingInline: 'space.150', borderRadius: 'radius.medium', backgroundColor: v.shipped ? STANDING[v.standing].background : 'color.background.neutral.subtle', borderColor: 'color.border', borderStyle: 'dashed', borderWidth: v.shipped ? '0px' : '1px' })}>
+              <Stack>
+                <Text><Strong>{v.version}</Strong></Text>
+                <Text size="small">{v.shipped ? STANDING[v.standing].label : 'Not shipped yet'}</Text>
+              </Stack>
+            </Box>
+          ))}
+          {Array.from({ length: columns - p.versions.length }, (_, i) => <Box key={`empty-${i}`} xcss={xcss({ width: `${70 / columns}%` })} />)}
+        </Inline>
+      ))}
+    </Stack>
+  );
+}
+
 function ExposureTab({ data, act, open }) {
   const c = data.case;
   const shared = sharedCodeReason(c.rows);
@@ -147,7 +181,7 @@ function ExposureTab({ data, act, open }) {
           content: (
             <Stack space="space.050" alignInline="start">
               <Text><Strong>{`${r.product} ${r.version}`}</Strong></Text>
-              <FirmwareLozenge status={r.firmwareStatus} />
+              {r.firmwareStatus === 'on_market' ? null : <FirmwareLozenge status={r.firmwareStatus} />}
               <Muted>{`${r.component.name} ${r.component.version || ''}`}</Muted>
             </Stack>
           ),
@@ -189,14 +223,15 @@ function ExposureTab({ data, act, open }) {
   return (
     <Stack space="space.200">
       <Stack space="space.050">
-        <Text><Strong>{exposureLine(c.rows)}</Strong></Text>
-        {shared ? <Text>{`Code presence, for every version in range: ${shared}`}</Text> : null}
+        <Heading as="h3" size="small">{exposureLine(c.rows)}</Heading>
+        {shared ? <Text>{`Vulnerable code: ${shared}`}</Text> : null}
       </Stack>
+      <ExposureMap rows={c.rows} />
       <DynamicTable
         head={{ cells: [{ key: 'fw', content: 'Firmware', width: 30 }, { key: 'verdict', content: shared ? 'Verdict' : 'Verdict and evidence', width: 36 }, { key: 'decision', content: 'Decision', width: 34 }] }}
         rows={rows}
       />
-      <Muted>{`Verdicts compare each SBOM component version with the affected ranges of the ${c.sources && c.sources.cna ? `CVE record of ${c.sources.cnaName}` : 'CVE record'} and NVD (analysed ${fmt(c.analysedAt, c.timeZone)}). Point at a verdict to read its rule. A person confirms every decision.`}</Muted>
+      <Muted>{`Sources: ${c.sources && c.sources.cna ? `CVE record of ${c.sources.cnaName}` : 'CVE record'} and NVD, analysed ${fmt(c.analysedAt, c.timeZone)}.`}</Muted>
     </Stack>
   );
 }
@@ -212,7 +247,7 @@ function PlanFixModal({ data, item, onClose, act }) {
   const summary = edited === null ? planFixSummary(item, version.trim(), c.cveId) : edited;
   return (
     <Confirm title={`Plan the fix for ${item.product}`} confirmLabel={`Create task in ${data.projects.firmware}`} onClose={onClose} onConfirm={() => act('planFix', { product: item.product, firmwareVersion: version, summary })}>
-      <Text>{`Creates a task in ${data.projects.firmware} with the fix version "${item.product} ${version || '…'}", linked to this case. Releasing that version later records that a corrective measure is available.`}</Text>
+      <Text>{`Creates a linked task in ${data.projects.firmware} with the fix version "${item.product} ${version || '…'}". Releasing that version records the fix as available.`}</Text>
       <Stack space="space.050">
         <Label labelFor="fwv">Firmware version that will contain the fix<RequiredAsterisk /></Label>
         <Textfield id="fwv" value={version} onChange={(e) => setVersion(e.target.value)} placeholder={`A new ${item.product} version, for example a patch of ${item.affectedVersions[item.affectedVersions.length - 1]}`} />
@@ -231,7 +266,7 @@ function FixAvailableModal({ data, item, onClose, act }) {
   const [time, setTime] = useState(data.nowWall.time);
   return (
     <Confirm title={`Fix available for ${item.product}`} confirmLabel="Record fix available" onClose={onClose} onConfirm={() => act('recordFixAvailable', { product: item.product, firmwareVersion: version, date, time })}>
-      <Text>Record when a corrective or mitigating measure became available to users. For an actively exploited vulnerability, the final report is due no later than 14 days after this time.</Text>
+      <Text>The final report on an actively exploited vulnerability is due 14 days after this time.</Text>
       <Stack space="space.050">
         <Label labelFor="fixv">Firmware version with the fix<RequiredAsterisk /></Label>
         <Textfield id="fixv" value={version} onChange={(e) => setVersion(e.target.value)} />
@@ -243,7 +278,7 @@ function FixAvailableModal({ data, item, onClose, act }) {
 
 function FixTab({ data, open }) {
   const c = data.case;
-  if (!c.fixes.length) return <Text>No shipped version is decided or found affected, so there is nothing to fix on this case.</Text>;
+  if (!c.fixes.length) return <EmptyState header="Nothing to fix" description="No shipped version is affected." />;
   return (
     <Stack space="space.200">
       {c.fixes.map((f) => (
@@ -313,13 +348,13 @@ function AwarenessModal({ data, onClose, act }) {
   return (
     <Confirm title="Record awareness" confirmLabel="Record awareness and start the clocks" appearance="warning" onClose={onClose}
       onConfirm={() => act('recordAwareness', { type, awarenessDate: date, awarenessTime: time, products: [...chosen].filter((p) => !taken.has(p)), evidence, occurredDate: occurredDate || null, occurredTime: occurredTime || null, suspectedMalicious: malicious })}>
-      <Text>Record the time you became aware, with a reasonable degree of certainty, that this vulnerability is actively exploited in your product (or that a severe incident affects it). It can be earlier than now. Being on an exploited list alone is not awareness.</Text>
+      <Text>When did you become reasonably certain that this is exploited in your product? An entry on an exploited list alone is not awareness.</Text>
       <RadioGroup name="type" value={type} onChange={(e) => setType(e.target.value)} options={data.notificationTypes.map((t) => ({ name: 'type', value: t.key, label: `${t.label} (${t.article})` }))} />
       <DateTimeInput id="aware" label="Aware since" date={date} time={time} onDate={setDate} onTime={setTime} timeZone={c.timeZone} required />
       <Stack space="space.050">
         <Text><Strong>Products</Strong><RequiredAsterisk /></Text>
         {choices.map((p) => <Checkbox key={p} value={p} label={taken.has(p) ? `${p} (clocks already running)` : p} isChecked={chosen.has(p) && !taken.has(p)} isDisabled={taken.has(p)} onChange={() => toggle(p)} />)}
-        <Muted>{`One SRP notification per product where the vulnerability is exploited. The affected firmware versions of each product are included.${named.length && named.length < free.length ? ` Preselected: ${named.join(', ')}, named in the linked evidence.` : ''}`}</Muted>
+        <Muted>{`One notification per product.${named.length && named.length < free.length ? ` Preselected: ${named.join(', ')}, named in the linked evidence.` : ''}`}</Muted>
       </Stack>
       <Stack space="space.050">
         <Label labelFor="basis">What your awareness is based on<RequiredAsterisk /></Label>
@@ -333,7 +368,7 @@ function AwarenessModal({ data, onClose, act }) {
         </Stack>
       ) : null}
       {preview ? (
-        <SectionMessage appearance="warning" title="The clocks will run from this time">
+        <SectionMessage appearance="warning" title="Deadlines">
           <Stack space="space.050">
             {preview.map((s) => <Text key={s.key}>{`${s.label}: ${s.dueAt ? `due ${fmt(s.dueAt, c.timeZone)}` : `waiting for ${s.waitingFor}`}`}</Text>)}
           </Stack>
@@ -374,7 +409,7 @@ function FieldEditModal({ field, n, onClose, act }) {
   return (
     <Confirm title={field.label} confirmLabel="Save" onClose={onClose} onConfirm={() => act('saveField', { notificationId: n.id, fieldId: field.id, value })}>
       <TextArea value={value} onChange={(e) => setValue(e.target.value)} minimumRows={field.multiline ? 6 : 2} />
-      <Muted>{`${value.length}${field.max ? ` of ${field.max}` : ''} characters. Your edit replaces the app draft and is labelled as yours; Revert brings the draft back.`}</Muted>
+      <Muted>{`${value.length}${field.max ? ` of ${field.max}` : ''} characters`}</Muted>
     </Confirm>
   );
 }
@@ -402,13 +437,13 @@ function StageFields({ data, n, stage, act, onClose }) {
       <ModalHeader><ModalTitle>{`${stage.label}: ${n.productName}`}</ModalTitle></ModalHeader>
       <ModalBody>
         <Stack space="space.200">
-          <Text>{`SRP fields in the order of the SRP glossary (v1.7). Copy each value into the ENISA Single Reporting Platform, then record the submission. ${stage.dueAt ? `Due ${stage.dueText}.` : ''}`}</Text>
-          <Link href={data.case.srpPortalUrl} openNewTab>Open the ENISA Single Reporting Platform</Link>
+          <Text>{`Copy each value into the ENISA Single Reporting Platform (SRP), then record the submission.${stage.dueAt ? ` Due ${stage.dueText}.` : ''}`}</Text>
+          <Link href={data.case.srpPortalUrl} openNewTab>Open the SRP</Link>
           <ErrorBox error={error} />
           {!draft ? <Loading label="Preparing the fields" /> : null}
           {draft && draft.missing.length ? (
             <SectionMessage appearance="warning" title={`${plural(draft.missing.length, 'required field')} still empty`}>
-              <Text>{`${draft.missing.join(', ')}. Write them here, or ask the CRA Desk analyst in Rovo to draft them; drafts appear here labelled as agent drafts.`}</Text>
+              <Text>{`${draft.missing.join(', ')}. Write them here, or ask the Early Warning analyst in Rovo for a draft.`}</Text>
             </SectionMessage>
           ) : null}
           {draft ? draft.fields.map((f) => (
@@ -457,7 +492,7 @@ function NotificationCard({ data, n, open }) {
             <Inline spread="space-between" alignBlock="start">
               <Stack space="space.050">
                 <Inline space="space.100" alignBlock="center">
-                  <Text><Strong>{s.label}</Strong></Text>
+                  <Tooltip content={s.rule}><Text><Strong>{s.label}</Strong></Text></Tooltip>
                   <Lozenge appearance={st.appearance} isBold={s.state === 'overdue'}>{st.label}</Lozenge>
                 </Inline>
                 {s.submission ? (
@@ -467,7 +502,6 @@ function NotificationCard({ data, n, open }) {
                 ) : (
                   <Text size="small">{`Waiting for ${s.waitingFor}. ${WAITING_NEXT[n.type] || ''}`.trim()}</Text>
                 )}
-                <Muted>{s.rule}</Muted>
               </Stack>
               <ButtonGroup>
                 <Button spacing="compact" onClick={() => open('fields', { n, stage: s })}>Prepare</Button>
@@ -486,10 +520,7 @@ function NotificationsTab({ data, open }) {
   return (
     <Stack space="space.200">
       {!c.notifications.length ? (
-        <Stack space="space.100">
-          <Text>No notification is open, so no CRA Article 14 clock is running on this case.</Text>
-          <Muted>Record awareness when you know, with a reasonable degree of certainty, that the vulnerability is actively exploited in your product: for example a customer report of compromised devices. A vulnerability in a component is reportable when it is exploited in your product.</Muted>
-        </Stack>
+        <EmptyState header="No clock is running" description="Record awareness when you are reasonably certain the vulnerability is exploited in your product. Deadlines run from that time." />
       ) : null}
       {c.notifications.map((n) => <NotificationCard key={n.id} data={data} n={n} open={open} />)}
       {!c.closedAt ? (
@@ -534,7 +565,7 @@ function EvidenceTab({ data, act, open }) {
           <Muted>{`Reported ${fmt(e.reportedAt, c.timeZone)}${e.reporter ? ` by ${e.reporter.displayName}` : ''}`}</Muted>
           <Inline space="space.050" alignBlock="center"><Muted>Linked by</Muted><Who id={e.linkedBy} /></Inline>
         </Section>
-      )) : <Text>No evidence linked yet.</Text>}
+      )) : <EmptyState header="No evidence yet" description="Customer reports that match this case are suggested here." />}
       <Stack space="space.050">
         <Label labelFor="reportKey">Link a report as evidence</Label>
         <Inline space="space.100" alignBlock="center">
@@ -558,7 +589,7 @@ function HistoryTab({ data }) {
         key: `${t.at}-${i}`,
         cells: [
           { key: 'at', content: fmt(t.at, c.timeZone) },
-          { key: 'who', content: t.by ? <User accountId={t.by} /> : <Text>{t.via || 'CRA Desk'}</Text> },
+          { key: 'who', content: t.by ? <User accountId={t.by} /> : <Text>{t.via || 'Early Warning'}</Text> },
           { key: 'what', content: <Text size="small">{t.what}</Text> },
         ],
       }))}
@@ -569,44 +600,101 @@ function HistoryTab({ data }) {
 
 /* ---------------------------------------------------------------- summary -- */
 
-function Summary({ data, act, open, goTo }) {
+/** The one thing to do next on this case: {tone, title, text, primary, others}. */
+function nextStep(data, open, goTo) {
   const c = data.case;
-  const next = c.nextDeadline;
-  const suggested = c.suggestedDecisions;
+  const action = (label, onClick) => ({ label, onClick });
+  const awareness = action('Record awareness', () => open('awareness'));
+  if (c.state === 'closed') return null;
+  if (c.nextDeadline) {
+    const next = c.nextDeadline;
+    const n = c.notifications.find((x) => x.id === next.notificationId);
+    const stage = n && n.stages.find((s) => s.key === next.stage);
+    return {
+      tone: next.state === 'overdue' ? 'danger' : 'warning',
+      title: `${next.label}: ${next.left ? next.left.text : 'due'}`,
+      text: `${n ? `${n.productName} · ` : ''}Due ${next.dueText}`,
+      primary: stage ? action('Prepare', () => open('fields', { n, stage })) : action('Open notifications', () => goTo(2)),
+      others: stage ? [action('Record submission', () => open('submission', { n, stage }))] : [],
+    };
+  }
+  if (c.notifications.length) {
+    const waiting = c.notifications.some((n) => n.stages.some((s) => s.state === 'waiting'));
+    return waiting
+      ? { tone: 'info', title: 'The final report waits for the fix', text: 'It is due 14 days after the fixed version is released.', primary: action('Open fix', () => goTo(1)), others: [] }
+      : { tone: 'success', title: 'Every notification is submitted', text: 'The case can be closed.', primary: action('Close case', () => open('close')), others: [] };
+  }
+  if (c.state === 'needs_assessment') {
+    const suggested = c.suggestedDecisions;
+    if (!suggested.length) {
+      return { tone: 'info', title: 'Decide each version', text: 'Record whether each firmware version is affected.', primary: action('Decide per version', () => goTo(0)), others: [] };
+    }
+    const affected = suggested.filter((d) => d.status === 'affected').length;
+    const parts = [affected && `${affected} affected`, suggested.length - affected && `${suggested.length - affected} not affected`].filter(Boolean).join(', ');
+    return { tone: 'info', title: `${plural(suggested.length, 'version')} to decide`, text: `Suggested: ${parts}. Nothing is recorded until you confirm.`, primary: action('Review and confirm', () => open('confirmSuggestions')), others: [action('Decide per version', () => goTo(0))] };
+  }
+  if (c.state === 'not_affected') return { tone: 'success', title: 'Not affected', text: 'Every shipped version is decided. The case can be closed.', primary: action('Close case', () => open('close')), others: [] };
+  const plan = c.state === 'affected' ? action('Plan the fix', () => goTo(1)) : action('Open fix', () => goTo(1));
+  return c.evidence.length
+    ? { tone: 'warning', title: 'Is it exploited in your product?', text: `${c.evidence.map((e) => e.issueKey).join(', ')} is linked as evidence. Recording awareness starts the 24-hour and 72-hour clocks.`, primary: awareness, others: [plan] }
+    : { tone: 'info', title: c.state === 'affected' ? 'Plan the fix' : 'Fix planned', text: 'No clock is running. If it is exploited in your product, record awareness to start the clocks.', primary: plan, others: [awareness] };
+}
+
+const NEXT_TONE = { info: 'color.background.information', warning: 'color.background.warning', danger: 'color.background.danger', success: 'color.background.success' };
+
+function NextStep({ step }) {
   return (
-    <Stack space="space.150">
-      <Inline space="space.100" alignBlock="center" shouldWrap>
-        <StateLozenge state={c.state} />
-        <Text>{c.suggestion.text}</Text>
+    <Box xcss={xcss({ padding: 'space.200', borderRadius: 'radius.large', backgroundColor: NEXT_TONE[step.tone] })}>
+      <Inline spread="space-between" alignBlock="center" space="space.200">
+        <Stack space="space.050">
+          <Heading as="h3" size="medium">{step.title}</Heading>
+          <Text>{step.text}</Text>
+        </Stack>
+        <ButtonGroup>
+          {step.others.map((a) => <Button key={a.label} onClick={a.onClick}>{a.label}</Button>)}
+          <Button appearance="primary" onClick={step.primary.onClick}>{step.primary.label}</Button>
+        </ButtonGroup>
       </Inline>
-      {next ? (
-        <SectionMessage appearance={next.state === 'overdue' ? 'error' : 'warning'} title={`${next.label} ${next.state === 'overdue' ? 'overdue' : 'due'}: ${next.left ? next.left.text : ''}`}
-          actions={[<SectionMessageAction key="o" onClick={() => goTo(2)}>Open notifications</SectionMessageAction>]}>
-          <Text>{`Due ${next.dueText}. Calculated from the awareness time recorded on this case.`}</Text>
+    </Box>
+  );
+}
+
+const tabBody = xcss({ width: '100%', paddingBlock: 'space.150' });
+const TOUR = [
+  { title: 'Where this case stands', text: 'The steps show how far the case is. The card below them always holds the next action.', tab: 0 },
+  { title: 'Which firmware is hit', text: 'Red versions are in the vulnerable range. Suggestions come with their source; you confirm or change each one.', tab: 0 },
+  { title: 'Plan and release the fix', text: 'Create a fix task here. Releasing its version in Jira records the fix.', tab: 1 },
+  { title: 'Meet the deadlines', text: 'Record awareness to start the Article 14 clocks. Early Warning prepares each notification; you submit it to ENISA and record the reference.', tab: 2 },
+];
+
+function Summary({ data, act, open, goTo, tour }) {
+  const c = data.case;
+  const step = nextStep(data, open, goTo);
+  const lanes = c.closedAt ? [] : lanesOf(data.issue && data.issue.key, c.notifications);
+  const openDeadline = ({ notificationId, stage: key }) => {
+    const n = c.notifications.find((x) => x.id === notificationId);
+    const stage = n && n.stages.find((s) => s.key === key);
+    if (stage) open('fields', { n, stage });
+  };
+  return (
+    <Stack space="space.200">
+      <Inline spread="space-between" alignBlock="center" space="space.100">
+        <Inline space="space.100" alignBlock="center" shouldWrap>
+          <StateLozenge state={c.state} />
+          <Text>{c.suggestion.text}</Text>
+        </Inline>
+        {tour.button}
+      </Inline>
+      {tour.card}
+      <ProgressTracker label="Case progress" spacing="cosy" items={caseSteps(c).map((s) => ({ id: s.id, label: s.label, status: s.status, percentageComplete: s.status === 'visited' ? 100 : 0, onClick: () => goTo(s.tab) }))} />
+      {step ? <NextStep step={step} /> : null}
+      {lanes.length ? <Timeline lanes={lanes} timeZone={c.timeZone} now={data.now} onOpen={openDeadline} /> : null}
+      {c.possibleEvidence.length ? (
+        <SectionMessage appearance="discovery" title={`${c.possibleEvidence[0].issueKey} may be evidence`}
+          actions={[<SectionMessageAction key="l" onClick={() => act('linkEvidence', { reportKey: c.possibleEvidence[0].issueKey })}>Link as evidence</SectionMessageAction>, <SectionMessageAction key="e" onClick={() => goTo(3)}>Review</SectionMessageAction>]}>
+          <Text>{`"${c.possibleEvidence[0].summary}"`}</Text>
         </SectionMessage>
       ) : null}
-      {c.possibleEvidence.length && !next ? (
-        <SectionMessage appearance="discovery" title={`New report ${c.possibleEvidence[0].issueKey} may be evidence`}
-          actions={[<SectionMessageAction key="e" onClick={() => goTo(3)}>Review</SectionMessageAction>]}>
-          <Text>{`"${c.possibleEvidence[0].summary}": it ${(c.possibleEvidence[0].reasons || []).join('; ')}.`}</Text>
-        </SectionMessage>
-      ) : null}
-      {suggested.length && c.state === 'needs_assessment' ? (
-        <SectionMessage appearance="information" title={`${plural(suggested.length, 'version')} to decide`}
-          actions={[<SectionMessageAction key="c" onClick={() => open('confirmSuggestions')}>Review and confirm suggestions</SectionMessageAction>, <SectionMessageAction key="d" onClick={() => goTo(0)}>Decide per version</SectionMessageAction>]}>
-          <Text>CRA Desk suggests a decision for each version from the version ranges and, for the Linux kernel, whether the vulnerable code is built into your firmware. Nothing is recorded until you confirm.</Text>
-        </SectionMessage>
-      ) : null}
-      {!c.notifications.length && (c.state === 'affected' || c.state === 'fix_planned') ? (
-        <SectionMessage appearance="information" title="Affected. No legal clock has started."
-          actions={[
-            <SectionMessageAction key="a" onClick={() => open('awareness')}>Record awareness of exploitation</SectionMessageAction>,
-            ...(c.state === 'affected' ? [<SectionMessageAction key="f" onClick={() => goTo(1)}>Plan the fix</SectionMessageAction>] : []),
-          ]}>
-          <Text>Being on an exploited list does not start the Article 14 clocks. When you have a reasonable degree of certainty that it is exploited in your product (for example from a customer report), record when you became aware: the 24-hour, 72-hour and final-report deadlines are counted from that time.</Text>
-        </SectionMessage>
-      ) : null}
-      {!c.notifications.length && c.state !== 'closed' && c.state !== 'affected' && c.state !== 'fix_planned' ? <Muted>No legal clock has started on this case.</Muted> : null}
     </Stack>
   );
 }
@@ -616,6 +704,7 @@ function Summary({ data, act, open, goTo }) {
 function CasePanel({ data, setData }) {
   const [modal, setModal] = useState(null);
   const [tab, setTab] = useState(0);
+  const tour = useTour('panel', TOUR, setTab);
   const c = data.case;
   const act = async (name, payload) => {
     const r = await call(name, payload);
@@ -633,7 +722,7 @@ function CasePanel({ data, setData }) {
 
   return (
     <Stack space="space.200">
-      <Summary data={data} act={act} open={open} goTo={setTab} />
+      <Summary data={data} act={act} open={open} goTo={setTab} tour={tour} />
       <Tabs id="cra-case" selected={tab} onChange={setTab}>
         <TabList>
           <Tab>Exposure</Tab>
@@ -642,11 +731,11 @@ function CasePanel({ data, setData }) {
           <Tab>{`Evidence${c.evidence.length + c.possibleEvidence.length ? ` (${c.evidence.length + c.possibleEvidence.length})` : ''}`}</Tab>
           <Tab>History</Tab>
         </TabList>
-        <TabPanel><Box paddingBlock="space.150"><ExposureTab data={data} act={act} open={open} /></Box></TabPanel>
-        <TabPanel><Box paddingBlock="space.150"><FixTab data={data} open={open} /></Box></TabPanel>
-        <TabPanel><Box paddingBlock="space.150"><NotificationsTab data={data} open={open} /></Box></TabPanel>
-        <TabPanel><Box paddingBlock="space.150"><EvidenceTab data={data} act={act} open={open} /></Box></TabPanel>
-        <TabPanel><Box paddingBlock="space.150"><HistoryTab data={data} /></Box></TabPanel>
+        <TabPanel><Box xcss={tabBody}><ExposureTab data={data} act={act} open={open} /></Box></TabPanel>
+        <TabPanel><Box xcss={tabBody}><FixTab data={data} open={open} /></Box></TabPanel>
+        <TabPanel><Box xcss={tabBody}><NotificationsTab data={data} open={open} /></Box></TabPanel>
+        <TabPanel><Box xcss={tabBody}><EvidenceTab data={data} act={act} open={open} /></Box></TabPanel>
+        <TabPanel><Box xcss={tabBody}><HistoryTab data={data} /></Box></TabPanel>
       </Tabs>
       <Inline spread="space-between" alignBlock="center">
         <Muted>{`${c.cveId}${c.euvdId ? ` · ${c.euvdId}` : ''} · listed by ${(c.signal.listedBy || []).join(' and ') || 'an exploited list'}${c.signal.dateAdded ? ` since ${c.signal.dateAdded}` : ''}`}</Muted>
@@ -657,7 +746,7 @@ function CasePanel({ data, setData }) {
         {modal && modal.kind === 'decide' ? <DecideModal data={data} preset={modal.arg} onClose={close} act={act} /> : null}
         {modal && modal.kind === 'confirmSuggestions' ? (
           <Confirm title="Confirm the suggested decisions" confirmLabel="Record these decisions" onClose={close}
-            onConfirm={() => act('decide', { decisions: c.suggestedDecisions, note: 'Confirmed the CRA Desk suggestion.' })}>
+            onConfirm={() => act('decide', { decisions: c.suggestedDecisions, note: 'Confirmed the Early Warning suggestion.' })}>
             <Text>These decisions will be recorded in your name. You can undo each one.</Text>
             <Stack space="space.050">{suggestionLines.map((l) => <Text key={l}>{`• ${l}`}</Text>)}</Stack>
           </Confirm>
@@ -711,7 +800,7 @@ function CloseModal({ onClose, act }) {
   const [note, setNote] = useState('');
   return (
     <Confirm title="Close this case?" confirmLabel="Close case" onClose={onClose} onConfirm={() => act('closeCase', { note })}>
-      <Text>Closing keeps the full history. CRA Desk reopens nothing on its own; a later check updates the case if the data changes.</Text>
+      <Text>The history is kept, and you can reopen the case.</Text>
       <Stack space="space.050">
         <Label labelFor="closeNote">Note</Label>
         <TextArea id="closeNote" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional: why the case is closed" />
@@ -740,7 +829,6 @@ function ReportPanel({ data, setData }) {
     return (
       <Stack space="space.100">
         <Text>Linked as evidence to the exposure case <Link href={`/browse/${r.linkedCase}`}>{r.linkedCase}</Link>.</Text>
-        <Muted>Awareness and notifications are recorded on the case.</Muted>
       </Stack>
     );
   }
@@ -749,7 +837,7 @@ function ReportPanel({ data, setData }) {
       {s && !r.dismissedAt ? (
         <SectionMessage appearance="discovery" title={`May be evidence for ${s.caseKey} (${s.cveId})`}
           actions={[<SectionMessageAction key="l" onClick={() => act('linkEvidence', { caseKey: s.caseKey })}>Link as evidence</SectionMessageAction>, <SectionMessageAction key="d" onClick={() => act('dismissSuggestion', {})}>Dismiss</SectionMessageAction>]}>
-          <Text>{`This report ${(s.reasons || []).join('; ')}. Linking it records it on the case; it does not start any clock.`}</Text>
+          <Text>{`This report ${(s.reasons || []).join('; ')}. Linking it does not start a clock.`}</Text>
         </SectionMessage>
       ) : null}
       {data.openCases.length ? (
@@ -786,11 +874,11 @@ const App = () => {
       Promise.resolve(sub).then((s) => s && s.unsubscribe && s.unsubscribe()).catch(() => {});
     };
   }, [load]);
-  if (error) return <ErrorBox error={error} title="CRA Desk could not load this case" />;
+  if (error) return <ErrorBox error={error} title="Early Warning could not load this case" />;
   if (!data) return <Loading />;
   if (data.mode === 'case') return <CasePanel data={data} setData={setData} />;
   if (data.mode === 'report') return <ReportPanel data={data} setData={setData} />;
-  return <Muted>{data.message || 'CRA Desk has nothing on this work item.'}</Muted>;
+  return <Muted>{data.message || 'Early Warning has nothing on this work item.'}</Muted>;
 };
 
 ForgeReconciler.render(

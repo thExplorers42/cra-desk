@@ -4,7 +4,7 @@ app:
     name: nodejs24.x
     memoryMB: 512
   rovo:
-    tag: cradesk
+    tag: ewarning
     description: Checks exploited CVEs against your firmware and tracks CRA Article 14 notifications.
     keywords:
       - CRA
@@ -16,7 +16,7 @@ app:
 modules:
   jira:adminPage:
     - key: cra-desk-admin
-      title: CRA Desk
+      title: Early Warning
       icon: resource:icons;cra-desk.svg
       resource: admin-ui
       render: native
@@ -26,7 +26,7 @@ modules:
       useAsGetStarted: true
     # The same page again, listed in Jira settings > Apps (a page used as Configure or Get started is not listed there).
     - key: cra-desk-settings
-      title: CRA Desk
+      title: Early Warning
       icon: resource:icons;cra-desk.svg
       resource: admin-ui
       render: native
@@ -58,12 +58,12 @@ modules:
   jira:customField:
     - key: cra-status
       name: CRA status
-      description: Status of the CRA Desk exposure case. Set by CRA Desk.
+      description: Status of the exposure case. Set by Early Warning.
       type: string
       readOnly: true
     - key: cra-next-deadline
       name: CRA next deadline
-      description: The next CRA Article 14 notification deadline on the case, calculated from the awareness time recorded on it. Set by CRA Desk.
+      description: The next CRA Article 14 notification deadline on the case, calculated from the awareness time recorded on it. Set by Early Warning.
       type: datetime
       readOnly: true
 
@@ -95,7 +95,7 @@ modules:
 
   rovo:agent:
     - key: cra-desk-analyst
-      name: CRA Desk analyst
+      name: Early Warning analyst
       description: Explains exposure cases, checks whether your firmware is affected by a CVE, and drafts CRA Article 14 notification text with sources.
       icon: resource:icons;cra-desk.svg
       prompt: resource:prompts;analyst-prompt.md
@@ -130,7 +130,7 @@ modules:
 
   rovo:mcp:
     - key: cra-desk-mcp
-      name: CRA Desk
+      name: Early Warning
       tools:
         - check-exposure
         - release-gate
@@ -203,7 +203,7 @@ modules:
       function: act-get-case
       actionVerb: GET
       description: >-
-        Get a CRA Desk exposure case: the vulnerability, every firmware version with
+        Get an Early Warning exposure case: the vulnerability, every firmware version with
         its verdict and decision, the fix plan, notifications with their stages and
         deadlines, linked evidence and recent history.
       inputs:
@@ -222,7 +222,7 @@ modules:
       function: act-find-cases
       actionVerb: GET
       description: >-
-        Find CRA Desk exposure cases by CVE ID, affected product or state (needs
+        Find Early Warning exposure cases by CVE ID, affected product or state (needs
         assessment, affected, fix planned, reporting, not affected, closed).
       inputs:
         cveId:
@@ -383,6 +383,9 @@ resources:
     path: src/frontend/overview.jsx
   - key: icons
     path: static/icons
+  # The deadline timeline, drawn in a Frame (source: src/timeline, built by npm run build:timeline)
+  - key: timeline
+    path: static/timeline
   - key: prompts
     path: prompts
 

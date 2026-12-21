@@ -1,4 +1,4 @@
-// Who may use which Rovo action and MCP tool. The actions read and write as the app, so CRA Desk
+// Who may use which Rovo action and MCP tool. The actions read and write as the app, so Early Warning
 // checks the person asking against their own Jira permissions on the two CRA projects:
 // it answers only with what that person can already see in Jira, and writes only where they can edit.
 
@@ -14,8 +14,8 @@ export const ACTION_NEEDS = {
   'record-decision': 'edit-cases',
 };
 
-const ONLY_WHAT_YOU_SEE = 'CRA Desk answers only with what you can already see in Jira.';
-export const NO_CALLER = 'CRA Desk could not tell who is asking, so it shares nothing. Ask in Rovo chat on this site, or from an MCP client signed in to it.';
+const ONLY_WHAT_YOU_SEE = 'Early Warning answers only with what you can already see in Jira.';
+export const NO_CALLER = 'Early Warning could not tell who is asking, so it shares nothing. Ask in Rovo chat on this site, or from an MCP client signed in to it.';
 
 /**
  * accountId: the person asking (null when the call carries none).

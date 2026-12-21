@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Render CRA Desk's UI Kit screens in Node from answers the real backend gave on the development site
+// Render Early Warning's UI Kit screens in Node from answers the real backend gave on the development site
 // (app/test/fixtures/ui, captured by scripts/capture-ui-fixtures.sh), and save the component tree each
 // screen hands to the Atlassian host in .dev/ui/<shot>.json. shoot.mjs draws those trees with the
 // Atlaskit components UI Kit is built on and screenshots them.
@@ -32,11 +32,12 @@ const has = (name) => fs.existsSync(path.join(FIX, `${name}.json`));
 
 /* ------------------------------------------------------------- invokes -- */
 
-function panelInvoke(getCase) {
+function panelInvoke(getCase, { tour = false } = {}) {
   const drafts = { ew: fixture('panel-draft-ew'), notification: fixture('panel-draft-notification'), final: fixture('panel-draft-final') };
   return async (name, payload = {}) => {
     if (name === 'getCase') return getCase;
     if (name === 'getDraft') return drafts[payload.stage] || drafts.ew;
+    if (name === 'tour') return { seen: tour ? [] : ['panel'] };
     return getCase;
   };
 }
@@ -74,9 +75,11 @@ shot('panel-case-plan-fix', 'panel', () => panelInvoke(fixture('panel-case')), [
 if (has('panel-waiting')) {
   CASE_TABS.forEach((t, i) => shot(`panel-waiting-${t}`, 'panel', () => panelInvoke(fixture('panel-waiting')), [{ tab: i }]));
 }
+if (has('panel-affected')) shot('panel-affected', 'panel', () => panelInvoke(fixture('panel-affected')));
+shot('panel-tour', 'panel', () => panelInvoke(fixture('panel-assess'), { tour: true }));
 shot('panel-report', 'panel', () => panelInvoke(fixture('panel-report')));
 shot('panel-closed', 'panel', () => panelInvoke(fixture('panel-closed')));
-shot('panel-none', 'panel', () => panelInvoke({ mode: 'none', message: 'CRA Desk has nothing on this work item.' }));
+shot('panel-none', 'panel', () => panelInvoke({ mode: 'none', message: 'Early Warning has nothing on this work item.' }));
 ['overview', 'product-line', 'organisation', 'release-gate', 'data'].forEach((t, i) => shot(`admin-${t}`, 'admin', () => adminInvoke(fixture('admin-status')), [{ tab: i }]));
 shot('admin-add-firmware', 'admin', () => adminInvoke(fixture('admin-status')), [{ tab: 1 }, { click: /^Add firmware/ }]);
 shot('overview-cra', 'overview', () => overviewInvoke(fixture('overview')), [], { extension: { project: { key: 'CRA' } } });
@@ -141,7 +144,7 @@ async function renderShot(name, s, { listButtons = false } = {}) {
       if (React.isValidElement(v) || (Array.isArray(v) && v.some((x) => React.isValidElement(x)))) return undefined; // drawn from the prop-* children
       return v;
     }));
-    fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ screen: s.screen, tree }, null, 1));
+    fs.writeFileSync(path.join(OUT, `${name}.json`), JSON.stringify({ screen: s.screen, tree, timeline: (globalThis.__forge.emitted || {})['cra-timeline-data'] || null }, null, 1));
     return problems;
   } finally {
     console.error = original;

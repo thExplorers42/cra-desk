@@ -2,8 +2,8 @@
 flowchart TD
     subgraph investigate["Investigate. No legal clock has started"]
         direction LR
-        check["Every night, CRA Desk checks new exploited CVEs against your firmware SBOMs"]
-        report["A customer reports compromised devices. CRA Desk suggests the report as evidence"]
+        check["Every night, Early Warning checks new exploited CVEs against your firmware SBOMs"]
+        report["A customer reports compromised devices. Early Warning suggests the report as evidence"]
         decide["You confirm the suggested decisions: affected or not affected"]
         aware["You record awareness of exploitation, which starts the Article 14 clocks"]
         check -- "opens a case" --> decide
@@ -12,9 +12,9 @@ flowchart TD
     end
     subgraph file["Report and fix, under the clock"]
         direction LR
-        draft["CRA Desk prepares the SRP fields with sources, and the Rovo agent drafts the text"]
+        draft["Early Warning prepares the SRP fields with sources, and the Rovo agent drafts the text"]
         submit["You submit on ENISA's reporting platform and record the reference"]
-        gate["A build agent asks CRA Desk over MCP: may the fixed firmware ship?"]
+        gate["A build agent asks Early Warning over MCP: may the fixed firmware ship?"]
         fix["Engineering releases the fix in Jira. The final-report clock starts"]
         draft --> submit --> gate --> fix
     end

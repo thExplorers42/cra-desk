@@ -1,4 +1,4 @@
-// CRA Desk: Forge entry points. Each export is a function module in manifest.yml.
+// Early Warning: Forge entry points. Each export is a function module in manifest.yml.
 import Resolver from '@forge/resolver';
 import { adminStatus, saveOrganisation, startAdminJob, jobStatus, previewGate } from './backend/admin.js';
 import { runJob, startJob } from './backend/jobs.js';
@@ -7,6 +7,7 @@ import { onIssueCreated, onVersionReleased } from './backend/events.js';
 import * as panel from './backend/panel.js';
 import * as overview from './backend/overview.js';
 import * as actions from './backend/actions.js';
+import { tourState, markTourSeen } from './backend/tour.js';
 
 // The admin page is one page in two places: Get started / Configure, and Jira settings > Apps.
 const ADMIN_MODULES = new Set(['cra-desk-admin', 'cra-desk-settings']);
@@ -14,7 +15,7 @@ const ADMIN_MODULES = new Set(['cra-desk-admin', 'cra-desk-settings']);
 /** Admin resolvers only answer the admin page, which Jira shows to Jira admins only. */
 function adminOnly(fn) {
   return async (req) => {
-    if (!ADMIN_MODULES.has(req.context.moduleKey)) return { error: 'This action is only available on the CRA Desk admin page.' };
+    if (!ADMIN_MODULES.has(req.context.moduleKey)) return { error: 'This action is only available on the Early Warning admin page.' };
     try {
       return await fn(req.payload || {}, req.context.accountId);
     } catch (e) {
@@ -28,7 +29,7 @@ function adminOnly(fn) {
 function onIssue(fn) {
   return async (req) => {
     const issue = req.context.extension && req.context.extension.issue;
-    if (!issue || !issue.key) throw new Error('Open a work item to use CRA Desk here.');
+    if (!issue || !issue.key) throw new Error('Open a work item to use Early Warning here.');
     return fn({ issueKey: issue.key, issueId: String(issue.id), accountId: req.context.accountId, payload: req.payload || {} });
   };
 }
@@ -62,6 +63,10 @@ resolver.define('reopenCase', onIssue(panel.reopenCase));
 resolver.define('overview', async (req) => overview.getOverview({ accountId: req.context.accountId }));
 resolver.define('overviewCheckNow', async (req) => overview.checkNow({ accountId: req.context.accountId }));
 resolver.define('overviewJob', async (req) => overview.jobState(req.payload || {}));
+
+// first-run tour, per person and screen
+resolver.define('tour', async (req) => tourState({ accountId: req.context.accountId }));
+resolver.define('tourSeen', async (req) => markTourSeen({ accountId: req.context.accountId, screen: req.payload && req.payload.screen }));
 
 export const uiResolver = resolver.getDefinitions();
 

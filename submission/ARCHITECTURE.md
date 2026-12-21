@@ -1,6 +1,6 @@
-# CRA Desk architecture
+# Early Warning architecture
 
-![CRA Desk: how it fits together](architecture.png)
+![Early Warning: how it fits together](architecture.png)
 
 The source is [architecture.svg](architecture.svg) (hand-drawn, editable). Simpler Mermaid versions of the user flow and of this picture are at the top of the README and in its "How it works" section; their sources and PNG copies are in [diagrams/](diagrams/).
 
@@ -35,8 +35,8 @@ The Rovo agent reads the case through actions and writes only narrative field dr
 ```mermaid
 sequenceDiagram
     actor Lead as Product security lead
-    participant Agent as Rovo agent<br/>CRA Desk analyst
-    participant App as CRA Desk
+    participant Agent as Rovo agent<br/>Early Warning analyst
+    participant App as Early Warning
     Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
     Agent->>App: draft-srp-fields (read only)
     App-->>Agent: the case's facts, each with its source
@@ -53,7 +53,7 @@ sequenceDiagram
 
 - **Two timestamps, kept apart.** *Signal received* is automatic: the vulnerability appeared on a list. *Awareness determined* is a person's decision, with a reasonable degree of certainty, that it is exploited in their product (Commission Guidance C/2026/6013 paras 213 and 218). Only the second starts a clock, so the slow investigation can run before anyone is under one.
 - **Per product.** There is one notification per product where the vulnerability is exploited. The awareness dialog preselects the products that the linked evidence names. When a case already has clocks running for a product, adding another product shows that one as "clocks already running" and does not offer it again.
-- **The final report counts from the fix, not from the notification.** For an actively exploited vulnerability, Art 14(2)(c) counts the final report from when a corrective measure is available. The SRP's own counters do not (ENISA SRP FAQ Q26), so CRA Desk computes from the legal trigger.
+- **The final report counts from the fix, not from the notification.** For an actively exploited vulnerability, Art 14(2)(c) counts the final report from when a corrective measure is available. The SRP's own counters do not (ENISA SRP FAQ Q26), so Early Warning computes from the legal trigger.
 - **A pure engine.** Matching, version logic, code presence, deadlines, drafts, case state and the gate live in `src/engine/` with no Forge imports. They are tested with `node:test` against real CVE records, NVD answers and OpenWrt SBOMs. The backend is thin glue around them.
 - **The case document is the source of truth.** The case lives in KVS. The Jira work item carries a marker entity property (which drives the panel's display condition) and two custom fields for queues and JQL.
 - **Human gates and reversibility.**
@@ -92,6 +92,6 @@ sequenceDiagram
 
 - `npm test`: 90 tests. They cover the engine on real records, the access rules, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
 - `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install, and in 63 s on the final code (development 5.27.0; production 2.5.0 differs from it only in a code comment), both on 21 Dec 2026.
-- Real clients: a Rovo chat with the CRA Desk analyst (an explanation with sources, then three field drafts saved after Rovo's own confirmation card) and an MCP client signed in with OAuth 2.1 calling every tool, including the gate with a full SBOM. The `forge logs` lines are in submission/proof/.
+- Real clients: a Rovo chat with the Early Warning analyst (an explanation with sources, then three field drafts saved after Rovo's own confirmation card) and an MCP client signed in with OAuth 2.1 calling every tool, including the gate with a full SBOM. The `forge logs` lines are in submission/proof/.
 - `scripts/demo-reset.sh`: clear the app's storage, delete, setup and demo load, about 2 minutes, keeping the installation (and so the admin's MCP tools setting). `--reinstall` uninstalls and reinstalls instead, about 5 minutes. On a fresh install the check went from reading the lists to five open cases in 8 s.
 - `forge lint`: no issues. `forge logs` shows each action as `action <name>: ok (caller from principal, access: cases, edit, firmware, <ms>)`, or `action <name>: refused (caller from …, access: none)` when the person may not make the call.

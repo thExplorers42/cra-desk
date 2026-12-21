@@ -10,7 +10,7 @@ import { parseSbom } from '../engine/sbom.js';
 
 const queue = new Queue({ key: 'cra-jobs' });
 
-export const QUEUE_NOT_READY = 'CRA Desk is still starting on this site: its job queue is not ready yet. Try again in a minute.';
+export const QUEUE_NOT_READY = 'Early Warning is still starting on this site: its job queue is not ready yet. Try again in a minute.';
 
 /**
  * Push with retries. Right after an install or an update the platform can answer "No consumer found"
@@ -47,15 +47,14 @@ export { getJob };
 
 function summarise(type, r) {
   if (type === 'setup') {
-    const key = r && r.projects && r.projects.service ? r.projects.service.key : 'the service project';
-    return { text: `Setup complete. JSM gives every new service project two SLAs, "Time to first response" and "Time to resolution". They are not CRA deadlines: CRA Desk's clocks are in the case panel, the CRA next deadline field and the CRA overview. If the SLAs distract, remove them in ${key} under Space settings › SLAs.` };
+    return { text: 'Early Warning is ready. Add your products next.' };
   }
   if (!r) return null;
   if (type === 'check' || type === 'demo' || type === 'nightly') {
     const c = r.check || r;
     if (c.skipped) return { text: c.skipped };
     return {
-      text: `${c.created.length} case${c.created.length === 1 ? '' : 's'} opened, ${c.updated.length} updated, ${c.unchanged.length} unchanged. ${c.candidates} exploited CVEs added since ${c.since} were checked against ${c.firmware} firmware versions.`,
+      text: `${c.created.length ? `${c.created.length} case${c.created.length === 1 ? '' : 's'} opened` : 'No new cases'}${c.updated.length ? `, ${c.updated.length} updated` : ''}. ${c.candidates} newly exploited CVEs checked against ${c.firmware} firmware versions.`,
       created: c.created,
       updated: c.updated,
       errors: c.errors,
@@ -84,7 +83,7 @@ export async function runJob(event) {
       await runSetup({ accountId: by, serviceKey: payload.serviceKey, firmwareKey: payload.firmwareKey, report });
     } else if (type === 'demo') {
       await loadDemoProductLine({ report });
-      result = { check: await runCheck({ trigger: 'after demo load', by, report }) };
+      result = { check: await runCheck({ trigger: 'products added', by, report }) };
     } else if (type === 'check') {
       result = await runCheck({ trigger: payload.trigger || 'manual', by, report });
     } else if (type === 'refresh-index') {

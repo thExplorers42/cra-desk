@@ -1,7 +1,7 @@
 sequenceDiagram
     actor Lead as Product security lead
-    participant Agent as Rovo agent<br/>CRA Desk analyst
-    participant App as CRA Desk
+    participant Agent as Rovo agent<br/>Early Warning analyst
+    participant App as Early Warning
     Lead->>Agent: Draft the general information, severity and impact fields<br/>for the Branch Router notification on CRA-5
     Agent->>App: draft-srp-fields (read only)
     App-->>Agent: the case's facts, each with its source

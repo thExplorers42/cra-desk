@@ -1,6 +1,6 @@
 # STATUS: cra-desk
 
-**DONE** (21 Dec, 17:05 UTC). USAGE-E2E.md (end-to-end usage, checked on the production installation) is written and linked from the README; the test-harness key is gone from production (BLOCKERS.md 5).
+**IN PROGRESS** (21 Dec): UI upgrade and rename from CRA Desk to **Early Warning**. Live on production 2.12.0; 97 tests pass, lint clean. The new screens were checked on production in light mode (admin, overview, case panel, timeline, tours). Left: final gallery images, final reset, and removing the test-harness key. Older entries below keep the old name.
 
 **Phase:** done (DONE.md). The final judge review (REVIEW-FINAL.md) was worked through on 21 Dec, 06:40–09:00 UTC: DONE.md, "Final review pass". The human steps are listed there and in BLOCKERS.md. Phases 5 to 8 are done and verified on the demo site. Since then: a UI pass with a local Atlaskit preview, a real-browser pass in the shared signed-in Safari window (fixes listed in DECISIONS.md and DONE.md), Mermaid diagrams in the README and the Devpost text, and a faster demo reset that keeps the MCP setting. On 21 Dec, 13:32–14:05 UTC, the **production** installation was walked by hand for the `ignoreSelf` check (DONE.md, "Production walk").
 

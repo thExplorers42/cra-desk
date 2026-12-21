@@ -1,0 +1,41 @@
+/* Colours follow the Atlassian light and dark themes. The app sends the theme with the data. */
+:root {
+  color-scheme: light;
+  --text: #292a2e; --subtle: #505258; --subtlest: #6b6e76; --line: #dddee1; --surface: #ffffff;
+  --blue: #1868db; --blue-soft: #e9f2fe; --green: #6a9a23; --green-text: #4c6b1f; --red: #c9372c; --red-text: #ae2e24; --hover: #f0f1f2;
+}
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --text: #cecfd2; --subtle: #a9abaf; --subtlest: #96999e; --line: #3d3f43; --surface: #1f1f21;
+  --blue: #669df1; --blue-soft: #1c2b42; --green: #94c748; --green-text: #b3df72; --red: #f87168; --red-text: #fd9891; --hover: #2b2c2f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: transparent; }
+body { font: 400 12px/16px 'Atlassian Sans', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif; color: var(--text); overflow: hidden; }
+#root { width: 100%; }
+.lane { position: relative; height: 124px; }
+.lane-head { display: flex; gap: 8px; align-items: baseline; height: 20px; }
+.lane-title { font-weight: 653; font-size: 14px; }
+.lane-sub { color: var(--subtlest); }
+.track { position: absolute; left: 8px; right: 8px; top: 40px; height: 4px; border-radius: 2px; background: var(--line); }
+.elapsed { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--blue); }
+.gap { position: absolute; top: 0; bottom: 0; right: 0; background: repeating-linear-gradient(90deg, var(--line) 0 5px, var(--surface) 5px 10px); }
+.now { position: absolute; top: -9px; width: 2px; height: 22px; margin-left: -1px; background: var(--red); }
+.now span { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); color: var(--red-text); font-weight: 653; white-space: nowrap; font-size: 11px; line-height: 14px; }
+.now.first span { transform: none; left: 0; }
+.dot { position: absolute; top: -5px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--blue); background: var(--surface); }
+.dot.start { border-color: var(--blue); background: var(--blue); }
+.dot.done { border-color: var(--green); background: var(--green); }
+.dot.done::after { content: ''; position: absolute; left: 3px; top: 0; width: 3px; height: 7px; border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dot.overdue { border-color: var(--red); background: var(--red); }
+.dot.waiting { border-color: var(--subtlest); border-style: dashed; }
+.stem { position: absolute; top: 9px; width: 1px; background: var(--line); }
+.label { position: absolute; top: 11px; padding: 2px 4px; border: 0; border-radius: 4px; background: var(--surface); font: inherit; color: inherit; text-align: left; white-space: nowrap; }
+button.label { cursor: pointer; }
+button.label:hover { background: var(--hover); }
+button.label:focus-visible { outline: 2px solid var(--blue); }
+.label b { display: block; font-weight: 653; }
+.label i { display: block; font-style: normal; color: var(--subtle); }
+.label.open.next i { color: var(--blue); font-weight: 653; }
+.label.done i { color: var(--green-text); }
+.label.overdue i { color: var(--red-text); font-weight: 653; }

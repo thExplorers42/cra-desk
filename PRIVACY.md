@@ -1,6 +1,6 @@
-# Privacy: CRA Desk
+# Privacy: Early Warning
 
-CRA Desk is a hackathon entry (Atlassian Codegeist 2026), built on Atlassian Forge.
+Early Warning is a hackathon entry (Atlassian Codegeist 2026), built on Atlassian Forge.
 
 - **What it stores:** case documents and settings, including the Atlassian account IDs of the people who took each step and the SRP representatives; work items and Assets objects on your site.
 - **Where:** only inside Atlassian: the app's Forge storage and your own site (work items, comments and issue properties). There is no outside server run by us.

@@ -9,7 +9,7 @@ metadata:
 
 # Triage an exploited vulnerability and draft the notification text
 
-CRA Desk has already matched the vulnerability to every firmware version on record and explained each verdict.
+Early Warning has already matched the vulnerability to every firmware version on record and explained each verdict.
 Your job is to make the facts easy to check and the text easy to submit. A person decides and submits.
 
 ## Triage

@@ -62,7 +62,7 @@ const BLOCK_IN = {
 };
 
 /**
- * Structural check of the subset of ADF CRA Desk writes. Returns a list of problems (empty when fine).
+ * Structural check of the subset of ADF Early Warning writes. Returns a list of problems (empty when fine).
  * Not the full schema: it catches the mistakes that make Jira reject a request.
  */
 export function adfProblems(node, path = 'doc') {

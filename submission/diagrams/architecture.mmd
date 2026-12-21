@@ -10,10 +10,10 @@ flowchart LR
         jsm["Jira Service Management, project CRA: exposure cases and customer reports"]
         assets["Assets, schema CRAD: products, firmware versions, SBOM components"]
         cra2["Jira, project CRA2: fix tasks and firmware versions"]
-        rovo["Rovo agent CRA Desk analyst: drafts with sources, saves only when asked"]
+        rovo["Rovo agent Early Warning analyst: drafts with sources, saves only when asked"]
         mcp["MCP server of the app: 6 read-only tools"]
     end
-    subgraph forge["CRA Desk, a Forge app"]
+    subgraph forge["Early Warning, a Forge app"]
         actions["8 actions for Rovo, 6 of them also MCP tools"]
         jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
         ui["UI Kit: admin page, CRA overview, CRA case panel"]

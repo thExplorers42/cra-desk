@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Screenshots of CRA Desk on the demo site itself, using the agent browser's session once that browser is signed
+// Screenshots of Early Warning on the demo site itself, using the agent browser's session once that browser is signed
 // in to the demo site (HUMAN-TODO 1). Read-only: it opens pages and never signs in, signs out or clicks anything
 // that changes data (only the "CRA overview" link in the queue sidebar).
 //

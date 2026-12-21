@@ -47,7 +47,7 @@ export async function onIssueCreated(event) {
   const suggestion = { caseId: match.caseId, caseKey: match.caseKey, cveId: match.cveId, strength: match.strength, reasons: match.reasons, words: match.words, at: new Date().toISOString() };
   await setIssueProperty(i.key, MARKER, { kind: 'report', suggestion });
   await addComment(i.key, adf.doc(
-    adf.p(adf.strong('CRA Desk: '), 'this report may be evidence for the exposure case ', adf.issue(cfg.siteUrl, match.caseKey), ` (${match.cveId}). It ${match.reasons.join('; ')}.`),
+    adf.p(adf.strong('Early Warning: '), 'this report may be evidence for the exposure case ', adf.issue(cfg.siteUrl, match.caseKey), ` (${match.cveId}). It ${match.reasons.join('; ')}.`),
     adf.p('Open the CRA case panel to link it as evidence or dismiss the suggestion. Nothing has been recorded on the case yet.'),
   )).catch((e) => console.warn(`report comment: ${e.message}`));
 
@@ -105,5 +105,5 @@ export async function onVersionReleased(event) {
     if (cfg.assets && fw.objectId) await updateObject(cfg.assets, 'firmware', fw.objectId, { status: STATUS_LABELS.on_market }).catch((e) => console.warn(`Assets status: ${e.message}`));
     done.push(`${fw.product} ${fw.version} is now on the market`);
   }
-  console.log(`version released ${v.name}: ${done.length ? done.join('; ') : 'no CRA Desk case waits for it'}`);
+  console.log(`version released ${v.name}: ${done.length ? done.join('; ') : 'no Early Warning case waits for it'}`);
 }

@@ -1,4 +1,4 @@
-# CRA Desk: Devpost submission pack (Codegeist 2026)
+# Early Warning: Devpost submission pack (Codegeist 2026)
 
 Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of **22 Dec 2026, 20:00 UTC**. Nothing has been published yet: there is no public repo, no video and no Devpost entry. Steps marked **HUMAN** need the user.
 
@@ -8,7 +8,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 | Category | Apps for Specialized Industries |
 | Bonus prizes | Best app with Atlassian MCP (lead), Best Agents |
 | Video | **VIDEO: none yet** (the film is being made separately) |
-| Install link | [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira), DONE (section 5) |
+| Install link | [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira), DONE (section 5) |
 | Repo | `github.com/thexplorers42/cra-desk`, **PUSH-READY: yes** (section 7) |
 | Images | 9 files in [`devpost/`](devpost/) (section 8) |
 
@@ -16,7 +16,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 ## 1. Name and elevator pitch
 
-**Name:** CRA Desk
+**Name:** Early Warning
 
 **Elevator pitch options** (about 8 words or fewer):
 
@@ -36,7 +36,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 ## 2. Category and bonus prizes
 
-**Category: Apps for Specialized Industries.** CRA Desk serves one regulated industry: makers of connected products sold in the EU, such as routers and gateways. Its user is the product security lead, who has had to meet the reporting duty of Article 14 of the Cyber Resilience Act since 11 Sep 2026.
+**Category: Apps for Specialized Industries.** Early Warning serves one regulated industry: makers of connected products sold in the EU, such as routers and gateways. Its user is the product security lead, who has had to meet the reporting duty of Article 14 of the Cyber Resilience Act since 11 Sep 2026.
 
 **Bonus prizes to opt into (an entry wins at most one, so MCP goes first):**
 1. Best app with Atlassian MCP
@@ -48,13 +48,13 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 ### Write-up: Best app with Atlassian MCP (paste)
 
-> CRA Desk's `rovo:mcp` module exposes six read-only tools through the Atlassian MCP server: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. The main client is a build engineer's coding agent. Before a release, it sends the firmware's full SBOM (CycloneDX or SPDX JSON) to `release-gate` and gets pass, review or fail, with each exploited CVE and the version that fixes it. Every call runs as the signed-in person (OAuth) and is checked against that person's Jira permissions. On 21 Dec 2026 a real MCP client called all six tools. On the production installation, the gate answered PASS for Branch Router 3.1's 17 KB OpenWrt SBOM, and FAIL for 3.0 on three exploited kernel CVEs, each answer in under a second. An open-source `SKILL.md` (MIT) teaches third-party agents to use the gate.
+> Early Warning's `rovo:mcp` module exposes six read-only tools through the Atlassian MCP server: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. The main client is a build engineer's coding agent. Before a release, it sends the firmware's full SBOM (CycloneDX or SPDX JSON) to `release-gate` and gets pass, review or fail, with each exploited CVE and the version that fixes it. Every call runs as the signed-in person (OAuth) and is checked against that person's Jira permissions. On 21 Dec 2026 a real MCP client called all six tools. On the production installation, the gate answered PASS for Branch Router 3.1's 17 KB OpenWrt SBOM, and FAIL for 3.0 on three exploited kernel CVEs, each answer in under a second. An open-source `SKILL.md` (MIT) teaches third-party agents to use the gate.
 >
-> **Judges: switch on the MCP tools first.** Go to admin.atlassian.com › Apps › Sites › your site › Connected apps › CRA Desk › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. Then connect a client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+> **Judges: switch on the MCP tools first.** Go to admin.atlassian.com › Apps › Sites › your site › Connected apps › Early Warning › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. Then connect a client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
 ### Write-up: Best Agents (paste)
 
-> The CRA Desk analyst (`rovo:agent`) works from the same facts as the case panel, through eight `action` modules and a reusable `rovo:skill` (cra-article-14-triage, MIT). It does four things:
+> The Early Warning analyst (`rovo:agent`) works from the same facts as the case panel, through eight `action` modules and a reusable `rovo:skill` (cra-article-14-triage, MIT). It does four things:
 > - explains a case version by version, with sources;
 > - answers questions such as "is Edge Gateway 4.1 affected?" from the live CVE record;
 > - lists the deadlines due next;
@@ -76,32 +76,32 @@ Since 11 September 2026, EU law has given a router maker 24 hours to warn ENISA 
 
 ### What it does
 
-Every night, CRA Desk checks newly exploited vulnerabilities against the SBOM of every firmware version in Assets. A match opens a Jira Service Management case with the answer ready: a verdict per version, with its source, and whether the vulnerable code ships at all. Customer reports of rooted devices are suggested as evidence. No legal clock runs until a person records awareness. Then CRA Desk tracks the 24-hour, 72-hour and final-report deadlines and prepares ENISA's form fields, with a Rovo agent drafting the text. Build agents ask over MCP: may this firmware ship?
+Every night, Early Warning checks newly exploited vulnerabilities against the SBOM of every firmware version in Assets. A match opens a Jira Service Management case with the answer ready: a verdict per version, with its source, and whether the vulnerable code ships at all. Customer reports of rooted devices are suggested as evidence. No legal clock runs until a person records awareness. Then Early Warning tracks the 24-hour, 72-hour and final-report deadlines and prepares ENISA's form fields, with a Rovo agent drafting the text. Build agents ask over MCP: may this firmware ship?
 
 **Measured on our demo site, 21 Dec 2026:** five cases in under 7 s; in four, the vulnerable code isn't shipped or isn't reachable.
 
-![The CRA case panel's Exposure tab for CVE-2026-52910 on the demo site. The summary line reads "4 in range · 2 have the fix · 1 not shipped yet". Each firmware version is listed with its kernel version, its verdict (in range, or not affected because it includes the fix), the fixed kernel version and a suggested decision. The code-presence note says net/core/filter.c is core networking, built into every Linux kernel.](devpost/gallery-1-answer-first.png)
+![The CRA case panel's Exposure tab for CVE-2026-52910 on the demo site. The summary line reads "4 in range · 2 have the fix · 1 not shipped yet". A map shows each product's firmware versions: in range in red, not affected in green, not shipped yet with a dashed outline. The table below gives each version its kernel, verdict, fixed kernel version and suggested decision. net/core/filter.c is core networking, built into every Linux kernel.](devpost/gallery-1-answer-first.png)
 
-![The CRA case panel for CVE-2026-53266. The version numbers are in range, but the vulnerable code is ebtables, and no ebtables module package is in any SBOM. CRA Desk suggests "not affected" for every version in range and names the kernel option to confirm: CONFIG_BRIDGE_NF_EBTABLES is not built in.](devpost/gallery-2-noise-removed.png)
+![The CRA case panel for CVE-2026-53266. The version numbers are in range, but the vulnerable code is ebtables, and no ebtables module package is in any SBOM. Early Warning suggests "not affected" for every version in range and names the kernel option to confirm: CONFIG_BRIDGE_NF_EBTABLES is not built in.](devpost/gallery-2-noise-removed.png)
 
-![The Notifications tab after a person recorded awareness for Branch Router. The early warning is due in 23 h 14 min (within 24 hours, Art 14(2)(a)) and the vulnerability notification in 2 days 23 h (within 72 hours, Art 14(2)(b)). The final report waits for a corrective or mitigating measure, then is due within 14 days (Art 14(2)(c)). Each stage has Prepare and Record buttons.](devpost/gallery-3-clocks.png)
+![The case after a person recorded awareness for Branch Router. A card counts down to the early warning, with 23 h 58 min left and the Prepare button. The timeline below runs from the awareness time to the early warning (within 24 hours), the vulnerability notification (within 72 hours) and the final report, which waits for the fix (Art 14(2)).](devpost/gallery-3-clocks.png)
 
-![Two Rovo chat panels with the CRA Desk analyst agent. Left: it explains the CVE-2026-52910 case version by version, citing the CVE record of the kernel's CNA. Right: asked to "Save them.", Rovo first shows its own "Please review" card for the "Save notification field draft" action, with the case key, field ID, product and value.](devpost/gallery-4-rovo-agent.png)
+![Two Rovo chat panels with the Early Warning analyst agent. Left: it explains the CVE-2026-52910 case version by version, citing the CVE record of the kernel's CNA. Right: asked to "Save them.", Rovo first shows its own "Please review" card for the "Save notification field draft" action, with the case key, field ID, product and value.](devpost/gallery-4-rovo-agent.png)
 
 ![A terminal transcript, typeset unchanged, of a real MCP client calling release-gate on the production installation on 21 Dec 2026 at 13:58 UTC. Branch Router 3.1's 17 KB OpenWrt SBOM gets "PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs." Branch Router 3.0 gets "fail", with CVE-2026-46300 fixed in 6.12.91, CVE-2026-52910 fixed in 6.12.94 and CVE-2026-53362 fixed in 6.12.95.](devpost/gallery-5-mcp-release-gate.png)
 
-![User flow in two stages. Investigate, with no legal clock running: every night CRA Desk checks new exploited CVEs against the firmware SBOMs and opens a case; a customer report is suggested as evidence; a person confirms the decisions and records awareness, which starts the Article 14 clocks. Report and fix, under the clock: CRA Desk prepares the SRP fields and the Rovo agent drafts the text; a person submits on ENISA's platform; a build agent asks over MCP whether the fixed firmware may ship; releasing the fix in Jira starts the final-report clock.](devpost/diagram-user-flow.png)
+![User flow in two stages. Investigate, with no legal clock running: every night Early Warning checks new exploited CVEs against the firmware SBOMs and opens a case; a customer report is suggested as evidence; a person confirms the decisions and records awareness, which starts the Article 14 clocks. Report and fix, under the clock: Early Warning prepares the SRP fields and the Rovo agent drafts the text; a person submits on ENISA's platform; a build agent asks over MCP whether the fixed firmware may ship; releasing the fix in Jira starts the final-report clock.](devpost/diagram-user-flow.png)
 
 ### How we built it
 
 A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with eight actions, and `rovo:mcp`. Its engine is JavaScript with 90 tests.
 
-![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the CRA Desk analyst agent) and the app's MCP server (6 read-only tools). The CRA Desk Forge app contains 8 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
+![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the Early Warning analyst agent) and the app's MCP server (6 read-only tools). The Early Warning Forge app contains 8 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
 
 ### How it meets the Forge requirement
 
-CRA Desk is built entirely on Forge (`app/manifest.yml`, runtime `nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
-- `jira:adminPage` (setup, demo product line, firmware upload, release gate), `jiraServiceManagement:queuePage` ("CRA overview"), `jira:issuePanel` ("CRA case") and two `jira:customField` ("CRA status", "CRA next deadline");
+Early Warning is built entirely on Forge (`app/manifest.yml`, runtime `nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
+- `jira:adminPage` (setup, example products, firmware upload, release gate), `jiraServiceManagement:queuePage` ("CRA overview"), `jira:issuePanel` ("CRA case") and two `jira:customField` ("CRA status", "CRA next deadline");
 - two `scheduledTrigger` (nightly check, hourly reminders), two `trigger` (work item created, version released) and a `consumer` on a Forge queue for jobs;
 - `rovo:agent`, `rovo:skill` and eight `action` modules, plus `rovo:mcp` with six read-only tools.
 
@@ -110,7 +110,7 @@ Its data lives in Jira, JSM, Assets and Forge KVS. Its only outbound calls are G
 ### Challenges we ran into
 
 - **Reading the law precisely.** Appearing on an exploited list is not "awareness". The clocks start when a person records exploitation in their own product, and the final report counts from the fix.
-- **Kernel version ranges.** The kernel CNA gives a fixed version per stable branch, while NVD often gives one coarse range. CRA Desk uses the CNA's ranges first and flags disagreements.
+- **Kernel version ranges.** The kernel CNA gives a fixed version per stable branch, while NVD often gives one coarse range. Early Warning uses the CNA's ranges first and flags disagreements.
 - **"Is the code even there?"** We map a CVE's files to kernel subsystems and OpenWrt module packages. The result is a suggestion with evidence, never a silent "not affected".
 - **Surprises on a live site.** Jira hides app fields that aren't on a screen. JSM's default automation reopens resolved requests on any comment. Forge queues refuse pushes right after a deploy.
 
@@ -126,19 +126,19 @@ Next come Yocto and Buildroot SBOMs with kernel-config upload, customer replies 
 
 ### Try it
 
-- **You need** a site with **Jira Service Management Standard, Premium or Enterprise** (CRA Desk keeps firmware in Assets) and **Rovo** for the agent. A Forge demo site (`forge site provision`) has both. Free Cloud developer sites have no Rovo.
-- **Install** with the link below. Then go to **Settings (⚙) › Marketplace apps › CRA Desk**, click **Set up CRA Desk**, then **Load demo product line** (about 20 seconds), and open the case for **CVE-2026-52910**. The lists are live, so case keys can differ, which is why the guide names each case by its CVE.
-- **Switch on the MCP tools** (an admin does this once per site): go to admin.atlassian.com › Apps › Sites › your site › Connected apps › CRA Desk › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+- **You need** a site with **Jira Service Management Standard, Premium or Enterprise** (Early Warning keeps firmware in Assets) and **Rovo** for the agent. A Forge demo site (`forge site provision`) has both. Free Cloud developer sites have no Rovo.
+- **Install** with the link below. Then go to **Settings (⚙) › Marketplace apps › Early Warning**, click **Set up Early Warning**, then **Load example products** (about 20 seconds), and open the case for **CVE-2026-52910**. The lists are live, so case keys can differ, which is why the guide names each case by its CVE.
+- **Switch on the MCP tools** (an admin does this once per site): go to admin.atlassian.com › Apps › Sites › your site › Connected apps › Early Warning › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
 ### Links
 
-- Install link: [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira)
+- Install link: [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira)
 - Judge guide (about 15 minutes): https://github.com/thexplorers42/cra-desk/blob/main/submission/JUDGE-INSTALL.md
 - Code (MIT): https://github.com/thexplorers42/cra-desk
 - Agent skill for MCP clients: https://github.com/thexplorers42/cra-desk/blob/main/submission/skills/cra-desk-release-gate/SKILL.md
 - Video: *(HUMAN: YouTube link)*
 
-CRA Desk helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and its customers are fictional; the firmware contents and the vulnerability data are real.
+Early Warning helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and its customers are fictional; the firmware contents and the vulnerability data are real.
 
 ### AI assistance
 
@@ -156,7 +156,7 @@ Left out on purpose, because they are development tools only: esbuild and react-
 
 ## 5. Judge install
 
-**DONE:** the installation link is [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira), pasted into JUDGE-INSTALL.md, README.md and DEVPOST.md (steps 2 and 3 below are done). **HUMAN** steps, in this order:
+**DONE:** the installation link is [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira), pasted into JUDGE-INSTALL.md, README.md and DEVPOST.md (steps 2 and 3 below are done). **HUMAN** steps, in this order:
 
 1. **After the film is final, remove the test-harness key from production** (BLOCKERS.md 5, about 5 minutes):
    ```bash
@@ -165,8 +165,8 @@ Left out on purpose, because they are development tools only: esbuild and react-
    scripts/forge.sh deploy -e production --non-interactive
    scripts/harness.sh status        # must now fail with 404
    ```
-2. **Turn on sharing and copy the production link.** Open developer.atlassian.com/console/myapps, choose **CRA Desk**, open **Distribution** and turn on sharing. The console asks a few privacy and security questions first. Facts for the answers:
-   - CRA Desk keeps its case documents and settings in Forge storage. They include Atlassian account IDs: who did each step, and the SRP representatives. It also creates work items and Assets objects on the customer's own site.
+2. **Turn on sharing and copy the production link.** Open developer.atlassian.com/console/myapps, choose **Early Warning**, open **Distribution** and turn on sharing. The console asks a few privacy and security questions first. Facts for the answers:
+   - Early Warning keeps its case documents and settings in Forge storage. They include Atlassian account IDs: who did each step, and the SRP representatives. It also creates work items and Assets objects on the customer's own site.
    - Its only outbound calls are GET requests for public vulnerability data (`manifest.yml` › `external.fetch`, all `inScopeEUD: false`). No customer data leaves Atlassian.
    - It needs no API keys from the customer.
 
@@ -178,7 +178,7 @@ Left out on purpose, because they are development tools only: esbuild and react-
    - Devpost: "Try it out", the story's Links section, and any installation question.
 
    Commit, then push (section 7).
-4. **Recommended, about 15 minutes:** do a clean install on a second site that has never had CRA Desk, using the link and following JUDGE-INSTALL.md word for word (BLOCKERS.md 4). This judge path has not been tested yet.
+4. **Recommended, about 15 minutes:** do a clean install on a second site that has never had Early Warning, using the link and following JUDGE-INSTALL.md word for word (BLOCKERS.md 4). This judge path has not been tested yet.
 
 The judges' MCP step, which they do on their own site, is in the bonus write-up, in the story's "Try it" section and in JUDGE-INSTALL.md section 6.
 
@@ -189,15 +189,15 @@ The judges' MCP step, which they do on their own site, is in the bonus write-up,
 **VIDEO: none yet.** `submission/film/` has no MP4. The film (about 2:50) is being recorded separately on the production installation. When it exists, use the fields below. The Codegeist rules want it **under 5 minutes and public on YouTube**, showing the project working and the bonus prize parts (the Rovo agent and the MCP release gate).
 
 **TITLE (DRAFT):**
-- `CRA Desk · hacked routers, 24 hours to warn the EU` (pick: it matches the elevator pitch and the thumbnails)
-- `CRA Desk · is it our firmware? 24 hours to answer`
+- `Early Warning · hacked routers, 24 hours to warn the EU` (pick: it matches the elevator pitch and the thumbnails)
+- `Early Warning · is it our firmware? 24 hours to answer`
 
 Don't use "Friday, ten to six": the film no longer names a day or a time. Keep the twist out of the title.
 
 **DESCRIPTION (DRAFT):**
-> Two routers rooted, and 24 hours to warn the EU. CRA Desk is a Forge app for Jira Service Management. Every night it checks newly exploited vulnerabilities against the SBOM of each firmware version you ship. It runs the Cyber Resilience Act Article 14 clocks once a person records awareness, and it lets build agents ask over MCP whether firmware may ship. It is not legal advice and does not submit anything to ENISA.
+> Two routers rooted, and 24 hours to warn the EU. Early Warning is a Forge app for Jira Service Management. Every night it checks newly exploited vulnerabilities against the SBOM of each firmware version you ship. It runs the Cyber Resilience Act Article 14 clocks once a person records awareness, and it lets build agents ask over MCP whether firmware may ship. It is not legal advice and does not submit anything to ENISA.
 >
-> Try it: [Install CRA Desk (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira) · Code: https://github.com/thexplorers42/cra-desk · Built for Atlassian Codegeist 2026.
+> Try it: [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira) · Code: https://github.com/thexplorers42/cra-desk · Built for Atlassian Codegeist 2026.
 >
 > In this film:
 > - the maker (Nordhafen Networks GmbH), its products and the customer are fictional;
@@ -259,15 +259,15 @@ gh repo view thexplorers42/cra-desk --json owner -q .owner.login   # must print 
 
 ## 8. Images (`submission/devpost/`)
 
-All are real screens of CRA Desk on the demo site, or real transcripts and diagrams. There is no fake UI. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
+All are real screens of Early Warning on the demo site, or real transcripts and diagrams. There is no fake UI. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
 
 | File | Size | Use | What it is |
 |---|---|---|---|
-| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "CRA Desk" with the hook "Hacked routers. 24 hours to warn the EU." over two tilted real cards (Exposure and Notifications) |
+| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "Early Warning" with the hook "Hacked routers. 24 hours to warn the EU." over two tilted real cards (Exposure and Notifications) |
 | [`youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) | 1280×720, 0.25 MB | YouTube thumbnail | The real customer report from the film's recording ("Two Branch Router units on firmware 3.0 were rooted"), with "24 hours to warn the EU. Is it our firmware?" It does not give the twist away |
 | [`gallery-1-answer-first.png`](devpost/gallery-1-answer-first.png) | 1400×1620, 0.25 MB | Gallery and story | "The case opens with the answer": the Exposure tab for CVE-2026-52910 |
 | [`gallery-2-noise-removed.png`](devpost/gallery-2-noise-removed.png) | 1400×1602, 0.28 MB | Gallery and story | "The noise, removed": CVE-2026-53266, ebtables not shipped |
-| [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1410, 0.30 MB | Gallery and story | "The clocks start when a person says so": the Notifications tab |
+| [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1410, 0.30 MB | Gallery and story | "The clocks start when a person says so": the countdown and the deadline timeline |
 | [`gallery-4-rovo-agent.png`](devpost/gallery-4-rovo-agent.png) | 1400×1345, 0.30 MB | Gallery and story | "A Rovo agent that drafts, then waits": two real Rovo chat panels |
 | [`gallery-5-mcp-release-gate.png`](devpost/gallery-5-mcp-release-gate.png) | 1400×1318, 0.26 MB | Gallery and story | "A release gate for build agents, over MCP": the real transcript (`proof/mcp-release-gate-transcript-2026-12-21.txt`), typeset unchanged |
 | [`diagram-user-flow.png`](devpost/diagram-user-flow.png) | 1400×531, 0.16 MB | Gallery and story | The README's user-flow Mermaid diagram (`diagrams/user-flow.mmd`) |

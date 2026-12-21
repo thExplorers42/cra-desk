@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Screenshots of CRA Desk's screens, drawn with Atlaskit (host.jsx) from the trees render.mjs saved in
+// Screenshots of Early Warning's screens, drawn with Atlaskit (host.jsx) from the trees render.mjs saved in
 // .dev/ui/. Uses the installed Google Chrome, headless. Writes .dev/shots/<shot>.png.
 //
 //   npm --prefix scripts/preview install            once
@@ -20,8 +20,8 @@ const UI = path.join(ROOT, '.dev/ui');
 const SHOTS = path.join(ROOT, '.dev/shots');
 fs.mkdirSync(SHOTS, { recursive: true });
 
-const WIDTH = { panel: 680, admin: 1040, overview: 1100 };
-const TITLE = { admin: 'CRA Desk', overview: 'CRA overview' };
+const WIDTH = { panel: 644, admin: 1040, overview: 1100 };
+const TITLE = { admin: 'Early Warning', overview: 'CRA overview' };
 const icon = '<span style="display:inline-block;width:16px;height:16px;border-radius:3px;background:var(--ds-background-brand-bold);vertical-align:-3px;margin-right:8px"></span>';
 const FRAME = {
   panel: (w) => `<div style="width:${w}px"><div style="font:var(--ds-font-heading-small);padding:8px 0;border-bottom:1px solid var(--ds-border);margin-bottom:12px">${icon}CRA case</div><div id="root"></div></div>`,
@@ -44,7 +44,7 @@ let failed = 0;
 try {
   for (const arg of args) {
     const [name, size] = arg.split(':');
-    const { screen, tree } = JSON.parse(fs.readFileSync(path.join(UI, `${name}.json`), 'utf8'));
+    const { screen, tree, timeline } = JSON.parse(fs.readFileSync(path.join(UI, `${name}.json`), 'utf8'));
     const modal = hasModal(tree);
     const w = WIDTH[screen] || 800;
     const [vw, vh] = size ? size.split('x').map(Number) : modal ? [1280, 1000] : [w + 48, 900];
@@ -52,7 +52,21 @@ try {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
-    await page.setContent(`<!doctype html><html lang="en" data-color-mode="light" data-theme="light:light spacing:spacing typography:typography shape:shape"><head><meta charset="utf-8"></head><body><div style="padding:24px">${(FRAME[screen] || ((x) => `<div id="root" style="width:${x}px"></div>`))(w)}</div></body></html>`);
+    // The timeline Frame is the app's own page (app/static/timeline); a stand-in bridge hands it the data the screen sent.
+    await page.route('http://preview.test/**', (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: html });
+      const file = path.join(ROOT, 'app/static', pathname);
+      return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
+    });
+    await page.addInitScript((data) => {
+      window.__bridge = { callBridge: async (cmd, d) => {
+        if (cmd === 'on' && d.event.endsWith('cra-timeline-data') && data) setTimeout(() => d.callback(data), 50);
+        return { unsubscribe() {} };
+      } };
+    }, timeline);
+    const html = (`<!doctype html><html lang="en" data-color-mode="light" data-theme="light:light spacing:spacing typography:typography shape:shape"><head><meta charset="utf-8"></head><body><div style="padding:24px">${(FRAME[screen] || ((x) => `<div id="root" style="width:${x}px"></div>`))(w)}</div></body></html>`);
+    await page.goto('http://preview.test/');
     await page.evaluate((d) => { window.__DOC__ = d; }, tree);
     if (fs.existsSync(css)) await page.addStyleTag({ path: css });
     await page.addScriptTag({ path: bundle });

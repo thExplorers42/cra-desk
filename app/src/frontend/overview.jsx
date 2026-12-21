@@ -1,27 +1,49 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { router } from '@forge/bridge';
 import ForgeReconcilerModule, {
-  DynamicTable, EmptyState, Inline, Link, LoadingButton, Lozenge, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext,
+  Box, DynamicTable, EmptyState, Inline, Link, LoadingButton, Lozenge, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, waitForJob, fmt, fmtDay, ago, plural } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, Stats, Timeline, useTour, waitForJob, fmtDay, ago, plural } from './common.jsx';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
 const STANDING = {
-  affected: { label: 'Affected', appearance: 'removed' },
-  in_range: { label: 'In range', appearance: 'removed' },
-  suggested_not_affected: { label: 'Suggested not affected', appearance: 'default' },
-  not_affected: { label: 'Not affected', appearance: 'success' },
-  under_investigation: { label: 'Investigating', appearance: 'moved' },
-  unknown: { label: 'Check by hand', appearance: 'moved' },
+  affected: { label: 'Affected', background: 'color.background.danger' },
+  in_range: { label: 'In range', background: 'color.background.danger' },
+  suggested_not_affected: { label: 'Likely not affected', background: 'color.background.neutral' },
+  not_affected: { label: 'Not affected', background: 'color.background.success' },
+  under_investigation: { label: 'Investigating', background: 'color.background.warning' },
+  unknown: { label: 'Check by hand', background: 'color.background.warning' },
 };
+const MATRIX_CASES = 6;
 
-function DueNext({ data }) {
+const TOUR = [
+  { title: 'Your vulnerability desk at a glance', text: 'Early Warning checks new exploited vulnerabilities against your firmware every night. The tiles show what needs you.' },
+  { title: 'Deadlines on one line', text: 'When a person records awareness on a case, its reporting deadlines appear here as a timeline.' },
+  { title: 'Cases and firmware', text: 'Open a case to decide, plan the fix and prepare notifications. The matrix shows which firmware each case touches.' },
+];
+
+function Headline({ data }) {
+  const count = (s) => (data.counts.find((c) => c.state === s) || { n: 0 }).n;
+  const next = data.deadlines.due[0];
+  const shipped = data.firmware.filter((f) => f.status !== 'in_development');
+  const hit = shipped.filter((f) => f.cases.some((c) => c.standing === 'affected' || c.standing === 'in_range'));
+  return (
+    <Stats items={[
+      { key: 'next', label: 'Next deadline', value: next ? next.left.replace(/ left$/, '') : 'None', detail: next ? `${next.label} · ${next.caseKey}` : 'No clock is running', tone: next ? (next.overdue ? 'danger' : 'warning') : 'neutral' },
+      { key: 'assess', label: 'To assess', value: count('needs_assessment'), detail: count('needs_assessment') === 1 ? 'case' : 'cases', tone: count('needs_assessment') ? 'info' : 'neutral' },
+      { key: 'report', label: 'Reporting', value: count('reporting'), detail: count('reporting') === 1 ? 'case' : 'cases', tone: count('reporting') ? 'warning' : 'neutral' },
+      { key: 'fw', label: 'Firmware exposed', value: `${hit.length} of ${shipped.length}`, detail: 'shipped versions', tone: hit.length ? 'danger' : 'success' },
+    ]} />
+  );
+}
+
+function Deadlines({ data }) {
   const { due, waiting } = data.deadlines;
-  if (!due.length && !waiting.length) {
-    return <Text>No notification clock is running. Clocks start only when someone records awareness on a case.</Text>;
-  }
+  const lanes = data.timeline || [];
   return (
     <Stack space="space.150">
+      {lanes.length ? <Timeline lanes={lanes} timeZone={data.timeZone} now={data.now} showCase onOpen={(e) => router.navigate(`/browse/${e.caseKey}`)} /> : null}
       {due.length ? (
         <DynamicTable
           head={{ cells: [{ key: 'left', content: 'Time left' }, { key: 'stage', content: 'Stage' }, { key: 'product', content: 'Product' }, { key: 'case', content: 'Case' }, { key: 'due', content: 'Due' }] }}
@@ -31,23 +53,17 @@ function DueNext({ data }) {
               { key: 'left', content: <Lozenge appearance={d.overdue ? 'removed' : 'inprogress'} isBold={d.overdue}>{d.left}</Lozenge> },
               { key: 'stage', content: <Tooltip content={d.rule}><Text>{d.label}</Text></Tooltip> },
               { key: 'product', content: d.product },
-              { key: 'case', content: <Link href={`/browse/${d.caseKey}`}>{`${d.caseKey} · ${d.cveId}`}</Link> },
+              { key: 'case', content: <Link href={`/browse/${d.caseKey}`}>{d.caseKey}</Link> },
               { key: 'due', content: d.dueText },
             ],
           }))}
         />
       ) : null}
-      {waiting.length ? (
-        <Stack space="space.050">
-          <Text><Strong>Waiting</Strong></Text>
-          {waiting.map((w) => (
-            <Text key={`${w.caseKey}-${w.product}-${w.stage}`}>
-              <Link href={`/browse/${w.caseKey}`}>{w.caseKey}</Link>{` ${w.label} for ${w.product}: waiting for ${w.waitingFor}`}
-            </Text>
-          ))}
-        </Stack>
-      ) : null}
-      <Muted>Deadlines are calculated from the awareness time recorded on each case. You remain responsible for deciding and submitting on the ENISA Single Reporting Platform.</Muted>
+      {waiting.map((w) => (
+        <Text key={`${w.caseKey}-${w.product}-${w.stage}`}>
+          <Link href={`/browse/${w.caseKey}`}>{w.caseKey}</Link>{` ${w.label} for ${w.product}: waiting for ${w.waitingFor}`}
+        </Text>
+      ))}
     </Stack>
   );
 }
@@ -55,49 +71,44 @@ function DueNext({ data }) {
 function Cases({ data }) {
   return (
     <DynamicTable
-      head={{ cells: [{ key: 'case', content: 'Case' }, { key: 'state', content: 'Status' }, { key: 'affected', content: 'Shipped firmware affected' }, { key: 'listed', content: 'On the exploited list since' }] }}
+      head={{ cells: [{ key: 'case', content: 'Case', width: 46 }, { key: 'state', content: 'Status', width: 18 }, { key: 'next', content: 'Next deadline', width: 20 }, { key: 'listed', content: 'Exploited since', width: 16 }] }}
       rows={data.cases.map((c) => ({
         key: c.key,
         cells: [
           { key: 'case', content: <Stack space="space.025"><Link href={`/browse/${c.key}`}>{c.key}</Link><Text size="small">{c.title}</Text></Stack> },
-          { key: 'state', content: <Stack space="space.050" alignInline="start"><StateLozenge state={c.state} />{c.nextDeadline ? <Muted>{`${c.nextDeadline.label}: ${c.nextDeadline.left}`}</Muted> : null}</Stack> },
-          { key: 'affected', content: c.affected.length ? c.affected.join(', ') : '—' },
-          { key: 'listed', content: c.dateAdded ? `${fmtDay(c.dateAdded)} (${c.listedBy.join(', ')})` : '—' },
+          { key: 'state', content: <StateLozenge state={c.state} /> },
+          { key: 'next', content: c.nextDeadline ? <Tooltip content={c.nextDeadline.dueText}><Text>{c.nextDeadline.left}</Text></Tooltip> : '—' },
+          { key: 'listed', content: c.dateAdded ? <Tooltip content={c.listedBy.join(', ')}><Text>{fmtDay(c.dateAdded)}</Text></Tooltip> : '—' },
         ],
       }))}
-      emptyView={<EmptyState header="No exposure cases" description="No exploited vulnerability touches the firmware you ship since the start date. The check runs every night." />}
+      emptyView={<EmptyState header="No open cases" description="A case opens here when an exploited vulnerability touches firmware you ship." />}
     />
   );
 }
 
-function Firmware({ data }) {
+/** Firmware versions against open cases; each coloured cell is how the version stands on that case. */
+function Matrix({ data }) {
+  const open = data.cases.filter((c) => c.state !== 'closed');
+  const cols = open.slice(0, MATRIX_CASES);
   return (
-    <DynamicTable
-      head={{ cells: [{ key: 'fw', content: 'Firmware' }, { key: 'status', content: 'Status' }, { key: 'cases', content: 'Open cases' }] }}
-      rows={data.firmware.map((f) => ({
-        key: f.key,
-        cells: [
-          { key: 'fw', content: <Stack space="space.025"><Text><Strong>{`${f.product} ${f.version}`}</Strong></Text><Muted>{`${f.kernel ? `Linux ${f.kernel}` : ''}${f.markets.length ? ` · ${f.markets.length} EU markets` : ''}`}</Muted></Stack> },
-          { key: 'status', content: <FirmwareLozenge status={f.status} /> },
-          {
-            key: 'cases',
-            content: f.cases.length ? (
-              <Inline space="space.100" shouldWrap>
-                {f.cases.map((c) => {
-                  const s = STANDING[c.standing] || STANDING.unknown;
-                  return (
-                    <Inline key={c.caseKey} space="space.050" alignBlock="center">
-                      <Link href={`/browse/${c.caseKey}`}>{c.caseKey}</Link>
-                      <Lozenge appearance={s.appearance}>{s.label}</Lozenge>
-                    </Inline>
-                  );
-                })}
-              </Inline>
-            ) : <Lozenge appearance="success">No open case</Lozenge>,
-          },
-        ],
-      }))}
-    />
+    <Stack space="space.100">
+      <DynamicTable
+        head={{ cells: [{ key: 'fw', content: 'Firmware', width: 28 }, ...cols.map((c) => ({ key: c.key, content: c.key, width: 72 / Math.max(1, cols.length) }))] }}
+        rows={data.firmware.map((f) => ({
+          key: f.key,
+          cells: [
+            { key: 'fw', content: <Stack space="space.025" alignInline="start"><Text><Strong>{`${f.product} ${f.version}`}</Strong></Text>{f.status === 'on_market' ? <Muted>{f.kernel ? `Linux ${f.kernel}` : ''}</Muted> : <FirmwareLozenge status={f.status} />}</Stack> },
+            ...cols.map((c) => {
+              const hit = f.cases.find((x) => x.caseKey === c.key);
+              const s = hit && (STANDING[hit.standing] || STANDING.unknown);
+              return { key: c.key, content: s ? <Box xcss={xcss({ paddingBlock: 'space.075', paddingInline: 'space.100', borderRadius: 'radius.medium', backgroundColor: s.background })}><Text size="small">{s.label}</Text></Box> : <Muted>—</Muted> };
+            }),
+          ],
+        }))}
+        emptyView={<EmptyState header="No firmware yet" description="Add your products in Jira settings › Marketplace apps › Early Warning." />}
+      />
+      {open.length > cols.length ? <Muted>{`${plural(open.length - cols.length, 'more case')} in the table above.`}</Muted> : null}
+    </Stack>
   );
 }
 
@@ -106,6 +117,7 @@ const App = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [job, setJob] = useState(null);
+  const tour = useTour('overview', TOUR);
   const load = useCallback(async () => {
     try {
       setData(await call('overview'));
@@ -129,12 +141,12 @@ const App = () => {
 
   if (error) return <ErrorBox error={error} title="CRA overview could not load" />;
   if (!data) return <Loading />;
-  if (!data.setupDone) return <SectionMessage appearance="information" title="CRA Desk is not set up yet"><Text>A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.</Text></SectionMessage>;
+  if (!data.setupDone) return <SectionMessage appearance="information" title="Early Warning is not set up yet"><Text>A Jira admin can set it up in Jira settings › Marketplace apps › Early Warning.</Text></SectionMessage>;
   const here = context && context.extension && context.extension.project && context.extension.project.key;
   if (here && data.projects.service && here !== data.projects.service) {
     return (
       <SectionMessage appearance="information" title="CRA overview belongs to another project">
-        <Text>CRA Desk keeps its exposure cases in <Link href={`/jira/servicedesk/projects/${data.projects.service}/queues`}>{data.projects.service}</Link>. Open CRA overview there.</Text>
+        <Text>Early Warning keeps its exposure cases in <Link href={`/jira/servicedesk/projects/${data.projects.service}/queues`}>{data.projects.service}</Link>. Open CRA overview there.</Text>
       </SectionMessage>
     );
   }
@@ -143,20 +155,19 @@ const App = () => {
   return (
     <Stack space="space.300">
       <Inline spread="space-between" alignBlock="center">
-        <Inline space="space.100" alignBlock="center" shouldWrap>
-          {data.counts.map((c) => <StateLozenge key={c.state} state={c.state} label={`${c.n} ${c.label.toLowerCase()}`} />)}
+        <Muted>{last ? `Last check ${ago(last.at)} · ${last.exploited.toLocaleString('en')} exploited CVEs read, ${last.candidates} added since ${fmtDay(last.since)}` : 'The first check runs tonight.'}</Muted>
+        <Inline space="space.100" alignBlock="center">
+          {tour.button}
+          <LoadingButton isLoading={running} onClick={checkNow}>Check now</LoadingButton>
         </Inline>
-        <LoadingButton isLoading={running} onClick={checkNow}>Check now</LoadingButton>
       </Inline>
-      <JobProgress job={job} timeZone={data.timeZone} />
-      <Section title="Due next"><DueNext data={data} /></Section>
-      <Section title="Exposure cases"><Cases data={data} /></Section>
-      <Section title="Firmware you ship and build"><Firmware data={data} /></Section>
-      <Muted>
-        {last
-          ? `Last check ${ago(last.at)} (${fmt(last.at, data.timeZone)}): ${last.exploited.toLocaleString('en')} exploited CVEs read, ${plural(last.candidates, 'CVE')} added since ${fmtDay(last.since)}. Exploited-vulnerability data as of ${fmtDay(data.index.builtAt)}.`
-          : 'No check has run yet.'}
-      </Muted>
+      {tour.card}
+      <JobProgress job={job} />
+      <Headline data={data} />
+      {data.deadlines.due.length || data.deadlines.waiting.length ? <Section title="Deadlines"><Deadlines data={data} /></Section> : null}
+      <Section title="Cases"><Cases data={data} /></Section>
+      <Section title="Exposure by firmware"><Matrix data={data} /></Section>
+      <Muted>Deadlines follow the awareness time recorded on each case. Not legal advice.</Muted>
     </Stack>
   );
 };

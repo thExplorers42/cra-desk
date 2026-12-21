@@ -32,6 +32,7 @@ export const DynamicTable = ({ head, rows = [], emptyView, caption, ...props }) 
 
 export const xcss = (style) => style;
 export const useProductContext = () => forge().productContext;
+export const useTheme = () => ({ colorMode: 'light' });
 export const useConfig = () => forge().config;
 const ForgeReconciler = { render: (element) => { forge().rendered = element; } };
 export default ForgeReconciler;

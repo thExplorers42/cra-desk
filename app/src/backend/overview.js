@@ -5,6 +5,7 @@ import { startJob } from './jobs.js';
 import { caseView, computeState, decisionOf, STATE_TEXT } from '../engine/casework.js';
 import { FIRMWARE_STATUS } from '../engine/triage.js';
 import { EU_NAMES } from '../engine/eu.js';
+import { lanesOf } from '../engine/progress.js';
 
 const STATE_ORDER = ['reporting', 'needs_assessment', 'affected', 'fix_planned', 'not_affected', 'closed'];
 
@@ -33,6 +34,16 @@ export function deadlinesOf(cases, { organisation = {}, now = new Date() } = {})
   }
   due.sort((a, b) => a.dueAt.localeCompare(b.dueAt));
   return { due, waiting };
+}
+
+/** The deadline timeline: one lane per open notification, the most urgent first. */
+export function timelineOf(cases, { organisation = {}, now = new Date() } = {}) {
+  const next = (l) => l.marks.filter((m) => m.state !== 'done' && m.at).map((m) => m.at).sort()[0] || '9';
+  return cases
+    .filter((c) => !c.doc.closedAt)
+    .flatMap((c) => lanesOf(c.key, caseView(c.doc, { organisation, now, includeDrafts: false }).notifications))
+    .filter((l) => l.marks.some((m) => m.state !== 'done'))
+    .sort((a, b) => next(a).localeCompare(next(b)));
 }
 
 export function caseSummaries(cases, { organisation = {}, now = new Date() } = {}) {
@@ -101,6 +112,7 @@ export async function getOverview() {
     timeZone: organisation.timeZone,
     projects: { service: cfg.projects.service.key, firmware: cfg.projects.firmware && cfg.projects.firmware.key },
     deadlines: deadlinesOf(cases, { organisation, now }),
+    timeline: timelineOf(cases, { organisation, now }),
     cases: summaries,
     counts: Object.entries(counts).map(([state, n]) => ({ state, label: STATE_TEXT[state], n })),
     firmware: exposureMatrix(firmware, cases),
@@ -111,7 +123,7 @@ export async function getOverview() {
 
 export async function checkNow({ accountId }) {
   const cfg = await getConfig();
-  if (!cfg.setupDone) return { error: 'CRA Desk is not set up yet.' };
+  if (!cfg.setupDone) return { error: 'Early Warning is not set up yet.' };
   return { jobId: await startJob('check', { trigger: 'Check now (CRA overview)' }, accountId || null) };
 }
 

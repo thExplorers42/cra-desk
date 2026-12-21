@@ -4,7 +4,7 @@
  * OpenWrt release image SBOM (source: OpenWrt Project, downloads.openwrt.org).
  */
 export const DEMO_MANUFACTURER = {
-  name: 'Nordhafen Networks GmbH (fictional demo maker)',
+  name: 'Nordhafen Networks GmbH',
   mainEstablishment: 'DE',
   timeZone: 'Europe/Berlin',
 };
@@ -13,21 +13,21 @@ export const DEMO_PRODUCTS = [
   {
     key: 'edge-gateway',
     name: 'Edge Gateway',
-    description: 'Industrial edge gateway (demo product, fictional maker)',
+    description: 'Industrial edge gateway',
     productType: 'Default',
     hardware: 'Raspberry Pi 4 class board (OpenWrt target bcm27xx/bcm2711)',
   },
   {
     key: 'branch-router',
     name: 'Branch Router',
-    description: 'Small-office branch router (demo product, fictional maker)',
+    description: 'Small-office branch router',
     productType: 'Important',
     hardware: 'MT7621 router board (OpenWrt target ramips/mt7621)',
   },
   {
     key: 'wifi6-ap',
     name: 'Wi-Fi 6 Access Point',
-    description: 'Ceiling-mount Wi-Fi 6 access point (demo product, fictional maker)',
+    description: 'Ceiling-mount Wi-Fi 6 access point',
     productType: 'Default',
     hardware: 'MediaTek Filogic board (OpenWrt target mediatek/filogic)',
   },

@@ -5,7 +5,7 @@ import { toEuCode } from '../src/engine/eu.js';
 
 const ctx = {
   type: 'aev',
-  manufacturer: { name: 'Nordhafen Networks GmbH (fictional demo maker)', mainEstablishment: 'DE' },
+  manufacturer: { name: 'Nordhafen Networks GmbH', mainEstablishment: 'DE' },
   timeZone: 'Europe/Berlin',
   cve: {
     id: 'CVE-2026-52910',

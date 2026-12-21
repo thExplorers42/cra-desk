@@ -295,3 +295,9 @@ Each entry: date, decision, why, alternatives rejected.
 - **What:** `CRA_HARNESS_KEY` set in production (encrypted, from `.secrets/harness.key`) and production deployed as 2.5.0; a production web trigger URL created for the demo site's installation only. `scripts/forge-install.sh`, `scripts/demo-reset.sh` and the harness scripts use the environment in `.secrets/forge-env` (now `production`), or `CRA_FORGE_ENV`.
 - **Risk and limit:** a variable covers every installation of its environment. The harness still needs a URL, which only the developer can create with the Forge CLI, and the secret key, so no one else can reach it. It is still more than production should carry, so it is removed once the film is final: BLOCKERS.md 5 (unset, redeploy, check for 404).
 - **Rejected:** a code change that limits the harness to one site, the day before the deadline, with a film recording on the same build.
+
+### 2026-12-21: UI upgrade, and the app renamed to Early Warning
+- **Why:** the user wanted screens that read in one glance and look like an established Marketplace app, and chose the new name.
+- **What:** tiles, a progress tracker, a deadline timeline, an exposure map, two charts and a first-run tour (UI-UPGRADE.md). Demo wording is gone from the seeded data; its provenance stays in the README. The new name is in the manifest, the screens, the Rovo agent, the MCP server, the Assets schema, the docs and the developer console (`scripts/rename-app.mjs`). Module keys, scopes, the app ID, the repository and the project keys are unchanged, so no reinstall was needed.
+- **Name against the legal term:** "early warning" is also the first Article 14 stage. The app is always written "Early Warning"; the stage is "Early warning" with its deadline or status next to it.
+- **Older records** (proof, reviews, earlier decisions) keep the name CRA Desk.

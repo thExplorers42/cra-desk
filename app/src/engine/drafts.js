@@ -129,7 +129,7 @@ export function draftValues(ctx) {
     summary.push(fix.availableAt ? `Corrective firmware ${fix.firmwareVersion} is available since ${formatDateTime(fix.availableAt, ctx.timeZone)}.` : `Corrective firmware ${fix.firmwareVersion} is in preparation${fix.componentVersion ? ` (${cve.componentLabel} ${fix.componentVersion})` : ''}.`);
   }
   set('3', summary.join(' '), 'Case, Assets and the exploited-list entry');
-  set('4', ctx.manufacturer ? ctx.manufacturer.name : '', 'CRA Desk settings');
+  set('4', ctx.manufacturer ? ctx.manufacturer.name : '', 'Early Warning settings');
   set('5', states.map((s) => EU_NAMES[s] || s).join(', '), `${assets} (EU markets)`);
   set('6', productName, assets);
   set('7', versionText, assets);
@@ -212,7 +212,7 @@ export function draftStage(stage, ctx) {
       multiline: Boolean(f.multiline),
       note: f.note || null,
       value,
-      source: o ? (o.origin === 'agent' ? 'Drafted by the CRA Desk analyst agent; check it' : 'Edited') : draft.source,
+      source: o ? (o.origin === 'agent' ? 'Drafted by the Early Warning analyst agent; check it' : 'Edited') : draft.source,
       editedBy: o ? o.by || null : null,
       origin: o ? o.origin || 'person' : 'app',
       appDraft: o ? draft.value : null,

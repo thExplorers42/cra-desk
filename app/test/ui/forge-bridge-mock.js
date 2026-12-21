@@ -3,6 +3,7 @@ const forge = () => globalThis.__forge || (globalThis.__forge = {});
 
 export const invoke = async (name, payload) => forge().invoke(name, payload);
 export const events = {
+  emit: async (name, payload) => { (forge().emitted || (forge().emitted = {}))[name] = payload; },
   on: (name, fn) => {
     (forge().listeners || (forge().listeners = [])).push([name, fn]);
     return Promise.resolve({ unsubscribe() {} });
