@@ -66,7 +66,7 @@ The source is [architecture.svg](architecture.svg) (hand-drawn, editable).
 
 ## How it was verified
 
-- `npm test`: 76 tests. They cover the engine on real records, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case with a running clock, 33 on a new case) and the admin page (6) from fixtures captured from the real backend.
+- `npm test`: 78 tests. They cover the engine on real records, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
 - `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install (21 Dec 2026).
 - `scripts/demo-reset.sh`: clear the app's storage, delete, setup and demo load, about 2 minutes, keeping the installation (and so the admin's MCP tools setting). `--reinstall` uninstalls and reinstalls instead, about 5 minutes. On a fresh install the check went from reading the lists to five open cases in 8 s.
 - `forge lint`: no issues. `forge logs` shows each action and trigger as `action <name>: ok (<ms>)`.

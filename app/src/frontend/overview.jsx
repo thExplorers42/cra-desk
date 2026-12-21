@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import ForgeReconcilerModule, {
   DynamicTable, EmptyState, Inline, Link, LoadingButton, Lozenge, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext,
 } from '@forge/react';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, waitForJob, fmt, fmtDay, ago, plural, lowerFirst } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, waitForJob, fmt, fmtDay, ago, plural } from './common.jsx';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -42,7 +42,7 @@ function DueNext({ data }) {
           <Text><Strong>Waiting</Strong></Text>
           {waiting.map((w) => (
             <Text key={`${w.caseKey}-${w.product}-${w.stage}`}>
-              <Link href={`/browse/${w.caseKey}`}>{w.caseKey}</Link>{` ${w.label} for ${w.product}: waiting for ${lowerFirst(w.waitingFor)}`}
+              <Link href={`/browse/${w.caseKey}`}>{w.caseKey}</Link>{` ${w.label} for ${w.product}: waiting for ${w.waitingFor}`}
             </Text>
           ))}
         </Stack>

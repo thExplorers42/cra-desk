@@ -155,6 +155,7 @@ export function addCalendarMonths(value, months, timeZone = 'UTC') {
  * @param {{now?: Date|string, timeZone?: string}} [opts]
  * @returns {Array<{key,label,rule,dueAt,waitingFor,submission,state,beforeAwareness?}>}
  *   state: submitted | covered | waiting | open | overdue
+ *   waitingFor: what a stage without a deadline waits for, as a phrase that follows "waiting for"
  */
 export function computeStages(n, { now = new Date(), timeZone = 'UTC' } = {}) {
   const type = n && STAGES[n.type] ? n.type : null;
@@ -175,12 +176,12 @@ export function computeStages(n, { now = new Date(), timeZone = 'UTC' } = {}) {
       due.final = addCalendarDays(fix, 14, zone);
       beforeAwareness = fix.getTime() < awareness.getTime();
     } else {
-      waiting.final = 'A corrective or mitigating measure to become available. Record it when it is.';
+      waiting.final = 'a corrective or mitigating measure to become available';
     }
   } else {
     const basis = submissionTime(subs.notification) || (subs.notification && subs.notification.kind === 'covered' ? submissionTime(subs.ew) : null);
     if (basis) due.final = addCalendarMonths(basis, 1, zone);
-    else waiting.final = 'The incident notification to be submitted. Record the submission when it is.';
+    else waiting.final = 'the incident notification to be submitted';
   }
 
   return STAGES[type].map((s) => {

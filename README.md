@@ -67,7 +67,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 76 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 78 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.
@@ -79,10 +79,10 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `forge webtrigger create -f test-harness ...` gives the URL; keep it in `.secrets/url-test-harness`. `.secrets/` is git-ignored.
 - `scripts/harness.sh <op> '<json>'` calls one operation (status, panel, action, overview, reminders, queue-ping …).
 - `scripts/job.sh <setup|demo|check|refresh-index>` starts a job and waits for it.
-- `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install).
+- `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install). `--stop-after N` leaves the site as it is after step N.
 - `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
-- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files.
+- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files. `--assess CRA-5` captures a new case, and `--waiting CRA-5` a case whose final report waits for the fix (after `golden-journey.sh --stop-after 7`).
 
 ### Looking at the screens without a browser (optional)
 

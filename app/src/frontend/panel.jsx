@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, User,
 } from '@forge/react';
 import { events } from '@forge/bridge';
-import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural, lowerFirst } from './common.jsx';
+import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
 
@@ -27,6 +27,11 @@ const STAGE_STATE = {
   open: { label: 'Due', appearance: 'inprogress' },
   overdue: { label: 'Overdue', appearance: 'removed' },
   waiting: { label: 'Waiting', appearance: 'default' },
+};
+// What starts a waiting stage's clock, by notification type (the Record button beside it records the stage's own submission).
+const WAITING_NEXT = {
+  aev: 'Record it on the Fix tab, or release the fixed version in Jira.',
+  si: 'Record its submission above.',
 };
 const REQUIREMENT = { Mandatory: 'removed', Required: 'moved', 'Required if available': 'default', Optional: 'default' };
 
@@ -315,7 +320,7 @@ function AwarenessModal({ data, onClose, act }) {
       {preview ? (
         <SectionMessage appearance="warning" title="The clocks will run from this time">
           <Stack space="space.050">
-            {preview.map((s) => <Text key={s.key}>{`${s.label}: ${s.dueAt ? `due ${fmt(s.dueAt, c.timeZone)}` : `waiting for ${lowerFirst(s.waitingFor)}`}`}</Text>)}
+            {preview.map((s) => <Text key={s.key}>{`${s.label}: ${s.dueAt ? `due ${fmt(s.dueAt, c.timeZone)}` : `waiting for ${s.waitingFor}`}`}</Text>)}
           </Stack>
         </SectionMessage>
       ) : null}
@@ -445,7 +450,7 @@ function NotificationCard({ data, n, open }) {
                 ) : s.dueAt ? (
                   <Text size="small">{`Due ${s.dueText} · ${s.left ? s.left.text : ''}`}</Text>
                 ) : (
-                  <Text size="small">{`Waiting for: ${String(s.waitingFor || '').replace(/\.$/, '')}`}</Text>
+                  <Text size="small">{`Waiting for ${s.waitingFor}. ${WAITING_NEXT[n.type] || ''}`.trim()}</Text>
                 )}
                 <Muted>{s.rule}</Muted>
               </Stack>

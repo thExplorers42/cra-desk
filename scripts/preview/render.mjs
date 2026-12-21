@@ -71,12 +71,16 @@ shot('panel-case-field-edit', 'panel', () => panelInvoke(fixture('panel-case')),
 shot('panel-case-record', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Record$/ }]);
 shot('panel-case-awareness', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 2 }, { click: /^Record awareness/ }]);
 shot('panel-case-plan-fix', 'panel', () => panelInvoke(fixture('panel-case')), [{ tab: 1 }, { click: /^Plan fix/ }]);
+if (has('panel-waiting')) {
+  CASE_TABS.forEach((t, i) => shot(`panel-waiting-${t}`, 'panel', () => panelInvoke(fixture('panel-waiting')), [{ tab: i }]));
+}
 shot('panel-report', 'panel', () => panelInvoke(fixture('panel-report')));
 shot('panel-closed', 'panel', () => panelInvoke(fixture('panel-closed')));
 shot('panel-none', 'panel', () => panelInvoke({ mode: 'none', message: 'CRA Desk has nothing on this work item.' }));
 ['overview', 'product-line', 'organisation', 'release-gate', 'data'].forEach((t, i) => shot(`admin-${t}`, 'admin', () => adminInvoke(fixture('admin-status')), [{ tab: i }]));
 shot('admin-add-firmware', 'admin', () => adminInvoke(fixture('admin-status')), [{ tab: 1 }, { click: /^Add firmware/ }]);
 shot('overview-cra', 'overview', () => overviewInvoke(fixture('overview')), [], { extension: { project: { key: 'CRA' } } });
+if (has('overview-waiting')) shot('overview-waiting', 'overview', () => overviewInvoke(fixture('overview-waiting')), [], { extension: { project: { key: 'CRA' } } });
 
 /* ------------------------------------------------------------- render -- */
 

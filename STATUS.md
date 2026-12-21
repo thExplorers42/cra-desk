@@ -2,9 +2,9 @@
 
 **Phase:** done (DONE.md). The human steps are listed there and in BLOCKERS.md. Phases 5 to 8 are done and verified on the demo site. Since then: a UI pass with a local Atlaskit preview (fixes listed in DECISIONS.md) and a faster demo reset that keeps the MCP setting.
 
-**Verified on the demo site (development environment, app version 5.19.0):**
+**Verified on the demo site (development environment, app version 5.20.0):**
 - **Fresh install** (`scripts/demo-reset.sh --reinstall`, 21 Dec 04:13–04:18 UTC): uninstall, delete CRA/CRA2/CRAD after an ownership check, reinstall, setup, demo load. 3 products, 7 firmware versions, 1,896 exploited CVEs read, 178 since 2026-09-11, 5 cases opened. The check took 8 s from reading the lists to the fifth case.
-- **Golden journey** (`scripts/golden-journey.sh`): all 10 steps PASS with no errors or warnings in `forge logs`, three times today: 04:05 on the fresh install (46 s), 04:53 on 5.15.0, and 05:12 on 5.19.0 after the keep-install reset (52 s). The steps:
+- **Golden journey** (`scripts/golden-journey.sh`): all 10 steps PASS with no errors or warnings in `forge logs`, four times today: 04:05 on the fresh install (46 s), 04:53 on 5.15.0, 05:12 on 5.19.0 after the keep-install reset (52 s), and 05:31 on the final code, 5.20.0 (50 s). `--stop-after N` stops after a step, to look at a state in between. The steps:
   1. The case for CVE-2026-52910 is open: 4 of 6 shipped versions affected.
   2. A demo customer's report is suggested as evidence.
   3. The evidence is linked and the decisions recorded.
@@ -15,17 +15,17 @@
   8. The release gate passes Branch Router 3.1, and the Jira release starts the final-report clock (14 days).
   9. A reminder is sent; the overview and list-deadlines show the 2 open stages.
   10. A not-affected case is confirmed and closed (Done / Done).
-- **Demo reset that keeps the installation** (`scripts/demo-reset.sh`, 05:10 and 05:14 UTC): clears the app's storage through the harness instead of uninstalling, so an admin's MCP tools setting stays. Same 5 cases as the fresh install, in 75–95 s.
-- **Tests:** 76 pass (`cd app && npm test`): engine, drafts, ADF, fix plan, and the UI render smoke test (70 + 33 + 6 buttons clicked).
-- **Lint:** `forge lint` reports no issues (05:18 UTC).
-- **Production:** 2.1.0 deployed at 05:20 UTC with the same code; not installed anywhere. Sharing the install link is a human step.
+- **Demo reset that keeps the installation** (`scripts/demo-reset.sh`, five runs from 05:10 to 05:33 UTC): clears the app's storage through the harness instead of uninstalling, so an admin's MCP tools setting stays. Same 5 cases as the fresh install, in 75–95 s.
+- **Tests:** 78 pass (`cd app && npm test`): engine, drafts, ADF, fix plan, and the UI render smoke test (70 + 70 + 33 + 6 buttons clicked, including a case whose final report waits for the fix).
+- **Lint:** `forge lint` reports no issues (05:34 UTC).
+- **Production:** 2.2.0 deployed at 05:31 UTC with the same code; not installed anywhere. Sharing the install link is a human step.
 
-**Current demo site state (keep for the film):** fresh after `scripts/demo-reset.sh` at 05:15 UTC.
+**Current demo site state (keep for the film):** fresh after `scripts/demo-reset.sh` at 05:33 UTC.
 - CRA-1 to CRA-5 are open and need assessment. No clock is running, CRA2 has no tasks, and there is no customer report yet; the film raises it live.
 - The MCP tools are off until an admin enables them (BLOCKERS.md 1). Resets no longer turn them off.
 
 **UI check:**
-- Local: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` draws all 25 screens and dialogs with the real Atlaskit components from real resolver output (`app/test/fixtures/ui/`, recaptured 04:56 UTC). All were looked over; the fixes are in DECISIONS.md.
+- Local: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` draws all 31 screens and dialogs with the real Atlaskit components from real resolver output (`app/test/fixtures/ui/`, captured 04:56 UTC after a journey, and at 05:26 UTC while the final report waited for the fix). All were looked over; the fixes are in DECISIONS.md.
 - Live: `node scripts/preview/site-shots.mjs` is ready for when the agent browser is signed in to the demo site (HUMAN-TODO 1). It works on a copy of the browser's session, so the agent browser can stay open. Today it reports plainly that the browser is not signed in to the demo site.
 
 **Submission kit (`submission/`):**
@@ -43,12 +43,12 @@
 - `scripts/job.sh <type>`: starts a job and waits for it.
 - `scripts/golden-journey.sh`: the end-to-end check. It changes the demo state, so run `scripts/demo-reset.sh` after it.
 - `scripts/demo-reset.sh [--reinstall]`: back to the fresh demo state.
-- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` (after a journey) and `--assess CRA-5` (on a fresh state): recapture the UI fixtures.
+- `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` (after a journey), `--assess CRA-5` (on a fresh state) and `--waiting CRA-5` (after `golden-journey.sh --stop-after 7`): recapture the UI fixtures.
 - `scripts/preview/`: the local Atlaskit preview and the live screenshot script (dev only).
 - Keys and URLs are in `.secrets/` (git-ignored, never printed).
 
 **Buddy watch:**
-- MCL (shi) resumed itself at the 04:40 UTC reset and is running. No action was needed.
-- Next check about 05:25 UTC.
+- MCL (shi) resumed itself at the 04:40 UTC reset. Checked at 05:21 UTC: running, no action needed.
+- Next check about 06:05 UTC.
 
-_Last updated: 2026-12-21 05:20 UTC_
+_Last updated: 2026-12-21 05:34 UTC_

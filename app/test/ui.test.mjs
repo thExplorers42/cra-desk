@@ -202,6 +202,17 @@ test('admin page: a new site shows setup first', async () => {
   assert.ok(/set up/i.test(text), 'a new site is asked to set up');
 });
 
+test('case panel and overview: a final report that waits for the fix says so in one sentence, and where to record the fix', async (t) => {
+  const { text, seen } = await clickEverything('panel', panelInvoke(fixture('panel-waiting')));
+  t.diagnostic(`clicked ${seen.length}`);
+  assert.ok(text.includes('Waiting for a corrective or mitigating measure to become available. Record it on the Fix tab, or release the fixed version in Jira.'), 'the waiting final report says what it waits for and where to record it');
+  assert.ok(text.includes('Submitted') && text.includes('DEMO-EW-0001'), 'the early warning shows as submitted');
+  const ov = fixture('overview-waiting');
+  const invoke = async (name) => (name === 'overview' ? ov : { jobId: 'check-test' });
+  const o = textOf((await render('overview', invoke, { extension: { project: { key: 'CRA' } } })).r.toJSON());
+  assert.ok(o.includes('Final report for Branch Router: waiting for a corrective or mitigating measure to become available'), 'the overview lists the waiting final report as one sentence');
+});
+
 /* ---------------------------------------------------------- CRA overview -- */
 
 test('CRA overview: deadlines, cases and firmware in the service project', async () => {

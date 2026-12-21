@@ -87,9 +87,6 @@ export const CASE_STATE = {
   closed: { label: 'Closed', appearance: 'default' },
 };
 
-/** "A measure ..." → "a measure ...", for text that continues a sentence. */
-export const lowerFirst = (s) => { const t = String(s || ''); return t.charAt(0).toLowerCase() + t.slice(1); };
-
 export const StateLozenge = ({ state, label }) => {
   const s = CASE_STATE[state] || { label: state, appearance: 'default' };
   return <Lozenge appearance={s.appearance} isBold={state === 'reporting'}>{label || s.label}</Lozenge>;

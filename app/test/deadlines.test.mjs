@@ -21,6 +21,14 @@ test('AEV: 24 h and 72 h run from awareness; the final report waits for a fix', 
   assert.equal(s.ew.state, 'open');
 });
 
+test('a waiting stage names what it waits for as a phrase that reads after "waiting for"', () => {
+  const aev = byKey(computeStages({ type: 'aev', awarenessAt: '2026-12-21T09:00:00Z' }));
+  const si = byKey(computeStages({ type: 'si', awarenessAt: '2026-12-21T09:00:00Z' }));
+  assert.equal(`waiting for ${aev.final.waitingFor}`, 'waiting for a corrective or mitigating measure to become available');
+  assert.equal(`waiting for ${si.final.waitingFor}`, 'waiting for the incident notification to be submitted');
+  for (const s of [...Object.values(aev), ...Object.values(si)]) assert.equal(s.waitingFor === null, s.state !== 'waiting', `${s.key}: waitingFor only while waiting`);
+});
+
 test('AEV: awareness earlier than now (backdated) can already be overdue', () => {
   const s = byKey(computeStages({ type: 'aev', awarenessAt: '2026-12-19T08:00:00Z' }, { now: '2026-12-21T10:00:00Z' }));
   assert.equal(s.ew.state, 'overdue');

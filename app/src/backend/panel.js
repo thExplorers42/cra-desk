@@ -199,7 +199,7 @@ export const recordAwareness = friendly((ctx) => change(ctx, async (doc, cfg, is
   const view = caseView(doc, { organisation: organisationOf({ organisation: { timeZone: r.tz } }), includeDrafts: false });
   const lines = view.notifications.filter((n) => r.created.some((c) => c.id === n.id)).map((n) => [
     adf.strong(`${n.productName} (${n.versions.map((v) => v.version).join(', ')}): `),
-    n.stages.map((s) => `${s.label} ${s.dueAt ? `due ${s.dueText}` : `waiting for ${String(s.waitingFor || '').charAt(0).toLowerCase()}${String(s.waitingFor || '').slice(1).replace(/\.$/, '')}`}`).join('; '),
+    n.stages.map((s) => `${s.label} ${s.dueAt ? `due ${s.dueText}` : `waiting for ${s.waitingFor}`}`).join('; '),
   ]);
   return adf.doc(
     adf.p('Awareness of an ', NOTIFICATION_TYPES[r.created[0].type].label.toLowerCase(), ' recorded by ', who(ctx.accountId), ` (aware since ${formatDateTime(r.created[0].awarenessAt, r.tz)}).`),
