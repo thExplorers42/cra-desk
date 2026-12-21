@@ -32,10 +32,10 @@ export async function runReminders({ now = new Date() } = {}) {
       const left = describeTimeLeft(r.dueAt, now);
       const people = [org.primaryRep, r.thresholdHours <= 1 ? org.backupRep : null].filter(Boolean);
       const body = adf.doc(adf.p(
+        ...people.flatMap((id) => [adf.mention(id), ' ']),
         adf.strong(r.overdue ? 'Overdue: ' : 'Reminder: '),
         `the ${r.label.toLowerCase()} for ${n ? n.productName : 'this case'} ${r.overdue ? `was due ${formatDateTime(r.dueAt, tz)} (${left.text})` : `is due ${formatDateTime(r.dueAt, tz)} (${left.text})`}. `,
-        'Submit it on the ENISA Single Reporting Platform, then record it in the CRA case panel. ',
-        ...people.flatMap((id) => [adf.mention(id), ' ']),
+        'Submit it on the ENISA Single Reporting Platform, then record it in the CRA case panel.',
       ));
       await addComment(ref.key, body).catch((e) => console.warn(`reminder comment on ${ref.key}: ${e.message}`));
       addTrail(doc, null, `Reminder: ${r.label.toLowerCase()} for ${n ? n.productName : 'the case'} ${r.overdue ? 'overdue' : `due in ${left.text.replace(/ left$/, '')}`}${people.length ? '; representatives notified' : '; no representative is set on the admin page'}.`);

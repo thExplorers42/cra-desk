@@ -123,8 +123,8 @@ export function draftValues(ctx) {
   } else {
     summary.push(`Severe incident affecting ${productName} firmware ${versionText}.`);
   }
-  if (ctx.evidence) summary.push(`Basis: ${ctx.evidence}`);
-  if (cve.vulnerabilityName) summary.push(`${cve.vulnerabilityName}.`);
+  if (cve.vulnerabilityName) summary.push(`Listed as "${cve.vulnerabilityName}".`);
+  if (ctx.evidence) summary.push(`Basis: ${/[.!?]$/.test(ctx.evidence.trim()) ? ctx.evidence.trim() : `${ctx.evidence.trim()}.`}`);
   if (fix.firmwareVersion) {
     summary.push(fix.availableAt ? `Corrective firmware ${fix.firmwareVersion} is available since ${formatDateTime(fix.availableAt, ctx.timeZone)}.` : `Corrective firmware ${fix.firmwareVersion} is in preparation${fix.componentVersion ? ` (${cve.componentLabel} ${fix.componentVersion})` : ''}.`);
   }

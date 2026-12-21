@@ -7,7 +7,10 @@ import { ensureAssetsModel } from './assets.js';
 
 export class SetupError extends Error {}
 
+// A customer service desk fits a product maker's vulnerability intake best (customers and researchers
+// report problems with products); the IT and business desks are fallbacks on sites without it.
 const SERVICE_TEMPLATES = [
+  'com.atlassian.servicedesk:simplified-external-service-desk',
   'com.atlassian.servicedesk:simplified-general-service-desk-it',
   'com.atlassian.servicedesk:simplified-general-service-desk-business',
   'com.atlassian.servicedesk:simplified-it-service-management',
@@ -71,7 +74,7 @@ async function ensureProject({ known, key, name, typeKey, templates, leadAccount
       return jira('GET', route`/rest/api/3/project/${created.id}?expand=issueTypes`);
     } catch (e) {
       lastError = e;
-      if (e.status !== 400) throw e;
+      if (![400, 404, 409, 422].includes(e.status)) throw e; // try the next template
     }
   }
   throw new SetupError(`Could not create project ${key}: ${lastError ? lastError.message : 'no template worked'}`);
