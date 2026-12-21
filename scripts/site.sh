@@ -8,8 +8,11 @@ set -a; source "$ENV_FILE"; set +a
 METHOD="$1"; P="$2"; BODY="${3:-}"
 SITE="https://${FORGE_TEST_SITE#https://}"
 SITE="${SITE%/}"
+# Output is masked: the site host and email addresses never reach the terminal.
+HOST="${SITE#https://}"
+mask() { sed -E -e "s/${HOST//./\\.}/<site>/g" -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g'; }
 if [[ -n "$BODY" ]]; then
-  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$METHOD" -H 'Accept: application/json' -H 'Content-Type: application/json' --data "$BODY" "$SITE$P"
+  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$METHOD" -H 'Accept: application/json' -H 'Content-Type: application/json' -H 'X-ExperimentalApi: opt-in' --data "$BODY" "$SITE$P" | mask
 else
-  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$METHOD" -H 'Accept: application/json' "$SITE$P"
+  curl -sS -u "$FORGE_EMAIL:$FORGE_API_TOKEN" -X "$METHOD" -H 'Accept: application/json' -H 'X-ExperimentalApi: opt-in' "$SITE$P" | mask
 fi

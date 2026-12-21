@@ -1,0 +1,178 @@
+// One-click setup. Every step checks what already exists, so running setup again
+// continues where it stopped and never duplicates anything.
+import { getAppContext } from '@forge/api';
+import { jira, jiraOrNull, route, EXPERIMENTAL } from './jira.js';
+import { getConfig, saveConfig } from './store.js';
+import { ensureAssetsModel } from './assets.js';
+
+export class SetupError extends Error {}
+
+const SERVICE_TEMPLATES = [
+  'com.atlassian.servicedesk:simplified-general-service-desk-it',
+  'com.atlassian.servicedesk:simplified-general-service-desk-business',
+  'com.atlassian.servicedesk:simplified-it-service-management',
+];
+const SOFTWARE_TEMPLATES = ['com.pyxis.greenhopper.jira:gh-simplified-kanban-classic', 'com.pyxis.greenhopper.jira:gh-simplified-scrum-classic'];
+
+export const REQUEST_TYPE = {
+  name: 'Exposure case',
+  description: 'An exploited vulnerability that touches firmware you ship. Opened by CRA Desk.',
+  helpText: 'Internal: opened by CRA Desk. Not shown on the portal.',
+};
+
+const DEFAULTS = {
+  service: { key: 'CRA', name: 'CRA vulnerability desk' },
+  firmware: { key: 'CRA2', name: 'CRA firmware releases' },
+};
+
+function validKey(k) {
+  return /^[A-Z][A-Z0-9]{1,9}$/.test(k);
+}
+
+/** Find the two app-owned custom fields by their module keys. */
+export async function findAppFields() {
+  const { appAri } = getAppContext();
+  const appId = String(appAri).split('/').pop();
+  const fields = await jira('GET', route`/rest/api/3/field`);
+  const mine = (moduleKey) => fields.find((f) => f.schema && typeof f.schema.custom === 'string' && f.schema.custom.includes(appId) && f.schema.custom.endsWith(`/static/${moduleKey}`));
+  const status = mine('cra-status');
+  const deadline = mine('cra-next-deadline');
+  const requestType = fields.find((f) => f.schema && f.schema.custom === 'com.atlassian.servicedesk:vp-origin');
+  if (!requestType) throw new SetupError('Jira Service Management is needed on this site.');
+  return { status: status ? status.id : null, deadline: deadline ? deadline.id : null, requestType: requestType.id };
+}
+
+async function projectById(id) {
+  return id ? jiraOrNull('GET', route`/rest/api/3/project/${id}?expand=issueTypes`) : null;
+}
+
+async function ensureProject({ known, key, name, typeKey, templates, leadAccountId, description, role }) {
+  const existing = await projectById(known && known.id);
+  if (existing) return existing;
+  const byKey = await jiraOrNull('GET', route`/rest/api/3/project/${key}?expand=issueTypes`);
+  if (byKey) {
+    const marker = await jiraOrNull('GET', route`/rest/api/3/project/${byKey.id}/properties/cra-desk`);
+    if (marker && marker.value && marker.value.role === role) return byKey; // ours, from an earlier setup
+    throw new SetupError(`A project with key ${key} already exists and was not created by CRA Desk. Choose another key.`);
+  }
+  let lastError;
+  for (const template of templates) {
+    try {
+      const created = await jira('POST', route`/rest/api/3/project`, {
+        key,
+        name,
+        projectTypeKey: typeKey,
+        projectTemplateKey: template,
+        leadAccountId,
+        assigneeType: 'UNASSIGNED',
+        description,
+      });
+      await jira('PUT', route`/rest/api/3/project/${created.id}/properties/cra-desk`, { role, template, createdAt: new Date().toISOString() });
+      return jira('GET', route`/rest/api/3/project/${created.id}?expand=issueTypes`);
+    } catch (e) {
+      lastError = e;
+      if (e.status !== 400) throw e;
+    }
+  }
+  throw new SetupError(`Could not create project ${key}: ${lastError ? lastError.message : 'no template worked'}`);
+}
+
+async function findServiceDesk(projectId) {
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    let start = 0;
+    for (;;) {
+      const page = await jira('GET', route`/rest/servicedeskapi/servicedesk?start=${start}&limit=50`);
+      const sd = (page.values || []).find((s) => String(s.projectId) === String(projectId));
+      if (sd) return String(sd.id);
+      if (page.isLastPage !== false) break;
+      start += 50;
+    }
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+  throw new SetupError('The service project was created, but its service desk is not ready yet. Run setup again in a minute.');
+}
+
+function pickIssueType(project, names) {
+  const types = (project.issueTypes || []).filter((t) => !t.subtask);
+  for (const n of names) {
+    const t = types.find((x) => x.name.toLowerCase() === n.toLowerCase());
+    if (t) return t;
+  }
+  return types[0];
+}
+
+async function ensureRequestType(serviceDeskId, issueTypeId) {
+  const list = await jira('GET', route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/requesttype?limit=100`, undefined, { headers: EXPERIMENTAL });
+  const found = (list.values || []).find((r) => r.name === REQUEST_TYPE.name);
+  if (found) return String(found.id);
+  const created = await jira('POST', route`/rest/servicedeskapi/servicedesk/${serviceDeskId}/requesttype`, { issueTypeId: String(issueTypeId), ...REQUEST_TYPE }, { headers: EXPERIMENTAL });
+  return String(created.id);
+}
+
+async function linkTypeId() {
+  const r = await jira('GET', route`/rest/api/3/issueLinkType`);
+  const t = (r.issueLinkTypes || []).find((x) => x.name === 'Relates') || (r.issueLinkTypes || [])[0];
+  return t ? { id: t.id, name: t.name } : null;
+}
+
+/**
+ * Run setup. `report(step)` is called after each step so the admin page can show progress.
+ */
+export async function runSetup({ accountId, serviceKey, firmwareKey, report = async () => {} }) {
+  const cfg = await getConfig();
+  const sKey = String(serviceKey || (cfg.projects && cfg.projects.service && cfg.projects.service.key) || DEFAULTS.service.key).trim().toUpperCase();
+  const fKey = String(firmwareKey || (cfg.projects && cfg.projects.firmware && cfg.projects.firmware.key) || DEFAULTS.firmware.key).trim().toUpperCase();
+  if (!validKey(sKey) || !validKey(fKey)) throw new SetupError('Project keys must be 2 to 10 capital letters or digits and start with a letter.');
+  if (sKey === fKey) throw new SetupError('The service project and the firmware project need different keys.');
+
+  const fields = await findAppFields();
+  cfg.fields = fields;
+  const info = await jira('GET', route`/rest/api/3/serverInfo`);
+  cfg.siteUrl = String(info.baseUrl || '').replace(/\/$/, '') || null;
+  await report('Found the Request Type field and the CRA Desk fields');
+
+  const service = await ensureProject({
+    known: cfg.projects && cfg.projects.service,
+    key: sKey,
+    name: DEFAULTS.service.name,
+    typeKey: 'service_desk',
+    templates: SERVICE_TEMPLATES,
+    leadAccountId: accountId,
+    description: 'Exposure cases for exploited vulnerabilities in our firmware, customer and researcher reports, and CRA Article 14 notifications. Managed with CRA Desk.',
+    role: 'service',
+  });
+  const serviceDeskId = await findServiceDesk(service.id);
+  const caseIssueType = pickIssueType(service, ['Task', 'Submit a request or incident']);
+  cfg.projects = { ...(cfg.projects || {}), service: { id: String(service.id), key: service.key, name: service.name, serviceDeskId, caseIssueTypeId: String(caseIssueType.id) } };
+  await saveConfig(cfg);
+  await report(`Service project ${service.key} ready`);
+
+  cfg.requestTypeId = await ensureRequestType(serviceDeskId, caseIssueType.id);
+  await saveConfig(cfg);
+  await report(`Internal request type "${REQUEST_TYPE.name}" ready`);
+
+  const firmware = await ensureProject({
+    known: cfg.projects.firmware,
+    key: fKey,
+    name: DEFAULTS.firmware.name,
+    typeKey: 'software',
+    templates: SOFTWARE_TEMPLATES,
+    leadAccountId: accountId,
+    description: 'Firmware fix tasks and releases. A released version records that a corrective measure is available on the linked CRA Desk cases.',
+    role: 'firmware',
+  });
+  const taskType = pickIssueType(firmware, ['Task', 'Story']);
+  cfg.projects.firmware = { id: String(firmware.id), key: firmware.key, name: firmware.name, taskIssueTypeId: String(taskType.id) };
+  cfg.linkType = await linkTypeId();
+  await saveConfig(cfg);
+  await report(`Firmware project ${firmware.key} ready`);
+
+  cfg.assets = await ensureAssetsModel(cfg.assets || {});
+  cfg.setupDone = true;
+  cfg.setupAt = new Date().toISOString();
+  cfg.organisation = cfg.organisation || { timeZone: 'Europe/Berlin', primaryRep: accountId || null, backupRep: null, manufacturer: '', mainEstablishment: '' };
+  cfg.sync = cfg.sync || { since: '2026-09-11' };
+  await saveConfig(cfg);
+  await report(`Assets schema "${'CRA Desk products'}" (${cfg.assets.schemaKey}) ready`);
+  return cfg;
+}

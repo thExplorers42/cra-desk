@@ -80,6 +80,10 @@ function fromZoneParts(p, timeZone) {
   let t = guess - zoneOffset(new Date(guess), timeZone);
   // A second pass settles instants near a daylight-saving change.
   t = guess - zoneOffset(new Date(t), timeZone);
+  // When the clocks go back, a wall-clock time happens twice: take the earlier
+  // instant, so a deadline is never later than the legal one.
+  const earlier = zoneParts(new Date(t - HOUR), timeZone);
+  if (earlier.year === p.year && earlier.month === p.month && earlier.day === p.day && earlier.hour === p.hour && earlier.minute === p.minute) t -= HOUR;
   return new Date(t);
 }
 
@@ -94,6 +98,28 @@ export function isValidTimeZone(timeZone) {
   } catch (e) {
     return false;
   }
+}
+
+/**
+ * The instant at which the zone's wall clock shows `date` ("2026-12-21") and `time`
+ * ("09:30"). Returns null for input that is not a real date and time.
+ */
+export function wallClockToIso(date, time, timeZone = 'UTC') {
+  const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date || ''));
+  const tm = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(String(time || ''));
+  if (!dm || !tm || !isValidTimeZone(timeZone)) return null;
+  const p = { year: Number(dm[1]), month: Number(dm[2]), day: Number(dm[3]), hour: Number(tm[1]), minute: Number(tm[2]), second: Number(tm[3] || 0), ms: 0 };
+  if (p.month < 1 || p.month > 12 || p.day < 1 || p.day > daysInMonth(p.year, p.month) || p.hour > 23 || p.minute > 59 || p.second > 59) return null;
+  return fromZoneParts(p, timeZone).toISOString();
+}
+
+/** Date ("2026-12-21") and time ("09:30") of an instant on the zone's wall clock. */
+export function isoToWallClock(value, timeZone = 'UTC') {
+  const d = toDate(value);
+  if (!d || !isValidTimeZone(timeZone)) return null;
+  const p = zoneParts(d, timeZone);
+  const two = (n) => String(n).padStart(2, '0');
+  return { date: `${p.year}-${two(p.month)}-${two(p.day)}`, time: `${two(p.hour)}:${two(p.minute)}` };
 }
 
 /** Same wall-clock time `days` calendar days later, in the given zone. */

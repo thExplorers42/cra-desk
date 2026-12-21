@@ -1,34 +1,401 @@
+app:
+  id: ari:cloud:ecosystem::app/8b82e05d-d44b-4004-9b05-4ef5263cfb8c
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+  rovo:
+    tag: cradesk
+    description: Checks exploited CVEs against your firmware and tracks CRA Article 14 notifications.
+    keywords:
+      - CRA
+      - vulnerability
+      - firmware
+      - SBOM
+      - ENISA
+
 modules:
   jira:adminPage:
     - key: cra-desk-admin
-      resource: admin
-      resolver:
-        function: resolver
-      render: native
       title: CRA Desk
-  webtrigger:
-    - key: assets-spike
-      function: spike
-      urlFormat: v2
-      response:
-        type: dynamic
+      icon: resource:icons;cra-desk.svg
+      resource: admin-ui
+      render: native
+      resolver:
+        function: ui-resolver
+      useAsConfig: true
+      useAsGetStarted: true
+
+  jiraServiceManagement:queuePage:
+    - key: cra-overview
+      title: CRA overview
+      icon: resource:icons;cra-desk.svg
+      resource: overview-ui
+      render: native
+      resolver:
+        function: ui-resolver
+
+  jira:issuePanel:
+    - key: cra-case-panel
+      title: CRA case
+      icon: resource:icons;cra-desk.svg
+      resource: panel-ui
+      render: native
+      resolver:
+        function: ui-resolver
+      displayConditions:
+        entityPropertyExists:
+          entity: issue
+          propertyKey: cra-desk
+
+  jira:customField:
+    - key: cra-status
+      name: CRA status
+      description: Status of the CRA Desk exposure case. Set by CRA Desk.
+      type: string
+      readOnly: true
+    - key: cra-next-deadline
+      name: CRA next deadline
+      description: The next CRA Article 14 notification deadline on the case, calculated from the awareness time recorded on it. Set by CRA Desk.
+      type: datetime
+      readOnly: true
+
+  consumer:
+    - key: cra-jobs-consumer
+      queue: cra-jobs
+      function: job-consumer
+
+  scheduledTrigger:
+    - key: nightly-check
+      function: nightly
+      interval: day
+    - key: hourly-reminders
+      function: hourly
+      interval: hour
+
+  trigger:
+    - key: report-created
+      function: issue-created
+      events:
+        - avi:jira:created:issue
+      filter:
+        ignoreSelf: true
+        onError: IGNORE_AND_LOG
+    - key: fix-released
+      function: version-released
+      events:
+        - avi:jira:released:version
+
+  rovo:agent:
+    - key: cra-desk-analyst
+      name: CRA Desk analyst
+      description: Explains exposure cases, checks whether your firmware is affected by a CVE, and drafts CRA Article 14 notification text with sources.
+      icon: resource:icons;cra-desk.svg
+      prompt: resource:prompts;analyst-prompt.md
+      conversationStarters:
+        - Which CRA notification deadlines are due next?
+        - Is Edge Gateway 4.1 affected by CVE-2026-52910?
+        - Explain this exposure case
+        - Draft the narrative fields of the vulnerability notification
+      actions:
+        - check-exposure
+        - release-gate
+        - list-deadlines
+        - get-case
+        - find-cases
+        - draft-srp-fields
+        - save-field-draft
+        - record-decision
+      skills:
+        - cra-article-14-triage
+      followUpPrompt: Suggest up to three short follow-up questions about the case, its deadlines or the firmware it affects.
+
+  rovo:skill:
+    - key: cra-article-14-triage
+      source:
+        dir: skills/cra-article-14-triage
+      dependencies:
+        tools:
+          - get-case
+          - check-exposure
+          - draft-srp-fields
+          - save-field-draft
+
+  rovo:mcp:
+    - key: cra-desk-mcp
+      name: CRA Desk
+      tools:
+        - check-exposure
+        - release-gate
+        - list-deadlines
+        - get-case
+        - find-cases
+        - draft-srp-fields
+
+  action:
+    - key: check-exposure
+      name: Check exposure to a CVE
+      function: act-check-exposure
+      actionVerb: GET
+      description: >-
+        Check whether the recorded firmware versions are affected by a CVE. One row
+        per version: verdict, the rule and source behind it, the fixed version,
+        kernel code-presence evidence and any recorded decision.
+      inputs:
+        cveId:
+          title: CVE ID
+          type: string
+          required: true
+          description: The CVE ID, for example CVE-2026-52910.
+        product:
+          title: Product
+          type: string
+          required: false
+          description: Optional product name to narrow the answer, for example Edge Gateway.
+        version:
+          title: Firmware version
+          type: string
+          required: false
+          description: Optional firmware version to narrow the answer, for example 4.1.
+    - key: release-gate
+      name: Release gate
+      function: act-release-gate
+      actionVerb: GET
+      description: >-
+        Check a firmware build before release, from its SBOM (CycloneDX or SPDX
+        JSON) or a recorded product and version. Returns pass, review or fail, the
+        exploited vulnerabilities found, and what could not be checked.
+      inputs:
+        sbom:
+          title: SBOM
+          type: string
+          required: false
+          description: The SBOM document as JSON text (CycloneDX 1.2-1.6 or SPDX 2.x).
+        product:
+          title: Product
+          type: string
+          required: false
+          description: A recorded product name, used with version instead of an SBOM.
+        version:
+          title: Firmware version
+          type: string
+          required: false
+          description: A recorded firmware version, used with product.
+    - key: list-deadlines
+      name: List CRA deadlines
+      function: act-list-deadlines
+      actionVerb: GET
+      description: >-
+        List the open CRA Article 14 notification stages across all exposure cases,
+        earliest first: case, product, stage (early warning, notification, final
+        report), due time and time left, plus final reports waiting for a fix.
+    - key: get-case
+      name: Get exposure case
+      function: act-get-case
+      actionVerb: GET
+      description: >-
+        Get a CRA Desk exposure case: the vulnerability, every firmware version with
+        its verdict and decision, the fix plan, notifications with their stages and
+        deadlines, linked evidence and recent history.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key, for example CRA-5. Leave empty to use the work item in context.
+        cveId:
+          title: CVE ID
+          type: string
+          required: false
+          description: Alternatively, the CVE ID of the case.
+    - key: find-cases
+      name: Find exposure cases
+      function: act-find-cases
+      actionVerb: GET
+      description: >-
+        Find CRA Desk exposure cases by CVE ID, affected product or state (needs
+        assessment, affected, fix planned, reporting, not affected, closed).
+      inputs:
+        cveId:
+          title: CVE ID
+          type: string
+          required: false
+          description: Optional CVE ID.
+        product:
+          title: Product
+          type: string
+          required: false
+          description: Optional product name; returns cases where it has an affected version.
+        state:
+          title: State
+          type: string
+          required: false
+          description: Optional. One of needs_assessment, affected, fix_planned, reporting, not_affected, closed.
+    - key: draft-srp-fields
+      name: Get notification fields to draft
+      function: act-draft-fields
+      actionVerb: GET
+      description: >-
+        Get the fields of a notification stage for the ENISA Single Reporting
+        Platform, in the SRP order, with each value, its source and whether the agent
+        may draft it, plus the facts of the case to draft from.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key. Leave empty to use the work item in context.
+        product:
+          title: Product
+          type: string
+          required: false
+          description: The product of the notification, when the case has more than one.
+        stage:
+          title: Stage
+          type: string
+          required: false
+          description: Optional. ew (early warning), notification or final. Defaults to the next stage not yet submitted.
+    - key: save-field-draft
+      name: Save a notification field draft
+      function: act-save-field-draft
+      actionVerb: UPDATE
+      description: >-
+        Save a drafted value for one narrative field of a notification, after the
+        person has read and confirmed it. The case panel labels it as an agent draft
+        and can revert it. Facts such as dates and IDs cannot be saved this way.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key. Leave empty to use the work item in context.
+        product:
+          title: Product
+          type: string
+          required: false
+          description: The product of the notification, when the case has more than one.
+        fieldId:
+          title: Field ID
+          type: string
+          required: true
+          description: The SRP field ID from draft-srp-fields, for example v21 or 14.
+        value:
+          title: Value
+          type: string
+          required: true
+          description: The confirmed text for the field.
+    - key: record-decision
+      name: Record an exposure decision
+      function: act-record-decision
+      actionVerb: UPDATE
+      description: >-
+        Record, after the person confirms, whether firmware versions on a case are
+        affected, not affected (with a VEX justification) or under investigation. The
+        decision is labelled as made through the agent and can be undone in the panel.
+      inputs:
+        issueKey:
+          title: Case key
+          type: string
+          required: false
+          description: The case key. Leave empty to use the work item in context.
+        product:
+          title: Product
+          type: string
+          required: true
+          description: The product name, for example Branch Router.
+        versions:
+          title: Firmware versions
+          type: string
+          required: false
+          description: Comma-separated firmware versions. Leave empty for every shipped version of the product on the case.
+        status:
+          title: Status
+          type: string
+          required: true
+          description: affected, not_affected or under_investigation.
+        justification:
+          title: Justification
+          type: string
+          required: false
+          description: Required for not_affected. One of component_not_present, vulnerable_code_not_present, vulnerable_code_not_in_execute_path, vulnerable_code_cannot_be_controlled_by_adversary, inline_mitigations_already_exist.
+        note:
+          title: Note
+          type: string
+          required: false
+          description: Optional reason, in a sentence.
+
   function:
-    - key: resolver
-      handler: index.handler
-    - key: spike
-      handler: index.spike
+    - key: ui-resolver
+      handler: index.uiResolver
+    - key: job-consumer
+      handler: index.jobConsumer
+      timeoutSeconds: 900
+    - key: nightly
+      handler: index.nightly
+    - key: hourly
+      handler: index.hourly
+    - key: issue-created
+      handler: index.issueCreated
+    - key: version-released
+      handler: index.versionReleased
+    - key: act-check-exposure
+      handler: index.actCheckExposure
+    - key: act-release-gate
+      handler: index.actReleaseGate
+    - key: act-list-deadlines
+      handler: index.actListDeadlines
+    - key: act-get-case
+      handler: index.actGetCase
+    - key: act-find-cases
+      handler: index.actFindCases
+    - key: act-draft-fields
+      handler: index.actDraftFields
+    - key: act-save-field-draft
+      handler: index.actSaveFieldDraft
+    - key: act-record-decision
+      handler: index.actRecordDecision
+
 resources:
-  - key: admin
+  - key: admin-ui
     path: src/frontend/admin.jsx
+  - key: panel-ui
+    path: src/frontend/panel.jsx
+  - key: overview-ui
+    path: src/frontend/overview.jsx
+  - key: icons
+    path: static/icons
+  - key: prompts
+    path: prompts
+
 permissions:
   scopes:
     - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - manage:jira-configuration
+    - manage:jira-project
     - read:servicedesk-request
+    - write:servicedesk-request
+    - read:requesttype:jira-service-management
+    - write:requesttype:jira-service-management
+    - read:project-version:jira
     - read:cmdb-schema:jira
-    - read:cmdb-object:jira
+    - write:cmdb-schema:jira
     - read:cmdb-type:jira
+    - write:cmdb-type:jira
     - read:cmdb-attribute:jira
-app:
-  runtime:
-    name: nodejs24.x
-  id: ari:cloud:ecosystem::app/8b82e05d-d44b-4004-9b05-4ef5263cfb8c
+    - write:cmdb-attribute:jira
+    - read:cmdb-object:jira
+    - write:cmdb-object:jira
+    - storage:app
+  external:
+    fetch:
+      backend:
+        # Public vulnerability data, read with GET requests. No end-user data leaves Atlassian.
+        - address: www.cisa.gov
+          inScopeEUD: false
+        - address: euvdservices.enisa.europa.eu
+          inScopeEUD: false
+        - address: services.nvd.nist.gov
+          inScopeEUD: false
+        - address: cveawg.mitre.org
+          inScopeEUD: false
