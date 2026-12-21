@@ -4,24 +4,26 @@ Each entry: what is blocked, why only a human can do it, exact steps.
 
 ## 1. Enable the MCP tools for CRA Desk (site admin)
 - **Blocks:** the Best MCP bonus proof (MCP client calls in `forge logs`).
-- **Why human:** it is a site-wide admin setting with no API for apps.
+- **Why human:** it is a site-wide admin setting with no API for apps. It is set per installation, so redo it after every `scripts/demo-reset.sh`.
 - **Steps:**
   1. Go to admin.atlassian.com, then Apps, then Sites, then the demo site.
   2. Open Connected apps, then CRA Desk (development), then View app details.
   3. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable.
-- **Then:**
-  1. Connect an MCP client, such as Claude Code or Claude Desktop, to `https://mcp.atlassian.com/v1/mcp` (OAuth sign-in in the browser).
-  2. Call `list-deadlines`, then `release-gate` with `{"product":"Branch Router","version":"3.1"}`.
-  3. Check that `scripts/forge.sh logs -e development --since 15m` shows `action list-deadlines: ok` and `action release-gate: ok`.
+- **Then (also take 8 of the film runbook):**
+  1. Connect an MCP client to this app's own endpoint, `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`. In Claude Code, run `claude mcp add --transport http cra-desk <that URL>`, then `/mcp` to sign in with OAuth and choose the demo site.
+  2. Ask: "Before we ship Branch Router 3.1, ask CRA Desk's release gate whether it may ship." Then ask: "Which CRA notification deadlines are due next?"
+  3. Check that `scripts/forge.sh logs -e development --since 15m` shows `action release-gate: ok` and `action list-deadlines: ok`. Save that output in `submission/proof/`.
 
 ## 2. Rovo chat run of the "CRA Desk analyst" agent (any licensed user)
 - **Blocks:** the Best Agents bonus proof (a real Rovo invocation in `forge logs`).
 - **Why human:** Rovo chat needs a signed-in browser. This agent has only an API token, and the Playwright profile is not signed in.
+- **When:** during the film recording (runbook take 6), after awareness is recorded on CRA-5. Drafting needs an open notification, and the fresh demo state has none.
 - **Steps:**
-  1. Open the demo site and go to Jira, CRA-5.
-  2. Open Rovo chat, choose "CRA Desk analyst" and ask: "What is due next on CRA-5, and can you draft the general information for the Branch Router notification?"
-  3. Confirm the save when Rovo asks.
-  4. Check that `scripts/forge.sh logs -e development --since 15m` shows `action list-deadlines`, `action draft-srp-fields` and `action save-field-draft`.
+  1. Open CRA-5, open Rovo chat and choose "CRA Desk analyst".
+  2. Ask: "Draft the general information, severity and impact fields for the Branch Router vulnerability notification on CRA-5." Read the drafts, then answer "Save them."
+  3. Also ask one conversation starter, such as "Explain this exposure case".
+  4. Check that `scripts/forge.sh logs -e development --since 15m` shows `action get-case`, `action draft-srp-fields` and `action save-field-draft`. Save that output in `submission/proof/`.
+- **Without a film:** on CRA-5, record awareness in the CRA case panel first (Notifications, then Record awareness), then do the steps above. Run `scripts/demo-reset.sh` afterwards to get the film's starting state back.
 
 ## 3. Show the CRA case panel for all work items (Jira admin, once)
 - **Why:** a Forge issue panel is added per work item by its button. Admins can choose "Show for all work items" so agents never have to add it.

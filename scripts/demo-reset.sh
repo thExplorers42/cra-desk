@@ -46,7 +46,7 @@ if [[ -n "$schema" ]]; then
 else
   schema_id=""
 fi
-echo "CRA: $cra · CRA2: $cra2 · schema CRAD: ${schema_id:+ours (id $schema_id)}${schema_id:-absent}"
+echo "CRA: $cra · CRA2: $cra2 · schema CRAD: $([[ -n "$schema_id" ]] && echo "ours (id $schema_id)" || echo absent)"
 
 say "2. Uninstalling CRA Desk (development)"
 "$HERE/forge.sh" uninstall -e development -s @SITE -p jira --non-interactive 2>&1 | tail -2 || true
@@ -76,8 +76,8 @@ echo "test-harness URL saved to .secrets/ (not printed)"
 
 say "Waiting for the job queue (new installs need a minute or two)"
 for i in $(seq 1 18); do
-  if "$HERE/job.sh" ping > /dev/null 2>&1; then echo "queue ready"; break; fi
-  [[ "$i" == 18 ]] && die "the job queue did not answer within 3 minutes; run scripts/job.sh ping later, then the two jobs below"
+  if [[ -n "$("$HERE/harness.sh" queue-ping 2>/dev/null | jq -r '.jobId // empty' 2>/dev/null)" ]]; then echo "queue ready"; break; fi
+  [[ "$i" == 18 ]] && die "the job queue did not answer within 3 minutes; run scripts/harness.sh queue-ping later, then the two jobs below"
   sleep 10
 done
 

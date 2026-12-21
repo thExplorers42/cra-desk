@@ -173,3 +173,33 @@ Each entry: date, decision, why, alternatives rejected.
 ### 2026-12-21: Storage keys encode firmware keys
 - **Why:** Forge KVS keys allow only letters, digits and `: . _ - #` and spaces. Firmware keys are `<product-slug>@<version>`, with a free-text version.
 - **How:** other characters are written as `#<hex>#`, which is reversible and unique.
+
+### 2026-12-21: The CRA project uses the JSM "Customer service" template, and cases use the Bug work type
+- **Why:**
+  - The fresh-install test picked "New Feature" for cases from the customer service template's work types, which reads wrongly in queues.
+  - The IT service templates answered 400 on this site, and the customer service template (`simplified-external-service-desk`) worked. It also fits customers reporting a problem with a product.
+- **How:**
+  - Setup tries the customer service template first, then the IT templates.
+  - The case work type is the first that exists of Bug, Task, Support and "Submit a request or incident".
+
+### 2026-12-21: Job queue pushes are retried, then fail with a plain message
+- **Why:** for one to three minutes after a deploy or install, `Queue.push` answers 400 `{"errorMessage":"No consumer found"}`. `@forge/events` shows that only as "400 Bad Request". This was seen several times on the demo site, and the raw answer came from the harness `push-debug` op.
+- **How:**
+  - Pushes are retried after 1, 2, 3 and 5 s on 400, 429 and 5xx answers.
+  - If all retries fail, the job is marked failed with "CRA Desk is still starting on this site: its job queue is not ready yet. Try again in a minute." instead of an error code.
+  - `scripts/demo-reset.sh` waits for the queue with the harness `queue-ping` op before it starts the setup.
+
+### 2026-12-21: Recording awareness preselects the products the evidence names
+- **Why:** the notification duty is per product where the vulnerability is exploited (Guidance para 218; one SRP notification per product). The customer report names one product. Preselecting every affected product invited a person to start clocks for products nobody has seen exploited.
+- **How:**
+  - The dialog preselects affected products whose name appears in a linked report's summary or excerpt, and says so.
+  - With no product named, it preselects all of them, as before.
+  - The person can change the selection either way.
+
+### 2026-12-21: A scripted golden journey and a guarded demo reset
+- **Why:**
+  - The definition of done asks for the golden journey on a fresh install.
+  - The film needs a clean, repeatable starting state for retakes.
+- **How:**
+  - `scripts/golden-journey.sh` runs every step through the development harness and checks each answer. It covers report, evidence, decisions, fix plan, awareness, fields, agent draft, submission, release gate, Jira release, reminders, overview, and a not-affected close. It passed on the fresh install in 46 s.
+  - `scripts/demo-reset.sh` reinstalls the app and deletes only CRA, CRA2 and the CRAD schema. It deletes them only after checking that they carry CRA Desk's own markers (the project property role and the schema name), and stops otherwise. Then it runs setup and the demo load.

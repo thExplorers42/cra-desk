@@ -1,47 +1,45 @@
 # STATUS: cra-desk
 
-**Phase:** 5 (build end to end on the demo site). The backend runs on the site; the case-panel flows are being tested next.
+**Phase:** 8 (submission kit). Phases 5 and 6 are done and verified on the demo site. Phase 7 (UI pass) is done in code and covered by the render smoke test; the visual check in a browser is a human step (BLOCKERS.md 4).
 
-**What works (verified on the demo site, development environment, app version 5.x):**
-- Setup job: creates the JSM project **CRA** and the software project **CRA2**, the internal request type "Exposure case", and the Assets schema "CRA Desk products" (CRAD). It also shows the app fields on the CRA case view screen. Re-running it is idempotent.
-- Demo load: 3 products and 7 firmware versions in Assets from real OpenWrt SBOMs. It then runs the check: 1896 exploited CVEs, 178 since 2026-09-11, 5 touch the firmware.
-  - Cases **CRA-1 to CRA-4**: CVE-2026-53266, CVE-2025-39964, CVE-2025-39682, CVE-2026-46300, each "suggested not affected".
-  - Case **CRA-5**: CVE-2026-52910, 4 of 6 shipped versions affected.
-- App field "CRA status" shows on the work items (the value was stored but hidden until the fields were added to the screen).
-- Engine unit tests: 65 pass (`cd app && npm test`).
-- `forge lint`: clean, apart from the expected MAJOR_VERSION_RULE approval on scope changes.
+**Verified on the demo site (development environment, app version 5.14.0):**
+- **Fresh install** (`scripts/demo-reset.sh`, 21 Dec 04:13–04:18 UTC): uninstall, delete CRA/CRA2/CRAD after an ownership check, reinstall, setup, demo load. 3 products, 7 firmware versions, 1,896 exploited CVEs read, 178 since 2026-09-11, 5 cases opened. The check took 8 s from reading the lists to the fifth case.
+- **Golden journey** (`scripts/golden-journey.sh`, 21 Dec 04:05 UTC, on the earlier fresh install): all 10 steps PASS in 46 s, with no errors or warnings in `forge logs`. The steps:
+  1. The case for CVE-2026-52910 is open: 4 of 6 shipped versions affected.
+  2. A demo customer's report is suggested as evidence.
+  3. The evidence is linked and the decisions recorded.
+  4. The fix is planned (CRA2 version and task).
+  5. Awareness is recorded (24 h / 72 h clocks).
+  6. 18 early-warning fields are drafted with none missing; the agent actions draft and save v21.
+  7. The early warning is recorded (ref DEMO-EW-0001).
+  8. The release gate passes Branch Router 3.1, and the Jira release starts the final-report clock (14 days).
+  9. A reminder is sent; the overview and list-deadlines show the 2 open stages.
+  10. A not-affected case is confirmed and closed (Done / Done).
+- **Tests:** 71 pass (`cd app && npm test`): engine, drafts, ADF, and the UI render smoke test with 76 + 6 click paths.
+- **Lint:** `forge lint` reports no issues.
 
-**How to test without a browser:**
-- Run `scripts/harness.sh <op> '<json>'`. Ops: status, config, org, job, job-status, overview, panel (fn + issueKey + payload), action (name + payload), reminders, doc, sync, reporting, push-debug.
-- Run `scripts/job.sh <type>` to start a job and wait for it.
-- The key and the web trigger URL are in `.secrets/` (git-ignored, never printed).
+**Current demo site state (keep for the film):** fresh after `scripts/demo-reset.sh` at 04:18 UTC.
+- CRA-1 to CRA-5 are open and need assessment. There is no customer report yet; the film raises it live.
+- MCP tools must be enabled again by an admin (BLOCKERS.md 1).
 
-**Next:**
-1. Panel flows on CRA-5 through the harness:
-   - decide;
-   - plan the fix (CRA2 version and task);
-   - record awareness;
-   - draft and the agent draft (actions);
-   - record a submission;
-   - release the CRA2 version (trigger);
-   - reminders.
-2. Close CRA-1 to CRA-4 as not affected.
-3. Customer report in CRA (scripts/demo-customers.mjs, plus-addressed demo customers) → the issue-created trigger suggests CRA-5 → link the evidence.
-4. Rovo agent and MCP tools: confirm they are listed and that actions log in `forge logs`.
-5. DECISIONS.md and BLOCKERS.md updates; commit.
-6. Phase 6 (fresh install), phase 7 (UI pass in a browser), phase 8 (submission kit), then DONE.md.
+**Submission kit (`submission/`):**
+- [x] DEMO-SCRIPT.md: story brief, beats and shots, recording runbook, disclosures.
+- [ ] README.md (repo root of the app)
+- [ ] JUDGE-INSTALL.md
+- [ ] DEVPOST.md
+- [ ] ARCHITECTURE.md + architecture.svg
+- [ ] Open-source agent skill for third-party MCP clients (`submission/skills/cra-desk-release-gate/SKILL.md`)
+- [ ] DONE.md
 
-**Known platform quirk:**
-- `Queue.push` sometimes returns "400 Bad Request" for a minute or two after a deploy.
-- Retrying later works.
-- Seen 4 times; no code fix needed yet. Watch for it in the fresh-install test.
-
-**Blockers:** none (human steps go in BLOCKERS.md).
+**Dev tools:**
+- `scripts/harness.sh <op>`: the test harness. Its ops include status, panel, action, overview, reminders and queue-ping.
+- `scripts/job.sh <type>`: starts a job and waits for it.
+- `scripts/golden-journey.sh`: the end-to-end check.
+- `scripts/demo-reset.sh`: back to the fresh demo state.
+- Keys and URLs are in `.secrets/` (git-ignored, never printed).
 
 **Buddy watch:**
 - MCL (shi) stopped at 00:35 on shi's limit, which resets at 04:40 UTC.
-- No target account exists: yog has 3 threads and vik is reserved until 05:05.
-- The first check after 04:40 resumes MCL on shi.
-- Last checked 03:23 UTC.
+- Check after 04:40 and resume it on shi.
 
-_Last updated: 2026-12-21 03:25 UTC_
+_Last updated: 2026-12-21 04:23 UTC_

@@ -12,6 +12,7 @@ import { adminStatus, saveOrganisation, startAdminJob, previewGate } from './adm
 import { getConfig, getJob, getCaseDoc, getReporting, getSyncState } from './store.js';
 import { issueRef } from './cases.js';
 import { runReminders } from './reminders.js';
+import { startJob } from './jobs.js';
 import { getOverview, checkNow } from './overview.js';
 import * as panel from './panel.js';
 import * as actions from './actions.js';
@@ -44,6 +45,8 @@ const OPS = {
   config: () => getConfig(),
   org: (b) => saveOrganisation(b.org || {}, b.accountId),
   job: (b) => startAdminJob({ type: b.type, payload: b.payload || {} }, b.accountId),
+  // Starts a no-op job: answers once the job queue accepts pushes (new installs take a minute or two).
+  'queue-ping': async () => ({ jobId: await startJob('ping', {}, null) }),
   'job-status': (b) => getJob(b.id),
   gate: (b) => previewGate({ sbomText: b.sbomText }),
   overview: () => getOverview(),
