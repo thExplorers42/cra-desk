@@ -1,0 +1,72 @@
+# CRA Desk architecture
+
+![CRA Desk: how it fits together](architecture.png)
+
+The source is [architecture.svg](architecture.svg) (hand-drawn, editable).
+
+## One vulnerability, end to end
+
+1. **The check.** It runs every night through a `scheduledTrigger`, right after firmware is added, and on **Check now**. It runs as a job on a Forge queue (`src/backend/sync.js`).
+   1. It reads the ENISA EUVD exploited list and the CISA KEV catalog, and merges them into one signal per CVE (date added, listed by, EUVD ID).
+   2. It keeps the CVEs added since the start date (11 Sep 2026, when Article 14 began to apply).
+   3. It finds the CVEs that name a product the firmware ships. A stored exploited-CVE index maps CPE `vendor:product` to CVEs and their NVD version ranges: 1,896 CVEs and 3,818 products, refreshed from NVD. Indexing avoids one NVD call per CVE, and CVEs not yet indexed are looked up directly, within NVD's rate limit.
+   4. For each hit, it fetches the CNA's CVE record. `src/engine/match.js` then gives a verdict for every firmware version:
+      - the CNA's per-branch ranges come first (the kernel CNA publishes the fixed version for each stable branch);
+      - NVD configurations cross-check them and are the fallback;
+      - a disagreement is flagged, not hidden.
+   5. For Linux kernel CVEs, `src/engine/exposure.js` maps the record's `programFiles` to kernel subsystems. It then looks for the module packages that ship them in the SBOM, which gives "vulnerable code not present" or "not in execute path" with the evidence and the kernel option to confirm.
+   6. If shipped firmware is in range, it opens one case per CVE: a JSM work item with the request type "Exposure case", an ADF description and the "CRA status" field. The case document is stored in Forge KVS. A later check updates verdicts and keeps the decisions.
+2. **Evidence.** The `avi:jira:created:issue` trigger scores each new request in the service project against open cases: the CVE named, the product or version named, words of exploitation (`src/engine/evidence.js`). It stores a suggestion on the report and on the case.
+3. **Decisions.** In the CRA case panel (a UI Kit resolver), a person confirms the suggested VEX decisions, plans the fix (a CRA2 version plus a task) and records awareness. `src/engine/casework.js` applies each change to the case document and appends a History entry. `src/backend/cases.js` mirrors it to Jira: the fields, an internal comment while the case is open, and the transitions.
+4. **Clocks.** `src/engine/deadlines.js` computes the stages from the awareness time a person recorded. It uses calendar hours and wall-clock time in the organisation's time zone; across a DST change it takes the earlier instant.
+   - Actively exploited vulnerability: 24 h, 72 h, and a final report 14 days after the fix is available.
+   - Severe incident: 24 h, 72 h, and one month after the notification.
+
+   An hourly trigger sends reminders 6 h and 1 h before each deadline, and when it is overdue, as internal comments that mention the SRP representatives.
+5. **Fields.** `src/engine/drafts.js` builds every SRP field of a stage in glossary order, from the case's facts. Each field has a source line, and a person's edits are labelled. The Rovo agent reads the facts with `draft-srp-fields` and writes narrative fields with `save-field-draft`; those carry an "Agent draft" label and can be reverted.
+6. **Fix.** Releasing the CRA2 version (`avi:jira:released:version`) records the fix as available for that product and starts the final-report clock. It also marks the firmware as on the market.
+7. **Gate.** `release-gate` (`src/engine/gate.js`) checks any SBOM, or a recorded firmware version, against the whole exploited index. It answers pass, review or fail, and counts what it could not check. It is used on the admin page, by the Rovo agent and over MCP.
+
+## Design choices that matter
+
+- **Two timestamps, kept apart.** *Signal received* is automatic: the vulnerability appeared on a list. *Awareness determined* is a person's decision, with a reasonable degree of certainty, that it is exploited in their product (Commission Guidance C/2026/6013 paras 213 and 218). Only the second starts a clock, so the slow investigation can run before anyone is under one.
+- **Per product.** There is one notification per product where the vulnerability is exploited. The awareness dialog preselects the products that the linked evidence names.
+- **The final report counts from the fix, not from the notification.** For an actively exploited vulnerability, Art 14(2)(c) counts the final report from when a corrective measure is available. The SRP's own counters do not (ENISA SRP FAQ Q26), so CRA Desk computes from the legal trigger.
+- **A pure engine.** Matching, version logic, code presence, deadlines, drafts, case state and the gate live in `src/engine/` with no Forge imports. They are tested with `node:test` against real CVE records, NVD answers and OpenWrt SBOMs. The backend is thin glue around them.
+- **The case document is the source of truth.** The case lives in KVS. The Jira work item carries a marker entity property (which drives the panel's display condition) and two custom fields for queues and JQL.
+- **Human gates and reversibility.**
+  - Every consequential action is a confirmation dialog.
+  - Decisions, fix records and submissions can be undone; a notification can be withdrawn before anything is submitted; fields can be reverted.
+  - Everything is kept in History.
+  - The agent may draft and, when asked, record a decision through an action. It cannot record awareness or a submission.
+- **Polite to Jira.** No comments on closed work items: the default JSM automation reopens a resolved request on any comment. Setup and checks are idempotent. Projects and the schema carry ownership markers that are checked before reuse.
+- **Robustness.**
+  - Queue pushes are retried in the minute after a deploy, when the platform answers "No consumer found".
+  - NVD rate limits are respected, and the CNA record is used alone when NVD is slow.
+  - Components without a CPE are counted, never silently passed.
+  - ADF is validated by a structural check in the tests.
+- **Data protection.** Egress is GET requests to four public hosts (`inScopeEUD: false`). No user or customer data leaves Atlassian, and storage is app storage only. The development harness answers 404 unless an encrypted key is set, which is done only in development.
+
+## Where things are
+
+| Concern | Files |
+|---|---|
+| SBOM parsing, CPE, versions | `src/engine/sbom.js`, `cpe.js`, `version.js`, `match.js` |
+| Code presence (kernel) | `src/engine/exposure.js` |
+| Case state, decisions, awareness, History | `src/engine/casework.js`, `src/backend/cases.js`, `src/backend/panel.js` |
+| Deadlines and reminders | `src/engine/deadlines.js`, `src/backend/reminders.js` |
+| SRP fields and drafts | `src/engine/drafts.js` |
+| Evidence suggestions | `src/engine/evidence.js`, `src/backend/events.js` |
+| Release gate | `src/engine/gate.js`, `src/backend/actions.js` |
+| Feeds and the exploited index | `src/backend/sources.js`, `src/engine/kevindex.js`, `src/backend/sync.js` |
+| Jira, JSM, Assets setup | `src/backend/setup.js`, `src/backend/assets.js`, `src/backend/productline.js` |
+| UI | `src/frontend/admin.jsx`, `overview.jsx`, `panel.jsx`, `common.jsx` |
+| Rovo agent and skill | `manifest.yml` (`rovo:agent`, `rovo:skill`, `action`), `prompts/analyst-prompt.md`, `skills/cra-article-14-triage/SKILL.md` |
+| MCP | `manifest.yml` (`rovo:mcp`), `submission/skills/cra-desk-release-gate/SKILL.md` |
+
+## How it was verified
+
+- `npm test`: 71 tests. They cover the engine on real records, the drafts, ADF validity, and a UI render smoke test that clicks every button of the panel (76 paths) and the admin page (6) from fixtures captured from the real backend.
+- `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install (21 Dec 2026).
+- `scripts/demo-reset.sh`: uninstall, delete, reinstall, setup and demo load from nothing, about 5 minutes. On the last run the check went from reading the lists to five open cases in 8 s.
+- `forge lint`: no issues. `forge logs` shows each action and trigger as `action <name>: ok (<ms>)`.

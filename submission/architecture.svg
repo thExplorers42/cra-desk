@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1374" height="830" viewBox="0 0 1374 830" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>CRA Desk architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44546F"/>
+    </marker>
+    <style>
+      .t { font-size: 13px; font-weight: 700; fill: #172B4D; }
+      .b { font-size: 12px; fill: #44546F; }
+      .s { font-size: 11px; fill: #44546F; }
+      .h { font-size: 12px; font-weight: 700; fill: #172B4D; letter-spacing: 0.04em; }
+      .person { fill: #FFFFFF; stroke: #8590A2; stroke-width: 1.2; }
+      .outside { fill: #FFFFFF; stroke: #8590A2; stroke-width: 1.2; stroke-dasharray: 5 3; }
+      .product { fill: #F7F8F9; stroke: #8590A2; stroke-width: 1.2; }
+      .forge { fill: #E9F2FF; stroke: #0C66E4; stroke-width: 1.6; }
+      .inner { fill: #FFFFFF; stroke: #85B8FF; stroke-width: 1; }
+      .line { stroke: #44546F; stroke-width: 1.4; fill: none; marker-end: url(#arrow); }
+      .both { stroke: #44546F; stroke-width: 1.4; fill: none; marker-start: url(#arrow); marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1374" height="830" fill="#FFFFFF"/>
+  <text x="24" y="40" style="font-size: 22px; font-weight: 700; fill: #172B4D;">CRA Desk: how it fits together</text>
+  <text x="24" y="64" class="b">A Forge app on Jira Service Management, Assets, Jira, Rovo and MCP. The app investigates, tracks and drafts; people decide and submit.</text>
+
+  <!-- column headings -->
+  <text x="24" y="90" class="h">PEOPLE AND OUTSIDE SYSTEMS</text>
+  <text x="340" y="90" class="h">ATLASSIAN</text>
+  <text x="740" y="90" class="h">THE FORGE APP</text>
+  <text x="1190" y="90" class="h">PUBLIC DATA</text>
+
+  <!-- column 1: people and outside systems -->
+  <rect class="person" x="24" y="100" width="260" height="66" rx="6"/>
+  <text x="38" y="124" class="t">Customers and researchers</text>
+  <text x="38" y="144" class="b">report problems in the portal</text>
+
+  <rect class="person" x="24" y="178" width="260" height="96" rx="6"/>
+  <text x="38" y="202" class="t">Product security lead</text>
+  <text x="38" y="221" class="b">SRP representative: confirms decisions,</text>
+  <text x="38" y="238" class="b">records awareness, checks drafts</text>
+  <text x="38" y="255" class="b">(CRA case panel, Rovo chat)</text>
+
+  <rect class="outside" x="24" y="312" width="260" height="92" rx="6"/>
+  <text x="38" y="336" class="t">ENISA reporting platform (SRP)</text>
+  <text x="38" y="355" class="b">web form, no API: people submit;</text>
+  <text x="38" y="372" class="b">CRA Desk drafts the fields and</text>
+  <text x="38" y="389" class="b">records the reference</text>
+
+  <rect class="person" x="24" y="428" width="260" height="66" rx="6"/>
+  <text x="38" y="452" class="t">Firmware team</text>
+  <text x="38" y="472" class="b">plans and releases fixes in Jira</text>
+
+  <rect class="outside" x="24" y="508" width="260" height="84" rx="6"/>
+  <text x="38" y="532" class="t">Build agents and AI clients</text>
+  <text x="38" y="551" class="b">Claude Code, IDEs, CI jobs</text>
+  <text x="38" y="568" class="b">open skill: cra-desk-release-gate</text>
+
+  <!-- column 2: Atlassian products -->
+  <rect class="product" x="340" y="100" width="310" height="110" rx="6"/>
+  <text x="354" y="124" class="t">Jira Service Management · CRA</text>
+  <text x="354" y="144" class="b">exposure cases and customer reports</text>
+  <text x="354" y="162" class="b">request type "Exposure case"</text>
+  <text x="354" y="180" class="b">fields CRA status, CRA next deadline</text>
+  <text x="354" y="198" class="b">queue page CRA overview, CRA case panel</text>
+
+  <rect class="product" x="340" y="222" width="310" height="70" rx="6"/>
+  <text x="354" y="246" class="t">Assets · schema CRAD</text>
+  <text x="354" y="266" class="b">products · firmware versions · SBOM components</text>
+
+  <rect class="product" x="340" y="304" width="310" height="80" rx="6"/>
+  <text x="354" y="328" class="t">Jira · project CRA2</text>
+  <text x="354" y="348" class="b">fix tasks and firmware versions</text>
+  <text x="354" y="366" class="b">releasing a version = fix available</text>
+
+  <rect class="product" x="340" y="396" width="310" height="80" rx="6"/>
+  <text x="354" y="420" class="t">Rovo · CRA Desk analyst</text>
+  <text x="354" y="440" class="b">agent with the Article 14 triage skill</text>
+  <text x="354" y="458" class="b">drafts with sources; saves only when asked</text>
+
+  <rect class="product" x="340" y="488" width="310" height="104" rx="6"/>
+  <text x="354" y="512" class="t">MCP server of the app</text>
+  <text x="354" y="532" class="b">mcp.atlassian.com/forge/&lt;appId&gt;</text>
+  <text x="354" y="550" class="b">6 read-only tools, OAuth per user</text>
+  <text x="354" y="568" class="b">an admin enables them per site</text>
+
+  <!-- column 3: the Forge app -->
+  <rect class="forge" x="740" y="100" width="390" height="616" rx="8"/>
+  <text x="756" y="126" class="t" style="fill: #0C66E4;">CRA Desk · Forge app (nodejs24.x)</text>
+
+  <rect class="inner" x="756" y="140" width="358" height="62" rx="5"/>
+  <text x="768" y="160" class="t">Triggers</text>
+  <text x="768" y="178" class="b">nightly check · hourly reminders</text>
+  <text x="768" y="194" class="b">work item created · version released</text>
+
+  <rect class="inner" x="756" y="214" width="358" height="62" rx="5"/>
+  <text x="768" y="234" class="t">Jobs on a Forge queue</text>
+  <text x="768" y="252" class="b">setup · demo load · check</text>
+  <text x="768" y="268" class="b">index refresh · add firmware</text>
+
+  <rect class="inner" x="756" y="288" width="358" height="98" rx="5"/>
+  <text x="768" y="308" class="t">Engine: pure functions, unit-tested</text>
+  <text x="768" y="326" class="b">SBOM parser (CycloneDX 1.2–1.6, SPDX 2.x)</text>
+  <text x="768" y="343" class="b">CPE matching, per-branch version ranges</text>
+  <text x="768" y="360" class="b">kernel code presence · Art 14 deadlines</text>
+  <text x="768" y="377" class="b">SRP field drafts · release gate</text>
+
+  <rect class="inner" x="756" y="398" width="358" height="62" rx="5"/>
+  <text x="768" y="418" class="t">UI Kit (native rendering)</text>
+  <text x="768" y="436" class="b">admin page · CRA overview queue page</text>
+  <text x="768" y="452" class="b">CRA case panel · two custom fields</text>
+
+  <rect class="inner" x="756" y="472" width="358" height="80" rx="5"/>
+  <text x="768" y="492" class="t">Actions (8, for Rovo; 6 also MCP tools)</text>
+  <text x="768" y="510" class="b">check-exposure · release-gate · list-deadlines</text>
+  <text x="768" y="526" class="b">get-case · find-cases · draft-srp-fields</text>
+  <text x="768" y="542" class="b">save-field-draft · record-decision (Rovo only)</text>
+
+  <rect class="inner" x="756" y="564" width="358" height="62" rx="5"/>
+  <text x="768" y="584" class="t">Forge KVS</text>
+  <text x="768" y="602" class="b">case documents · notifications · field drafts</text>
+  <text x="768" y="618" class="b">exploited-CVE index · job state</text>
+
+  <text x="756" y="656" class="b">People record awareness, decisions and submissions.</text>
+  <text x="756" y="674" class="b">Agents draft; a person confirms before anything</text>
+  <text x="756" y="692" class="b">consequential changes. Every step goes to History.</text>
+
+  <!-- column 4: public data -->
+  <rect class="outside" x="1190" y="100" width="160" height="300" rx="6"/>
+  <text x="1204" y="124" class="t">Read-only GET</text>
+  <text x="1204" y="150" class="b">CISA KEV catalog</text>
+  <text x="1204" y="168" class="s">CC0</text>
+  <text x="1204" y="194" class="b">ENISA EUVD</text>
+  <text x="1204" y="212" class="s">exploited list, records</text>
+  <text x="1204" y="238" class="b">NVD CVE API 2.0</text>
+  <text x="1204" y="256" class="s">CPE configurations</text>
+  <text x="1204" y="282" class="b">CVE records</text>
+  <text x="1204" y="300" class="s">cve.org, per-branch fixes</text>
+  <text x="1204" y="340" class="s">No customer data</text>
+  <text x="1204" y="356" class="s">leaves Atlassian</text>
+
+  <!-- arrows: people to Atlassian -->
+  <path class="line" d="M284,133 L338,133"/>
+  <path class="line" d="M284,222 L338,190"/>
+  <path class="line" d="M154,274 L154,310"/>
+  <text x="162" y="297" class="s">submits by hand</text>
+  <path class="line" d="M284,461 L338,350"/>
+  <path class="line" d="M284,550 L338,540"/>
+
+  <!-- arrows: Atlassian to the Forge app -->
+  <path class="both" d="M652,150 L738,150"/>
+  <text x="664" y="143" class="s">events, cases</text>
+  <path class="both" d="M652,257 L738,257"/>
+  <text x="674" y="250" class="s">objects</text>
+  <path class="line" d="M652,344 L738,344"/>
+  <text x="672" y="337" class="s">released</text>
+  <path class="line" d="M652,436 L738,480"/>
+  <text x="666" y="430" class="s">actions</text>
+  <path class="line" d="M652,540 L738,520"/>
+  <text x="672" y="548" class="s">tools</text>
+
+  <!-- arrow: the Forge app to public data -->
+  <path class="line" d="M1132,190 L1188,190"/>
+  <text x="1140" y="183" class="s">nightly</text>
+
+  <!-- legend -->
+  <rect x="24" y="740" width="1326" height="66" rx="6" fill="#F7F8F9" stroke="#DCDFE4"/>
+  <rect class="person" x="40" y="758" width="22" height="14" rx="3"/>
+  <text x="70" y="770" class="s">person</text>
+  <rect class="outside" x="130" y="758" width="22" height="14" rx="3"/>
+  <text x="160" y="770" class="s">outside system</text>
+  <rect class="product" x="262" y="758" width="22" height="14" rx="3"/>
+  <text x="292" y="770" class="s">Atlassian product</text>
+  <rect class="forge" x="408" y="758" width="22" height="14" rx="3"/>
+  <text x="438" y="770" class="s">CRA Desk (Forge)</text>
+  <text x="40" y="794" class="s">Arrows point from the caller. CRA Desk never submits to ENISA and never records awareness or a decision on its own. It helps prepare and track CRA Article 14 notifications; it is not legal advice.</text>
+</svg>
