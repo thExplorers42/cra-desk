@@ -1,6 +1,6 @@
 # STATUS: cra-desk
 
-**Phase:** 8 (submission kit). Phases 5 and 6 are done and verified on the demo site. Phase 7 (UI pass) is done in code and covered by the render smoke test; the visual check in a browser is a human step (BLOCKERS.md 4).
+**Phase:** done (DONE.md). The human steps are listed there and in BLOCKERS.md. Earlier: 8 (submission kit). Phases 5 and 6 are done and verified on the demo site. Phase 7 (UI pass) is done in code and covered by the render smoke test; the visual check in a browser is a human step (BLOCKERS.md 4).
 
 **Verified on the demo site (development environment, app version 5.14.0):**
 - **Fresh install** (`scripts/demo-reset.sh`, 21 Dec 04:13–04:18 UTC): uninstall, delete CRA/CRA2/CRAD after an ownership check, reinstall, setup, demo load. 3 products, 7 firmware versions, 1,896 exploited CVEs read, 178 since 2026-09-11, 5 cases opened. The check took 8 s from reading the lists to the fifth case.
@@ -24,12 +24,14 @@
 
 **Submission kit (`submission/`):**
 - [x] DEMO-SCRIPT.md: story brief, beats and shots, recording runbook, disclosures.
-- [ ] README.md (repo root of the app)
-- [ ] JUDGE-INSTALL.md
-- [ ] DEVPOST.md
-- [ ] ARCHITECTURE.md + architecture.svg
-- [ ] Open-source agent skill for third-party MCP clients (`submission/skills/cra-desk-release-gate/SKILL.md`)
-- [ ] DONE.md
+- [x] README.md (repo root of the app)
+- [x] JUDGE-INSTALL.md
+- [x] DEVPOST.md (category and both bonus write-ups)
+- [x] ARCHITECTURE.md + architecture.svg/png
+- [x] Open-source agent skill for third-party MCP clients (`submission/skills/cra-desk-release-gate/SKILL.md`)
+- [x] proof/ (golden journey, its forge logs, demo reset)
+- [x] DONE.md
+- Production deployed (2.0.0); sharing the install link is a human step.
 
 **Dev tools:**
 - `scripts/harness.sh <op>`: the test harness. Its ops include status, panel, action, overview, reminders and queue-ping.
@@ -42,4 +44,4 @@
 - MCL (shi) stopped at 00:35 on shi's limit, which resets at 04:40 UTC.
 - Check after 04:40 and resume it on shi.
 
-_Last updated: 2026-12-21 04:23 UTC_
+_Last updated: 2026-12-21 04:33 UTC_
