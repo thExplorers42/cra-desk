@@ -19,7 +19,7 @@ if [[ "$extra" == *"@ME"* ]]; then
   extra="${extra//@ME/$(cat "$SECRETS/me-account-id")}"
 fi
 body="$(jq -c --arg op "$op" '. + {op: $op}' <<< "$extra")"
-ENV_FILE=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env
+ENV_FILE="${CRA_DESK_ENV:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/codegeist-context/.env}"
 HOST="$(set -a; source "$ENV_FILE"; set +a; h="${FORGE_TEST_SITE#https://}"; printf '%s' "${h%/}")"
 mask() { sed -E -e "s/${HOST//./\\.}/<site>/g" -e 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/<email>/g'; }
 curl -sS --max-time 120 -X POST -H "x-cra-harness: $(tr -d '\n' < "$SECRETS/harness.key")" -H 'Content-Type: application/json' \

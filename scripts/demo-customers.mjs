@@ -11,7 +11,7 @@
 //   report         also raise the demo report "Branch routers rooted" on behalf of demo customer 1
 import { readFileSync } from 'node:fs';
 
-const ENV = '/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env';
+const ENV = process.env.CRA_DESK_ENV || new URL('../../../codegeist-context/.env', import.meta.url).pathname;
 const env = Object.fromEntries(readFileSync(ENV, 'utf8').split('\n')
   .map((l) => l.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)\s*$/))
   .filter(Boolean)

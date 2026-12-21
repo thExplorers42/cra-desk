@@ -3,7 +3,7 @@
 # Calls the demo site REST API with basic auth from the context pack .env.
 # Never prints credentials. PATH starts with /rest/... or /gateway/...
 set -euo pipefail
-ENV_FILE=/Users/saurabh/Documents/a/code.noindex/hackathons/codegeist/codegeist-context/.env
+ENV_FILE="${CRA_DESK_ENV:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/codegeist-context/.env}"
 set -a; source "$ENV_FILE"; set +a
 METHOD="$1"; P="$2"; BODY="${3:-}"
 SITE="https://${FORGE_TEST_SITE#https://}"
