@@ -3,7 +3,7 @@
 // confirms in Rovo, and what they record is labelled and reversible in the case panel.
 import { getConfig, loadFirmware, getFirmware, loadIndex, indexInfo, getCachedCve5, cacheCve5, getCaseKey } from './store.js';
 import { loadCase, saveCase, issueRef } from './cases.js';
-import { addComment, adf } from './jira.js';
+import { addComment, adf, jira, route } from './jira.js';
 import { getNvdCve, getCveRecord } from './sources.js';
 import { allCases, deadlinesOf, caseSummaries } from './overview.js';
 import { firmwareKeyOf } from './productline.js';
@@ -13,6 +13,7 @@ import { releaseGate } from '../engine/gate.js';
 import { caseView, draftContext, applyDecisions, setFieldValue, CaseError, DECISIONS, STAGE_KEYS } from '../engine/casework.js';
 import { draftStage, SRP_PORTAL_URL } from '../engine/drafts.js';
 import { VEX_JUSTIFICATIONS } from '../engine/exposure.js';
+import { accessVerdict } from '../engine/access.js';
 
 const CVE_RE = /^CVE-\d{4}-\d{4,7}$/;
 const SOURCES_NOTE = 'Verdicts come from the CVE record of the CNA and NVD configurations, matched to the SBOMs in Assets. This product uses the NVD API but is not endorsed or certified by the NVD.';
@@ -21,9 +22,37 @@ function inputOf(payload) {
   return payload || {};
 }
 
-function accountOf(payload, context) {
-  return (payload && payload.context && payload.context.accountId) || (context && (context.accountId || (context.principal && context.principal.accountId))) || null;
+/** Who is asking: the Forge runtime's principal first (the model cannot set it), then the context Rovo adds to the payload. */
+function callerOf(payload, context) {
+  if (context && context.principal && context.principal.accountId) return { accountId: context.principal.accountId, from: 'principal' };
+  if (context && context.accountId) return { accountId: context.accountId, from: 'context' };
+  if (payload && payload.context && payload.context.accountId) return { accountId: payload.context.accountId, from: 'payload context' };
+  return { accountId: null, from: 'none' };
 }
+
+/** The person's own Jira permissions on the two CRA projects, in one bulk check. */
+async function permissionsOf(cfg, accountId) {
+  const { service, firmware } = cfg.projects;
+  const r = await jira('POST', route`/rest/api/3/permissions/check`, {
+    accountId,
+    projectPermissions: [
+      { permissions: ['BROWSE_PROJECTS'], projects: [service, firmware].filter(Boolean).map((x) => Number(x.id)) },
+      { permissions: ['EDIT_ISSUES'], projects: [Number(service.id)] },
+    ],
+  });
+  const has = (permission, project) => !!project && (r.projectPermissions || []).some((x) => x.permission === permission && (x.projects || []).map(String).includes(String(project.id)));
+  return { browseService: has('BROWSE_PROJECTS', service), editService: has('EDIT_ISSUES', service), browseFirmware: has('BROWSE_PROJECTS', firmware) };
+}
+
+/** For the log: which access the person has, never who they are. */
+function accessText(perms) {
+  if (!perms) return 'access not checked';
+  return `access: ${[perms.browseService && 'cases', perms.editService && 'edit', perms.browseFirmware && 'firmware'].filter(Boolean).join(', ') || 'none'}`;
+}
+
+// 'enforce' refuses a call the person may not make; 'log' only logs it (used once, to confirm that real
+// Rovo and MCP calls carry the person in context.principal before refusing anything).
+const ACCESS = 'enforce';
 
 function issueKeyOf(payload) {
   const typed = String((payload && payload.issueKey) || '').trim().toUpperCase();
@@ -37,15 +66,34 @@ async function organisation() {
   return { cfg, organisation: { timeZone: 'Europe/Berlin', ...(cfg.organisation || {}) } };
 }
 
-/** Catch person-facing errors; log every call so the call shows up in forge logs. */
+/**
+ * Check the person asking, catch person-facing errors, and log every call so it shows up in forge logs.
+ * fn gets the input and { accountId, caseData }; caseData false means answer without case data.
+ */
 function action(name, fn) {
   return async (payload, context) => {
     const started = Date.now();
     try {
       const cfg = await getConfig();
-      if (!cfg.setupDone) return { error: 'CRA Desk is not set up on this site yet. A Jira admin can set it up in Apps > CRA Desk.' };
-      const out = await fn(inputOf(payload), context);
-      console.log(`action ${name}: ${out && out.error ? `error: ${out.error}` : 'ok'} (${Date.now() - started} ms)`);
+      if (!cfg.setupDone) return { error: 'CRA Desk is not set up on this site yet. A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.' };
+      const caller = callerOf(payload, context);
+      let perms = null;
+      if (caller.accountId) {
+        try {
+          perms = await permissionsOf(cfg, caller.accountId);
+        } catch (e) {
+          console.error(`action ${name}: the access check failed`, e);
+          if (ACCESS === 'enforce') return { error: 'CRA Desk could not check your access in Jira, so it answers nothing this time. Try again in a minute.' };
+        }
+      }
+      const verdict = accessVerdict(name, caller.accountId, perms, { service: cfg.projects.service.key, firmware: cfg.projects.firmware && cfg.projects.firmware.key });
+      const seen = `caller from ${caller.from}, ${accessText(perms)}`;
+      if (!verdict.allow) {
+        console.log(`action ${name}: ${ACCESS === 'enforce' ? 'refused' : 'would be refused'} (${seen})`);
+        if (ACCESS === 'enforce') return { error: verdict.reason };
+      }
+      const out = await fn(inputOf(payload), { accountId: caller.accountId, caseData: ACCESS === 'enforce' ? verdict.caseData : true });
+      console.log(`action ${name}: ${out && out.error ? `error: ${out.error}` : 'ok'} (${seen}, ${Date.now() - started} ms)`);
       return out;
     } catch (e) {
       if (e instanceof CaseError || e instanceof SbomError) {
@@ -98,11 +146,11 @@ function filterRows(rows, payload) {
 
 /* ------------------------------------------------------------ GET actions -- */
 
-export const checkExposure = action('check-exposure', async (p) => {
+export const checkExposure = action('check-exposure', async (p, who) => {
   const cveId = String(p.cveId || '').trim().toUpperCase();
   if (!CVE_RE.test(cveId)) throw new CaseError('Give a CVE ID such as CVE-2026-52910.');
   const listed = await exploitedListed(cveId);
-  const ref = await getCaseKey(cveId);
+  const ref = who.caseData ? await getCaseKey(cveId) : null;
   if (ref) {
     const doc = await loadCase({ id: String(ref.id), key: ref.key });
     if (doc) {
@@ -148,7 +196,8 @@ export const releaseGateAction = action('release-gate', async (p) => {
   let subject;
   if (p.sbom) {
     sbom = parseSbom(typeof p.sbom === 'string' ? p.sbom : JSON.stringify(p.sbom));
-    subject = sbom.subject && sbom.subject.name ? `${sbom.subject.name} ${sbom.subject.version || ''}`.trim() : 'the SBOM provided';
+    const named = p.product ? `${String(p.product).trim()} ${String(p.version || '').trim()}`.trim() : null;
+    subject = sbom.subject && sbom.subject.name ? `${sbom.subject.name} ${sbom.subject.version || ''}`.trim() : named ? `${named} (from the SBOM provided)` : 'the SBOM provided';
   } else if (p.product && p.version) {
     const fw = await getFirmware(firmwareKeyOf(String(p.product).trim(), String(p.version).trim()));
     if (!fw) throw new CaseError(`${p.product} ${p.version} is not a recorded firmware version. Pass the build's SBOM instead.`);
@@ -263,7 +312,7 @@ export const draftFields = action('draft-srp-fields', async (p) => {
 
 /* --------------------------------------------------------- UPDATE actions -- */
 
-export const saveFieldDraft = action('save-field-draft', async (p, context) => {
+export const saveFieldDraft = action('save-field-draft', async (p, who) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
   if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
@@ -271,7 +320,7 @@ export const saveFieldDraft = action('save-field-draft', async (p, context) => {
   const product = String(p.product || '').trim().toLowerCase();
   const n = product ? notes.find((x) => x.productName.toLowerCase().includes(product)) : notes.length === 1 ? notes[0] : null;
   if (!n) throw new CaseError(notes.length ? `Say which product: ${notes.map((x) => x.productName).join(', ')}.` : 'No notification is open on this case.');
-  const accountId = accountOf(p, context);
+  const { accountId } = who;
   const saved = setFieldValue(doc, { notificationId: n.id, fieldId: String(p.fieldId || '').trim(), value: p.value }, { by: accountId, origin: 'agent' });
   const cfg = await getConfig();
   await saveCase(cfg, ref, doc);
@@ -279,7 +328,7 @@ export const saveFieldDraft = action('save-field-draft', async (p, context) => {
   return { saved: true, case: ref.key, product: n.productName, fieldId: p.fieldId, note: 'Saved as an agent draft. The CRA case panel labels it "Drafted by the CRA Desk analyst agent; check it", and Revert restores the app draft.' };
 });
 
-export const recordDecision = action('record-decision', async (p, context) => {
+export const recordDecision = action('record-decision', async (p, who) => {
   const ref = await caseRefFor(p);
   const doc = await loadCase(ref);
   if (!doc) throw new CaseError(`${ref.key} is not a CRA Desk case.`);
@@ -294,7 +343,7 @@ export const recordDecision = action('record-decision', async (p, context) => {
   const versions = String(p.versions || '').split(/[,;\s]+/).map((v) => v.trim()).filter(Boolean);
   const rows = doc.analysis.rows.filter((r) => r.shipped && r.verdict.status !== 'not_affected' && (!product || r.product.toLowerCase().includes(product)) && (!versions.length || versions.includes(String(r.version))));
   if (!rows.length) throw new CaseError('No shipped firmware version on this case matches that product and those versions.');
-  const accountId = accountOf(p, context);
+  const { accountId } = who;
   const text = applyDecisions(doc, rows.map((r) => ({ firmwareKey: r.firmwareKey, status, justification })), { by: accountId, note: p.note || '', source: 'Rovo agent' });
   const cfg = await getConfig();
   await saveCase(cfg, ref, doc);

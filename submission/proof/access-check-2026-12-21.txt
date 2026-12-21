@@ -1,0 +1,21 @@
+# Access check on the Rovo actions and MCP tools (development 5.26.0, 21 Dec 2026, 07:07 UTC)
+#
+# The actions run as the app, so each call first checks the person asking with Jira's bulk permission
+# check (POST /rest/api/3/permissions/check, one call): BROWSE_PROJECTS on CRA and CRA2, EDIT_ISSUES on CRA.
+# These four calls came through the development test harness, which passes the account it is given in the
+# call context. Real Rovo and MCP calls carry the person in context.principal (see
+# forge-logs-mcp-client-2026-12-21.txt: "caller from principal").
+#
+# 1. A JSM customer of the CRA service desk (a fictional demo customer) asks get-case for CRA-5:
+#    answer: {"error":"You need access to CRA in Jira for this. CRA Desk answers only with what you can already see in Jira."}
+# 2. The same customer asks release-gate for Branch Router 3.0:
+#    answer: {"error":"You need access to CRA or CRA2 in Jira for this. CRA Desk answers only with what you can already see in Jira."}
+# 3. A call with no account at all asks find-cases:
+#    answer: {"error":"CRA Desk could not tell who is asking, so it shares nothing. Ask in Rovo chat on this site, or from an MCP client signed in to it."}
+# 4. The site admin asks find-cases: 5 cases.
+#
+# forge logs (account ids are never logged, only where the caller came from and which access it has):
+INFO    2026-12-21T07:07:16.288Z 656bf7ce-0744-482c-b7c2-b0fe0bf8de17 action get-case: refused (caller from context, access: none)
+INFO    2026-12-21T07:07:18.240Z ced6bd8f-0665-4930-944b-aa5fdea266f0 action release-gate: refused (caller from context, access: none)
+INFO    2026-12-21T07:07:19.158Z ae289411-c9e8-42d7-8d9f-9f09e9e9368b action find-cases: refused (caller from none, access not checked)
+INFO    2026-12-21T07:07:20.193Z e1cf41dc-ada9-452e-9220-6a8054aade3d action find-cases: ok (caller from context, access: cases, edit, firmware, 287 ms)

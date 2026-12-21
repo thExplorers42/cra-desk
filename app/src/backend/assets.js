@@ -54,10 +54,12 @@ export const TYPES = {
 
 const DEFAULT_TYPE_IDS = { text: 0, int: 1, textarea: 9, select: 10 };
 
+export const ASSETS_NEEDED = 'This site has no Assets, where CRA Desk keeps your products, firmware versions and SBOM components. Assets comes with Jira Service Management Standard, Premium and Enterprise, not with Free.';
+
 export async function getWorkspaceId() {
   const r = await jiraOrNull('GET', route`/rest/servicedeskapi/assets/workspace`);
   const id = r && r.values && r.values[0] && r.values[0].workspaceId;
-  if (!id) throw new Error('Assets is not available on this site. CRA Desk needs Jira Service Management with Assets.');
+  if (!id) throw new Error(ASSETS_NEEDED);
   return id;
 }
 

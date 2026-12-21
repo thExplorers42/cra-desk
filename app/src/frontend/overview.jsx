@@ -129,7 +129,7 @@ const App = () => {
 
   if (error) return <ErrorBox error={error} title="CRA overview could not load" />;
   if (!data) return <Loading />;
-  if (!data.setupDone) return <SectionMessage appearance="information" title="CRA Desk is not set up yet"><Text>A Jira admin can set it up in Apps › Manage your apps › CRA Desk.</Text></SectionMessage>;
+  if (!data.setupDone) return <SectionMessage appearance="information" title="CRA Desk is not set up yet"><Text>A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.</Text></SectionMessage>;
   const here = context && context.extension && context.extension.project && context.extension.project.key;
   if (here && data.projects.service && here !== data.projects.service) {
     return (

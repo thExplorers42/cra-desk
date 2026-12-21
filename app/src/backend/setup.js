@@ -3,7 +3,7 @@
 import { getAppContext } from '@forge/api';
 import { jira, jiraOrNull, route, EXPERIMENTAL } from './jira.js';
 import { getConfig, saveConfig } from './store.js';
-import { ensureAssetsModel } from './assets.js';
+import { ensureAssetsModel, getWorkspaceId, ASSETS_NEEDED } from './assets.js';
 
 export class SetupError extends Error {}
 
@@ -27,6 +27,17 @@ const DEFAULTS = {
   service: { key: 'CRA', name: 'CRA vulnerability desk' },
   firmware: { key: 'CRA2', name: 'CRA firmware releases' },
 };
+
+/** The Assets workspace, checked before anything is created, so a site without Assets is left untouched. */
+async function assetsWorkspace(cfg) {
+  if (cfg.assets && cfg.assets.workspaceId) return cfg.assets.workspaceId;
+  try {
+    return await getWorkspaceId();
+  } catch (e) {
+    if (e.status === 429 || e.status >= 500) throw e; // a passing problem, not a missing product
+    throw new SetupError(`${ASSETS_NEEDED} Nothing was created.`);
+  }
+}
 
 function validKey(k) {
   return /^[A-Z][A-Z0-9]{1,9}$/.test(k);
@@ -162,6 +173,7 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
   if (sKey === fKey) throw new SetupError('The service project and the firmware project need different keys.');
 
   const fields = await findAppFields();
+  const workspaceId = await assetsWorkspace(cfg);
   cfg.fields = fields;
   const info = await jira('GET', route`/rest/api/3/serverInfo`);
   cfg.siteUrl = String(info.baseUrl || '').replace(/\/$/, '') || null;
@@ -207,7 +219,7 @@ export async function runSetup({ accountId, serviceKey, firmwareKey, report = as
   await saveConfig(cfg);
   await report(`Firmware project ${firmware.key} ready`);
 
-  cfg.assets = await ensureAssetsModel(cfg.assets || {});
+  cfg.assets = await ensureAssetsModel({ ...(cfg.assets || {}), workspaceId });
   cfg.setupDone = true;
   cfg.setupAt = new Date().toISOString();
   cfg.organisation = cfg.organisation || { timeZone: 'Europe/Berlin', primaryRep: accountId || null, backupRep: null, manufacturer: '', mainEstablishment: '' };

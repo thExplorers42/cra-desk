@@ -46,7 +46,10 @@ export async function startJob(type, payload = {}, by = null, { beforePush } = {
 export { getJob };
 
 function summarise(type, r) {
-  if (type === 'setup') return { text: 'Setup complete.' };
+  if (type === 'setup') {
+    const key = r && r.projects && r.projects.service ? r.projects.service.key : 'the service project';
+    return { text: `Setup complete. JSM gives every new service project two SLAs, "Time to first response" and "Time to resolution". They are not CRA deadlines: CRA Desk's clocks are in the case panel, the CRA next deadline field and the CRA overview. If the SLAs distract, remove them in ${key} under Space settings › SLAs.` };
+  }
   if (!r) return null;
   if (type === 'check' || type === 'demo' || type === 'nightly') {
     const c = r.check || r;

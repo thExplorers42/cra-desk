@@ -1,0 +1,21 @@
+# The demo-load job's own progress steps (scripts/harness.sh job-status), 21 Dec 2026, development 5.27.0, during scripts/demo-reset.sh.
+# The first check read the lists at 08:36:31.067 and opened the fifth case at 08:36:37.947 UTC: under 7 seconds.
+# (An earlier run the same day, 04:17:58 to 04:18:06 UTC, took 8 seconds.)
+
+started 2026-12-21T08:36:18.251Z
+2026-12-21T08:36:19.157Z 3 products ready in Assets
+2026-12-21T08:36:22.243Z Firmware Edge Gateway 3.4 ready (1 of 7)
+2026-12-21T08:36:24.083Z Firmware Edge Gateway 4.1 ready (2 of 7)
+2026-12-21T08:36:25.181Z Firmware Branch Router 2.8 ready (3 of 7)
+2026-12-21T08:36:27.332Z Firmware Branch Router 3.0 ready (4 of 7)
+2026-12-21T08:36:28.444Z Firmware Branch Router 3.1 ready (5 of 7)
+2026-12-21T08:36:29.511Z Firmware Wi-Fi 6 Access Point 1.2 ready (6 of 7)
+2026-12-21T08:36:29.910Z Firmware Wi-Fi 6 Access Point 1.6 ready (7 of 7)
+2026-12-21T08:36:31.067Z Read the exploited lists: 1896 CVEs (EUVD ok, CISA KEV ok)
+2026-12-21T08:36:31.130Z 178 exploited CVEs added since 2026-09-11; 5 name a product in your firmware
+2026-12-21T08:36:32.682Z Opened CRA-1: CVE-2026-53266 · Linux kernel · suggested not affected (vulnerable code not present)
+2026-12-21T08:36:34.073Z Opened CRA-2: CVE-2025-39964 · Linux kernel · suggested not affected (vulnerable code not present)
+2026-12-21T08:36:35.387Z Opened CRA-3: CVE-2025-39682 · Linux kernel · suggested not affected (vulnerable code not present)
+2026-12-21T08:36:36.637Z Opened CRA-4: CVE-2026-46300 · Linux kernel · suggested not affected (vulnerable code not in execute path)
+2026-12-21T08:36:37.947Z Opened CRA-5: CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected
+finished 2026-12-21T08:36:38.102Z done

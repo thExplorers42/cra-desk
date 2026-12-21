@@ -2,7 +2,7 @@
 // Nothing here starts a legal clock. Cases open as "Needs assessment".
 import { getEuvdExploited, getCisaKev, getNvdCve, getCveRecord, getNvdKevPage } from './sources.js';
 import { getConfig, loadFirmware, loadIndex, saveIndex, getSyncState, saveSyncState, getCachedCve5, cacheCve5 } from './store.js';
-import { analyseCve, distinctProducts } from '../engine/triage.js';
+import { analyseCve, distinctProducts, oldestListedFirst } from '../engine/triage.js';
 import { compactCve, buildIndex, toCpeMatches } from '../engine/kevindex.js';
 import { newCaseDoc, createCaseIssue, saveCase, loadCase, rememberCase, caseForCve, analysisForDoc, LISTED_BY } from './cases.js';
 import { addTrail } from '../engine/casework.js';
@@ -87,7 +87,7 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
   result.exploited = signals.size;
   await report(`Read the exploited lists: ${signals.size} CVEs (EUVD ${result.sources.euvd && result.sources.euvd.ok ? 'ok' : 'unavailable'}, CISA KEV ${result.sources.cisaKev && result.sources.cisaKev.ok ? 'ok' : 'unavailable'})`);
 
-  let candidates = [...signals.values()].filter((s) => s.dateAdded && s.dateAdded >= since);
+  let candidates = [...signals.values()].filter((s) => s.dateAdded && s.dateAdded >= since).sort(oldestListedFirst);
   if (only) candidates = candidates.filter((s) => only.includes(s.cveId));
   result.candidates = candidates.length;
 

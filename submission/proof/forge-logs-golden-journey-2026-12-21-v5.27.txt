@@ -1,0 +1,40 @@
+# forge logs -e development for that run (08:32-08:33 UTC on 2026-12-21, development 5.27.0). 0 ERROR or WARN lines. "caller from context" lines are the harness's calls, which carry the admin's account; real Rovo and MCP calls show "caller from principal" (forge-logs-mcp-client-2026-12-21.txt, rovo-chat-2026-12-21.md).
+
+INFO    2026-12-21T08:32:12.495Z 2ab37a5b-19e9-42f6-b344-ee81d5149c54 find-cases: 1 cases
+INFO    2026-12-21T08:32:12.496Z 2ab37a5b-19e9-42f6-b344-ee81d5149c54 action find-cases: ok (caller from context, access: cases, edit, firmware, 318 ms)
+INFO    2026-12-21T08:32:12.497Z 2ab37a5b-19e9-42f6-b344-ee81d5149c54 harness action find-cases: ok (319 ms)
+INFO    2026-12-21T08:32:13.856Z 550a55da-bc65-417c-8750-9bce1ddb50eb harness panel getCase: ok (430 ms)
+INFO    2026-12-21T08:32:20.105Z a0696f2f-517a-44cf-a8eb-862b3b43938e harness panel getCase: ok (300 ms)
+INFO    2026-12-21T08:32:22.662Z 40fc446f-4a32-4cc2-aa01-0d28b4370736 report CRA-6: suggested as evidence for CRA-5 (strong: mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation ("exploited", "rooted", "compromised"))
+INFO    2026-12-21T08:32:26.469Z 7f039a7d-c6e0-4f4c-9d19-8f017078c354 harness panel getCase: ok (389 ms)
+INFO    2026-12-21T08:32:29.656Z b93bcd5b-829f-4ffe-9bc9-c71cc35de280 harness panel linkEvidence: ok (2399 ms)
+INFO    2026-12-21T08:32:31.036Z e1888b84-2c5e-45fb-9c38-3bc580056056 harness panel getCase: ok (296 ms)
+INFO    2026-12-21T08:32:33.265Z 29fd0697-7bd7-4966-908a-77cad4f25ca5 harness panel decide: ok (1205 ms)
+INFO    2026-12-21T08:32:36.615Z e4882a64-d721-4e0b-af8c-5074276c7b39 harness panel planFix: ok (2382 ms)
+INFO    2026-12-21T08:32:39.533Z 88ab9927-da43-4d62-8f81-60dc130e6125 harness panel recordAwareness: ok (1836 ms)
+INFO    2026-12-21T08:32:40.880Z f091a471-d49c-4cd2-8a4c-decf28900e5c harness panel getDraft: ok (241 ms)
+INFO    2026-12-21T08:32:42.163Z 56769d6c-efdb-448f-a7d7-9047989964e9 draft-srp-fields CRA-5 Branch Router notification: 0 missing
+INFO    2026-12-21T08:32:42.164Z 56769d6c-efdb-448f-a7d7-9047989964e9 action draft-srp-fields: ok (caller from context, access: cases, edit, firmware, 323 ms)
+INFO    2026-12-21T08:32:42.165Z 56769d6c-efdb-448f-a7d7-9047989964e9 harness action draft-srp-fields: ok (324 ms)
+INFO    2026-12-21T08:32:43.742Z 260fcdd3-bd58-4b27-a8ea-1cb3c8c3a304 save-field-draft CRA-5 Branch Router field v21: saved (319 chars)
+INFO    2026-12-21T08:32:43.743Z 260fcdd3-bd58-4b27-a8ea-1cb3c8c3a304 action save-field-draft: ok (caller from context, access: cases, edit, firmware, 633 ms)
+INFO    2026-12-21T08:32:43.744Z 260fcdd3-bd58-4b27-a8ea-1cb3c8c3a304 harness action save-field-draft: ok (633 ms)
+INFO    2026-12-21T08:32:44.792Z 7939f6a3-b87c-4121-90fc-a79c1deaaf56 harness panel getDraft: ok (247 ms)
+INFO    2026-12-21T08:32:46.734Z 119db445-7afc-4bc0-9f08-8f71dd67a8b3 harness panel recordSubmission: ok (1128 ms)
+INFO    2026-12-21T08:32:49.470Z 7cba4f52-25f3-4bc2-a7da-2f9e012a4dd4 release-gate Branch Router 3.1: PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T08:32:49.471Z 7cba4f52-25f3-4bc2-a7da-2f9e012a4dd4 action release-gate: ok (caller from context, access: cases, edit, firmware, 595 ms)
+INFO    2026-12-21T08:32:49.472Z 7cba4f52-25f3-4bc2-a7da-2f9e012a4dd4 harness action release-gate: ok (595 ms)
+INFO    2026-12-21T08:32:51.931Z c5eedca1-45c2-43fc-aa87-33e26f3d9b9d harness panel getCase: ok (269 ms)
+INFO    2026-12-21T08:32:54.374Z 3d08e7b6-9de0-4192-81ee-8668bfe247f6 version released Branch Router 3.1: CRA-5 (Branch Router), final report clock started; Branch Router 3.1 is now on the market
+INFO    2026-12-21T08:32:58.536Z 25203a1f-9324-4191-a408-df444590bdea harness panel getCase: ok (308 ms)
+INFO    2026-12-21T08:33:00.456Z 38274506-b594-4866-bfd8-d018f1af1277 harness reminders: ok (712 ms)
+INFO    2026-12-21T08:33:01.936Z 114c0c12-e381-410a-9810-1bb9f2da11ef harness overview: ok (317 ms)
+INFO    2026-12-21T08:33:03.384Z 006f3c52-c302-4a58-8e51-3f5039710dc4 list-deadlines: 2 open stages, 0 waiting
+INFO    2026-12-21T08:33:03.385Z 006f3c52-c302-4a58-8e51-3f5039710dc4 action list-deadlines: ok (caller from context, access: cases, edit, firmware, 244 ms)
+INFO    2026-12-21T08:33:03.386Z 006f3c52-c302-4a58-8e51-3f5039710dc4 harness action list-deadlines: ok (244 ms)
+INFO    2026-12-21T08:33:04.627Z 43068793-cb5b-4e52-a672-b7e3dd298cc8 find-cases: 1 cases
+INFO    2026-12-21T08:33:04.628Z 43068793-cb5b-4e52-a672-b7e3dd298cc8 action find-cases: ok (caller from context, access: cases, edit, firmware, 259 ms)
+INFO    2026-12-21T08:33:04.629Z 43068793-cb5b-4e52-a672-b7e3dd298cc8 harness action find-cases: ok (259 ms)
+INFO    2026-12-21T08:33:05.913Z c72f055e-5dd1-4c1d-b0e5-110a0791505c harness panel getCase: ok (270 ms)
+INFO    2026-12-21T08:33:09.664Z 2f34f1bc-3267-43dd-a50a-8cf4591fd216 harness panel decide: ok (1103 ms)
+INFO    2026-12-21T08:33:12.861Z 1909423b-c58e-48de-8c72-39e8dcffce0c harness panel closeCase: ok (1638 ms)

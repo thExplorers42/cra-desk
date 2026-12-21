@@ -78,6 +78,15 @@ function rowSuggestion(verdict, exposure) {
 }
 
 /**
+ * The order in which a check opens cases: oldest listing first; on the same listing day, the highest CVE ID first.
+ * A CVE listed later opens a later case, so on a fresh site the existing keys stay the same, and the order never
+ * depends on how a feed sorts its file.
+ */
+export function oldestListedFirst(a, b) {
+  return String(a.dateAdded).localeCompare(String(b.dateAdded)) || String(b.cveId).localeCompare(String(a.cveId), 'en', { numeric: true });
+}
+
+/**
  * @param {object} input
  * @param {object} input.signal { cveId, euvdId?, dateAdded, sources?, vendorProject?, product?, name?, description? }
  * @param {object} [input.nvd] NVD API 2.0 "cve" object

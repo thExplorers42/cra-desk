@@ -1,0 +1,33 @@
+# forge logs -e development, 21 Dec 2026, 07:00-07:07 and 08:31 UTC: calls from a real MCP client
+# Only invocations without a test-harness line are kept. Site host and e-mail addresses masked (none occur).
+# 07:00 list-deadlines and find-cases: the coordinator's first calls (development 5.24.0, access check logging only).
+# 07:02 release-gate: first full-SBOM call (5.25.0, access check enforced). 07:05-07:06: the proof calls (5.26.0).
+
+INFO    2026-12-21T07:00:06.771Z 7d485bee-9fed-4c76-bc19-1c6d0efee9aa list-deadlines: 0 open stages, 0 waiting
+INFO    2026-12-21T07:00:06.772Z 7d485bee-9fed-4c76-bc19-1c6d0efee9aa action list-deadlines: ok (caller from principal, access: cases, edit, firmware, 655 ms)
+INFO    2026-12-21T07:00:10.260Z b127d4ba-b1a8-4867-b738-3e57d42599f4 find-cases: 5 cases
+INFO    2026-12-21T07:00:10.261Z b127d4ba-b1a8-4867-b738-3e57d42599f4 action find-cases: ok (caller from principal, access: cases, edit, firmware, 652 ms)
+INFO    2026-12-21T07:02:44.404Z fd292134-0d15-4324-b58b-e22d43faccc9 release-gate the SBOM provided: PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T07:02:44.405Z fd292134-0d15-4324-b58b-e22d43faccc9 action release-gate: ok (caller from principal, access: cases, edit, firmware, 617 ms)
+INFO    2026-12-21T07:05:47.159Z 5ca8565e-b4b8-4d48-840e-2504e4fede92 release-gate Branch Router 3.1 (from the SBOM provided): PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T07:05:47.160Z 5ca8565e-b4b8-4d48-840e-2504e4fede92 action release-gate: ok (caller from principal, access: cases, edit, firmware, 757 ms)
+INFO    2026-12-21T07:05:52.661Z 8c1ff9a7-285c-42b6-972d-9212c3855dcb release-gate Branch Router 3.0: FAIL, 3 findings, 2 to review, 84 not checked
+INFO    2026-12-21T07:05:52.662Z 8c1ff9a7-285c-42b6-972d-9212c3855dcb action release-gate: ok (caller from principal, access: cases, edit, firmware, 315 ms)
+INFO    2026-12-21T07:05:57.982Z 062ff581-0ca9-4578-b749-3fd6b39ab169 check-exposure CVE-2026-52910: case CRA-5, 3 rows
+INFO    2026-12-21T07:05:57.983Z 062ff581-0ca9-4578-b749-3fd6b39ab169 action check-exposure: ok (caller from principal, access: cases, edit, firmware, 593 ms)
+INFO    2026-12-21T07:06:03.188Z 4e758763-06ee-438a-b5f0-02991e16ebd0 get-case CRA-5: Needs assessment
+INFO    2026-12-21T07:06:03.189Z 4e758763-06ee-438a-b5f0-02991e16ebd0 action get-case: ok (caller from principal, access: cases, edit, firmware, 660 ms)
+INFO    2026-12-21T07:06:08.693Z ad4c29a0-5f49-4a00-a27e-f2ee087ebd93 find-cases: 5 cases
+INFO    2026-12-21T07:06:08.694Z ad4c29a0-5f49-4a00-a27e-f2ee087ebd93 action find-cases: ok (caller from principal, access: cases, edit, firmware, 659 ms)
+INFO    2026-12-21T07:06:14.264Z 96cb669c-7a7c-446d-a347-97ff51177182 list-deadlines: 0 open stages, 0 waiting
+INFO    2026-12-21T07:06:14.265Z 96cb669c-7a7c-446d-a347-97ff51177182 action list-deadlines: ok (caller from principal, access: cases, edit, firmware, 636 ms)
+INFO    2026-12-21T07:06:19.569Z f0e453b3-fcce-4331-bed2-6e5eb497d153 action draft-srp-fields: No notification is open on CRA-5. A person records awareness in the CRA case panel first; until then no clock runs and nothing needs drafting.
+
+# After scripts/demo-reset.sh at 08:29 UTC (the CRA and CRA2 projects deleted and created again; the installation kept), development 5.27.0:
+# the same MCP client, no new sign-in, so the admin's MCP tools setting survived the reset.
+INFO    2026-12-21T08:31:33.289Z e9f1da35-4e5e-4f14-9afb-a913ee3cd2de find-cases: 5 cases
+INFO    2026-12-21T08:31:33.290Z e9f1da35-4e5e-4f14-9afb-a913ee3cd2de action find-cases: ok (caller from principal, access: cases, edit, firmware, 677 ms)
+INFO    2026-12-21T08:31:36.615Z 549e2bfc-9526-4e95-8d10-110d567a95d8 release-gate Branch Router 3.1 (from the SBOM provided): PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T08:31:36.616Z 549e2bfc-9526-4e95-8d10-110d567a95d8 action release-gate: ok (caller from principal, access: cases, edit, firmware, 574 ms)
+INFO    2026-12-21T08:31:38.317Z f618956c-b1b6-4b1b-a4b4-63d6987ca3a9 release-gate Branch Router 3.0: FAIL, 3 findings, 2 to review, 84 not checked
+INFO    2026-12-21T08:31:38.318Z f618956c-b1b6-4b1b-a4b4-63d6987ca3a9 action release-gate: ok (caller from principal, access: cases, edit, firmware, 283 ms)

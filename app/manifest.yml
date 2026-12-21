@@ -182,7 +182,9 @@ modules:
           title: Product
           type: string
           required: false
-          description: A recorded product name, used with version instead of an SBOM.
+          description: >-
+            A recorded product name, used with version instead of an SBOM. With an
+            SBOM, it only names the build in the answer.
         version:
           title: Firmware version
           type: string

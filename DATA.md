@@ -60,7 +60,7 @@ Live data verified on 2026-12-21 for the demo CVE:
 3. **Candidate × component → verdict.** `app/src/engine/match.js` evaluates the CNA record and the NVD configurations against each component's version. Every verdict carries its rule ("5.15.189 is inside 4.5 ≤ v, below the 5.15.210 fix"), its source, the fixed version on the same branch, and a conflict flag when the two sources disagree.
 4. **Verdict → code presence.** `app/src/engine/exposure.js` maps the CVE's `programFiles` to kernel subsystems, then checks the SBOM for the module packages that ship them. The result is a suggestion with a confidence and the evidence: the list of packages it looked for, and the kernel config option to confirm. A person confirms it.
 
-Tests: `cd app && npm test` runs 24 tests against these real files: CNA and NVD ranges for 8 kernels, the two-block CVE-2026-53266 record, the coarse CVE-2024-1086 record, OpenSSH letter-suffix versions, real SBOM parsing, and the code-presence check.
+Tests: `cd app && npm test` runs 90 tests. The engine tests use these real files: CNA and NVD ranges for 8 kernels, the two-block CVE-2026-53266 record, the coarse CVE-2024-1086 record, OpenSSH letter-suffix versions, real SBOM parsing, and the code-presence check.
 
 ## 4. What is synthetic (and labelled so in the product)
 

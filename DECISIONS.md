@@ -245,3 +245,38 @@ Each entry: date, decision, why, alternatives rejected.
   - The flow uses the UI's own words and has eight boxes. Blue boxes are what CRA Desk does and yellow ones what a person does. It is split at the point where a person records awareness, because nothing before it starts a legal clock.
   - The architecture shows only what runs. There is no Forge LLM box: the app does not call one. The Rovo agent runs on Rovo, and the drafts' facts come from the app's actions. Thick arrows mark where a person decides, the dotted one the hand submission on the SRP.
   - Labels avoid characters that break Mermaid (no semicolons, no `#`), and wide boxes come from a `wrappingWidth` directive in the diagram, so GitHub draws them the same way. Every block in README.md, DEVPOST.md and ARCHITECTURE.md was rendered with mermaid-cli 12.2 (Mermaid 11) without errors.
+
+### 2026-12-21: Agent and MCP answers follow the caller's Jira permissions
+- **Why:** Rovo actions and MCP tools run as the app, which can read every case. Without a check, anyone who can reach the agent or the MCP endpoint on the site (a JSM customer included) could read case details. The final review (REVIEW-FINAL.md) asked to make the agent answer with what the person can see.
+- **What:**
+  - `src/engine/access.js` holds the rules, tested on their own: case data needs Browse in the service project; the release gate and the exposure check also answer someone who can browse only the firmware project (a build engineer), without case data; saving a field draft or a decision needs Edit in the service project; a call without a person gets nothing.
+  - `src/backend/actions.js` asks Jira once per call (`POST /rest/api/3/permissions/check`, as the app, for the caller's account id) and refuses with a sentence that names the missing project access.
+  - It was first deployed logging only (5.24.0), to confirm on real calls where the person arrives. Real Rovo chat and MCP calls both carry them in `context.principal`; then it was enforced (5.25.0).
+- **Rejected:** reading as the user (`asUser`) instead. The case documents live in app storage, which has no per-user permissions, so a permission check up front is the gate either way.
+
+### 2026-12-21: Cases open oldest listing first; same day, highest CVE ID first
+- **Why:** the judge guide and the film name cases by key. A CVE listed after our demo day must not take an earlier key on a judge's fresh site, and the order must not depend on how a feed sorts its file.
+- **What:** `oldestListedFirst` in `src/engine/triage.js`. A first version broke same-day ties by the CISA KEV file order; on the live run that swapped CRA-1 and CRA-2 against the keys in the film and the docs, so ties now go by CVE ID, highest first (numeric), which gives the keys the film shows.
+
+### 2026-12-21: Over MCP, the gate is for a build engineer's agent, not CI
+- **Why:** the Forge MCP endpoint signs in a person with OAuth 2.1. A pipeline with no person signed in cannot call it today, so "CI" would be a claim we cannot show.
+- **What:** DEVPOST, JUDGE-INSTALL and the release-gate SKILL.md speak of the build engineer's coding agent, which runs the release script and stops it on fail or review. An unattended pipeline (a signed web trigger) is in "What's next". With an SBOM, `product` only names the build in the answer.
+
+### 2026-12-21: A shorter Exposure tab
+- **What:** one summary line on top ("4 in range · 2 have the fix · 1 not shipped yet"); the code-presence reason said once when it holds for every version in range; a short verdict per row ("Fixed in kernel 6.12.94") with the full rule on hover; "Suggested: affected" with the reasoning on hover, next to Decide. The footer says "Point at a verdict to read its rule."
+- **Why:** the review found the tab repeated the same long sentence on every row. The rule and source are still one hover away, and the History keeps them.
+
+### 2026-12-21: First-run friction, without an issue context module
+- **What:** Set up's success message explains that JSM's two default SLAs are not CRA deadlines and where to remove them; the admin overview says where the CRA case button is and how to keep the panel open on every case. Set up checks for Assets before it creates anything and says plainly which plans include it.
+- **Rejected:** a `jira:issueContext` module for the case state. In the real browser the "CRA status" field already shows in the work item's details ("Needs assessment"), and "CRA next deadline" once a clock runs, so a second place would repeat it.
+
+### 2026-12-21: Gallery from real frames; the MCP image typeset from a real transcript
+- **What:** seven images in `submission/gallery/`: six crops of real screenshots from the shared signed-in browser (no account name or avatar, no other apps' spaces, no SLA panel, no cookie banner) and one MCP client run.
+- **Why the MCP image is typeset:** a screenshot of a terminal window would mean bringing another app to the front on the user's screen. The transcript is from a real run (08:39 UTC, with its `forge logs` lines in `submission/proof/`), and the image shows that text unchanged.
+
+### 2026-12-21: The film says "the code is built in" right after the twist
+- **What:** beat 5 now says "and the code is built in: core networking", over the Exposure tab's code-presence line, about ten seconds after "This time, the answer was already there." It drops "It took eight seconds" to keep every beat under 125 words a minute. The measured time (under 8 s from reading the lists to the fifth case) stays in DEVPOST with its proof.
+- **Why:** code presence is the part no other tool does, and the review found it arrived too late (1:10), after the twist had passed.
+
+### 2026-12-21: The test harness web trigger stays in the production manifest
+- **Why:** Forge has one manifest for all environments; leaving the module out of production needs a build step that makes production differ from what was tested, the day before the deadline. The harness answers 404 unless its key is set, and production has no variables. ARCHITECTURE.md says so.

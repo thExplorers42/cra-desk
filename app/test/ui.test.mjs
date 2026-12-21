@@ -151,6 +151,10 @@ test('case panel: a new case that needs assessment renders, and every button wor
     assert.ok(text.includes(s), `panel text should include "${s}"`);
   }
   assert.ok(!text.includes('Reporting'), 'a new case is not reporting');
+  // The Exposure tab leads with one line, says the shared code-presence reason once, and keeps each verdict short.
+  assert.ok(text.includes('4 in range · 2 have the fix · 1 not shipped yet'), 'the exposure summary line');
+  assert.equal(text.split('net/core/filter.c is core networking').length - 1, 1, 'the code-presence reason is said once');
+  assert.ok(text.includes('Fixed in kernel 6.12.94') && text.includes('Includes the fix (kernel 6.6.143)'), 'short verdicts per version');
 });
 
 test('case panel: awareness for another product does not offer a product whose clocks already run', async () => {
@@ -206,6 +210,8 @@ test('case panel: report, closed and empty work items, and a failing backend', a
   assert.ok(report.text.includes('CRA-5'), 'the report panel names the linked case');
   const closed = await clickEverything('panel', panelInvoke(fixture('panel-closed')));
   assert.ok(/closed/i.test(closed.text), 'a closed case says it is closed');
+  assert.ok(closed.text.includes('4 in range without the vulnerable code · 2 have the fix · 1 not shipped yet'), 'the ebtables case summary line');
+  assert.ok(closed.text.includes('Code presence, for every version in range: net/bridge/netfilter/ebt_snat.c is ebtables'), 'the ebtables reason, once');
   const none = await render('panel', panelInvoke({ mode: 'none', message: 'CRA Desk has nothing on this work item.' }));
   assert.ok(textOf(none.r.toJSON()).includes('nothing on this work item'));
   const failing = await render('panel', async () => ({ error: 'The case could not be read.' }));

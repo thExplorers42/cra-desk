@@ -2,12 +2,13 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import ForgeReconcilerModule, {
   Badge, Box, Button, ButtonGroup, Checkbox, DatePicker, DynamicTable, Heading, Inline, Label, Link, LoadingButton, Lozenge, Modal, ModalBody,
   ModalFooter, ModalHeader, ModalTitle, ModalTransition, RadioGroup, RequiredAsterisk, SectionMessage, SectionMessageAction, Select, Stack, Strong,
-  Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, User,
+  Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, Tooltip, User,
 } from '@forge/react';
 import { events } from '@forge/bridge';
 import { call, Section, Muted, Loading, ErrorBox, StateLozenge, FirmwareLozenge, fmt, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
+import { exposureLine, shortVerdict, sharedCodeReason } from '../engine/exposureview.js';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -134,6 +135,7 @@ function DecideModal({ data, preset, onClose, act }) {
 
 function ExposureTab({ data, act, open }) {
   const c = data.case;
+  const shared = sharedCodeReason(c.rows);
   const rows = c.rows.map((r) => {
     const v = VERDICT[r.verdict.status] || VERDICT.unknown;
     const d = r.decision ? DECISION[r.decision.status] : null;
@@ -155,8 +157,8 @@ function ExposureTab({ data, act, open }) {
           content: (
             <Stack space="space.050" alignInline="start">
               <Lozenge appearance={v.appearance}>{v.label}</Lozenge>
-              <Text size="small">{r.verdict.explanation}</Text>
-              {r.exposure && r.exposure.reasons && r.exposure.reasons.length ? <Muted>{r.exposure.reasons[0]}</Muted> : null}
+              <Tooltip content={r.verdict.explanation}><Text size="small">{shortVerdict(r)}</Text></Tooltip>
+              {!shared && r.exposure && r.exposure.reasons && r.exposure.reasons.length ? <Muted>{r.exposure.reasons[0]}</Muted> : null}
             </Stack>
           ),
         },
@@ -172,7 +174,9 @@ function ExposureTab({ data, act, open }) {
             </Stack>
           ) : r.needsDecision ? (
             <Stack space="space.050" alignInline="start">
-              <Text size="small">{r.suggestion ? r.suggestion.text : 'Needs a decision.'}</Text>
+              {r.suggestion && DECISION[r.suggestion.status] ? (
+                <Tooltip content={r.suggestion.text}><Text size="small">{`Suggested: ${DECISION[r.suggestion.status].label.toLowerCase()}`}</Text></Tooltip>
+              ) : <Text size="small">Needs a decision.</Text>}
               <Button spacing="compact" onClick={() => open('decide', { keys: [r.firmwareKey], status: r.suggestion && r.suggestion.status ? r.suggestion.status : 'affected' })}>Decide</Button>
             </Stack>
           ) : (
@@ -184,11 +188,15 @@ function ExposureTab({ data, act, open }) {
   });
   return (
     <Stack space="space.200">
+      <Stack space="space.050">
+        <Text><Strong>{exposureLine(c.rows)}</Strong></Text>
+        {shared ? <Text>{`Code presence, for every version in range: ${shared}`}</Text> : null}
+      </Stack>
       <DynamicTable
-        head={{ cells: [{ key: 'fw', content: 'Firmware', width: 24 }, { key: 'verdict', content: 'Verdict and evidence', width: 50 }, { key: 'decision', content: 'Decision', width: 26 }] }}
+        head={{ cells: [{ key: 'fw', content: 'Firmware', width: 30 }, { key: 'verdict', content: shared ? 'Verdict' : 'Verdict and evidence', width: 36 }, { key: 'decision', content: 'Decision', width: 34 }] }}
         rows={rows}
       />
-      <Muted>{`Verdicts compare each SBOM component version with the affected ranges of the ${c.sources && c.sources.cna ? `CVE record of ${c.sources.cnaName}` : 'CVE record'} and NVD (analysed ${fmt(c.analysedAt, c.timeZone)}). A person confirms every decision.`}</Muted>
+      <Muted>{`Verdicts compare each SBOM component version with the affected ranges of the ${c.sources && c.sources.cna ? `CVE record of ${c.sources.cnaName}` : 'CVE record'} and NVD (analysed ${fmt(c.analysedAt, c.timeZone)}). Point at a verdict to read its rule. A person confirms every decision.`}</Muted>
     </Stack>
   );
 }

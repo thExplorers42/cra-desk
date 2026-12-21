@@ -1,6 +1,6 @@
 ---
 name: cra-desk-release-gate
-description: Before a firmware release is tagged, shipped or published, ask CRA Desk (an Atlassian Forge app, over MCP) whether the build contains an actively exploited vulnerability, and report what could not be checked. Use when a user or a CI job is about to release firmware or another product with digital elements, asks "may this build ship?", "is version X affected by CVE-Y?", or "which CRA deadlines are due?", and the CRA Desk MCP tools are connected.
+description: Before a firmware release is tagged, shipped or published, ask CRA Desk (an Atlassian Forge app, over MCP) whether the build contains an actively exploited vulnerability, and report what could not be checked. Use when a user, or a coding agent working for a build engineer, is about to release firmware or another product with digital elements, asks "may this build ship?", "is version X affected by CVE-Y?", or "which CRA deadlines are due?", and the CRA Desk MCP tools are connected.
 license: MIT
 metadata:
   app: cra-desk
@@ -13,21 +13,21 @@ CRA Desk keeps a company's firmware versions and their SBOMs in Jira Service Man
 
 ## Setup (once)
 
-1. A site admin enables the tools: admin.atlassian.com, then **Apps › Sites ›** the site **› Connected apps › CRA Desk › View app details › Enable tools**.
-2. Add the remote MCP server `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c` to your client and sign in with OAuth. For Claude Code: `claude mcp add --transport http cra-desk <url>`, then `/mcp`.
+1. A site admin enables the tools: admin.atlassian.com, then **Apps › Sites ›** the site **› Connected apps › CRA Desk › View app details**. Under "Expose tools to MCP-compatible apps", choose **Enable tools**.
+2. Add the remote MCP server `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c` to your client and sign in with your Atlassian account (OAuth). For Claude Code: `claude mcp add --transport http cra-desk <url>`, then `/mcp`. CRA Desk answers with what that account can see in Jira: the gate needs access to the firmware project or the service project, and case details need the service project.
 3. The tools: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. All of them only read.
 
 ## Gate a build
 
 1. **Find the SBOM of the build** (CycloneDX 1.2–1.6 or SPDX 2.x JSON). Prefer the SBOM produced by this build over a recorded version, because it is what will ship. Look in the build output. Examples: OpenWrt writes `*.bom.cdx.json` next to the images in `bin/targets/<target>/<subtarget>/`. Yocto's `create-spdx-2.2` class writes SPDX 2.2 JSON to the image deploy directory (SPDX 3 is not read). For Buildroot, generate CycloneDX from `make show-info`.
 2. **Call `release-gate`:**
-   - with `{"sbom": "<the JSON text>"}`;
+   - with `{"sbom": "<the JSON text>"}`, and optionally `"product": "<name and version>"` to name the build in the answer;
    - or, when the user names a firmware version that CRA Desk already records, with `{"product": "<product>", "version": "<version>"}`.
 3. **Act on `result`:**
    - `pass`: say the build may ship as far as exploited vulnerabilities go. Quote the `summary`, including how many packages were **not checked** (no CPE in the SBOM) and how many exploited CVEs have no product data yet. Never call a build "secure", "compliant" or "certified".
    - `review`: do not ship yet. List each item in `review` (CVE, component, reason). These are matches the data cannot settle on its own, for example a vendor-specific version. Ask the product security lead to decide in CRA Desk.
    - `fail`: stop the release. List each finding: CVE, component and version, `explanation`, `fixedIn`, and `onListSince`. Suggest updating the component to the fixed version. If the release must go ahead, that is the security lead's decision, not yours.
-4. **In CI,** exit non-zero on `fail` and `review`. Print the summary and the findings, so the log is the record of what was checked.
+4. **When you run the release script for the user,** stop it on `fail` and `review` (exit non-zero), and print the summary and the findings, so the log records what was checked. The MCP connection signs in a person; a pipeline with no person signed in cannot call these tools today.
 
 ## Other questions
 

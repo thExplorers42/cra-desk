@@ -2,6 +2,8 @@
 
 **A vulnerability desk in Jira Service Management for makers of connected products under the EU Cyber Resilience Act (CRA).**
 
+*The list starts the investigation; you start the clock.*
+
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart TD
@@ -136,13 +138,17 @@ The diagram sources and PNG copies are in [submission/diagrams/](submission/diag
 
 UI Kit only (`render: native`), Forge KVS for case documents, runtime nodejs24.x.
 
-## Install and try it (on a Jira Service Management site with Assets and Rovo)
+The Rovo actions and MCP tools read and write as the app, so every call first checks the person asking against their own Jira permissions, in one bulk permission check: case tools need access to the service project, the release gate and check-exposure need the service or the firmware project, and the two actions that write need permission to edit cases. A call that carries no account gets nothing. CRA Desk answers only with what that person can already see in Jira.
+
+## Install and try it (Jira Service Management Standard, Premium or Enterprise, for Assets; Rovo for the agent)
 
 The full judge walkthrough, including enabling the MCP tools, is in [submission/JUDGE-INSTALL.md](submission/JUDGE-INSTALL.md). Short version:
 1. Install from the distribution link.
 2. Open **Settings (⚙) › Marketplace apps**, choose **CRA Desk** in the sidebar's Apps list and click **Set up CRA Desk**. The keys default to CRA and CRA2; choose others if those are taken.
-3. Click **Load demo product line**. It adds 3 products and 7 firmware versions built from real OpenWrt SBOMs, then runs the first check. On our demo site the whole load took 20 s, and the check took 8 s from reading the lists to the fifth case.
-4. Open **CRA vulnerability desk › Queues › Apps › CRA overview**, then case CRA-5.
+3. Click **Load demo product line**. It adds 3 products and 7 firmware versions built from real OpenWrt SBOMs, then runs the first check against the live lists. On our demo site on 21 Dec 2026 the whole load took 20 s, and the check took 8 s from reading the lists to the fifth case. A vulnerability listed later can add a case.
+4. Open **CRA vulnerability desk › Queues › Apps › CRA overview**, then the case for CVE-2026-52910 (CRA-5 on a fresh site).
+
+On a site without Assets (JSM Free), setup stops before it creates anything and says which plans include Assets.
 
 ## Develop
 
@@ -157,7 +163,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 80 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 90 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.
@@ -169,7 +175,7 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `forge webtrigger create -f test-harness ...` gives the URL; keep it in `.secrets/url-test-harness`. `.secrets/` is git-ignored.
 - `scripts/harness.sh <op> '<json>'` calls one operation (status, panel, action, overview, reminders, queue-ping …).
 - `scripts/job.sh <setup|demo|check|refresh-index>` starts a job and waits for it.
-- `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install). `--stop-after N` leaves the site as it is after step N.
+- `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install, and in 63 s on the final code). `--stop-after N` leaves the site as it is after step N.
 - `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
 - `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files. `--assess CRA-5` captures a new case, `--affected CRA-5` an affected case with evidence and no clocks yet (after `golden-journey.sh --stop-after 4`), and `--waiting CRA-5` a case whose final report waits for the fix (after `golden-journey.sh --stop-after 7`).

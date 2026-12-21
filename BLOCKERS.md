@@ -1,50 +1,47 @@
 # Blockers and human-only steps: cra-desk
 
-Each entry: what is blocked, why only a human can do it, exact steps.
+Each entry: what is blocked, why only a human can do it, exact steps. Status as of 21 Dec 2026, 09:00 UTC.
 
-## 1. Enable the MCP tools for CRA Desk (site admin)
-- **Blocks:** the Best MCP bonus proof (MCP client calls in `forge logs`).
-- **Why human:** it is a site-wide admin setting with no API for apps. It is set per installation. `scripts/demo-reset.sh` keeps the installation, so the setting survives it; only `scripts/demo-reset.sh --reinstall` turns it off.
-- **Steps:**
-  1. Go to admin.atlassian.com, then Apps, then Sites, then the demo site.
-  2. Open Connected apps, then CRA Desk (development), then View app details.
+## 1. Enable the MCP tools for CRA Desk (site admin): done on the demo site
+- **Status:** done at about 07:00 UTC on 21 Dec by the coordinator, for the development installation on the demo site. Real MCP client calls are in `submission/proof/forge-logs-mcp-client-2026-12-21.txt`. The setting is per installation: `scripts/demo-reset.sh` keeps the installation, so it survives (checked at 08:31 UTC after three resets); only `scripts/demo-reset.sh --reinstall` turns it off. **Do not run `--reinstall`** before the film and the submission are done.
+- **Why human:** it is a site-wide admin setting with no API for apps.
+- **Steps (also what a judge does, on their own site, for the production app):**
+  1. Go to admin.atlassian.com, then Apps, then Sites, then the site.
+  2. Open Connected apps, then CRA Desk, then View app details. On our demo site the development installation is listed as "CRA Desk (development)"; a judge who installs with the distribution link sees "CRA Desk".
   3. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable.
-- **Then (also take 8 of the film runbook):**
-  1. Connect an MCP client to this app's own endpoint, `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`. In Claude Code, run `claude mcp add --transport http cra-desk <that URL>`, then `/mcp` to sign in with OAuth and choose the demo site.
-  2. Ask: "Before we ship Branch Router 3.1, ask CRA Desk's release gate whether it may ship." Then ask: "Which CRA notification deadlines are due next?"
-  3. Check that `scripts/forge.sh logs -e development --since 15m` shows `action release-gate: ok` and `action list-deadlines: ok`. Save that output in `submission/proof/`.
+- **Then:** connect an MCP client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c` and sign in with OAuth. On the development installation the tools carry the suffix `_development` (`release-gate_development`); on a production installation they have the plain names.
 
-## 2. Rovo chat run of the "CRA Desk analyst" agent (any licensed user)
-- **Blocks:** the Best Agents bonus proof (a real Rovo invocation in `forge logs`).
-- **Why human:** Rovo chat needs a signed-in browser. This agent has only an API token, and the Playwright profile is not signed in.
-- **When:** during the film recording (runbook take 6), after awareness is recorded on CRA-5. Drafting needs an open notification, and the fresh demo state has none.
-- **Steps:**
-  1. Open CRA-5, open Rovo chat and choose "CRA Desk analyst".
-  2. Ask: "Draft the general information, severity and impact fields for the Branch Router vulnerability notification on CRA-5." Read the drafts, then answer "Save them."
-  3. Also ask one conversation starter, such as "Explain this exposure case".
-  4. Check that `scripts/forge.sh logs -e development --since 15m` shows `action get-case`, `action draft-srp-fields` and `action save-field-draft`. Save that output in `submission/proof/`.
-- **Without a film:** on CRA-5, record awareness in the CRA case panel first (Notifications, then Record awareness), then do the steps above. Run `scripts/demo-reset.sh` afterwards to get the film's starting state back.
+## 2. Rovo chat run of the "CRA Desk analyst" agent: done
+- **Status:** done at 07:33–07:39 UTC on 21 Dec in the shared signed-in browser: the agent explained CRA-5 with sources, drafted v21, v24 and v25, and saved them after Rovo's "Please review" card was confirmed. Transcript and `forge logs` lines: `submission/proof/rovo-chat-2026-12-21.md`. Every call carried the person in `context.principal`.
+- **For the film (runbook take 6):** the same prompts work. Drafting needs an open notification, so record awareness on CRA-5 first.
 
-## 3. Show the CRA case panel for all work items (Jira admin, once)
-- **Why:** a Forge issue panel is added per work item by its button. Admins can choose "Show for all work items" so agents never have to add it.
+## 3. Show the CRA case panel for all work items (Jira admin, once, optional)
+- **Why:** a Forge issue panel is added per work item by its button. Admins can choose "Show for all work items" so agents never have to add it. Without it, each case still shows its state in the "CRA status" field in the work item's details, and "CRA next deadline" once a clock runs.
 - **Steps:**
   1. Open CRA-5.
   2. Click the CRA case button under the summary (the shield-and-clock icon).
   3. In the panel's "..." menu, choose "Show for all work items".
+- `scripts/demo-reset.sh` recreates the projects, so check the panel after each reset.
 
-## 4. UI check and screenshots (any signed-in user)
-- **Status (21 Dec, 06:12 UTC):** the UI check is done. A signed-in Safari window was shared with the agents, and the real screens were checked there; what was found and fixed is in DONE.md, "Real-browser pass". What is left is only the Devpost gallery: screenshots without other apps' entries or the account's avatar, best taken during the film.
-- **Blocks:** the Devpost gallery.
-- **Why human:** the shared window shows other apps' entries and the account's avatar, so its screenshots are not for the submission.
-- **Once the agent browser is signed in to the demo site (HUMAN-TODO 1):** run `node scripts/preview/site-shots.mjs` (after `npm --prefix scripts/preview install`). It saves the CRA-5 case panel, the admin page and the CRA overview to `.dev/site-shots/`. It works on a temporary copy of the browser's session, so the agent browser can stay open.
-- **Until then:** every screen and dialog is drawn locally with the real Atlaskit components from saved resolver output: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` (README, Develop).
-- **Screens:**
-  - Jira admin page "CRA Desk" (Settings › Marketplace apps › CRA Desk): the tabs Overview, Product line, Organisation, Release gate and Data sources.
-  - CRA service project: Queues, then Apps, then "CRA overview".
-  - CRA-5: the CRA case panel tabs.
-  - CRA-6: the report panel.
-- **Note:** the data behind every screen is verified through the test harness and the render smoke test.
+## 4. A clean install on a second site (P0-2 of REVIEW-FINAL.md): not done, gap logged
+- **What is missing:** a judge's path on a site that never had CRA Desk: install production with the distribution link, then walk `submission/JUDGE-INSTALL.md` exactly.
+- **Why it was not done:** there is one demo site for this account, and provisioning or deactivating sites is not allowed. On this site, uninstalling the development installation to test a fresh install would turn off the MCP tools setting (entry 1), which the coordinator asked to keep. Production (2.4.0) has no installation anywhere yet.
+- **What was verified instead, on 21 Dec 2026:**
+  - The fresh-install path on the development environment this morning: uninstall, reinstall, Set up, Load demo product line (`submission/proof/demo-reset-2026-12-21.txt`), then the full journey 10/10 PASS.
+  - Three keep-install resets with the final code (08:25, 08:29 and 08:36 UTC): projects and the Assets schema deleted and created again by Set up, five cases opened each time, with the same keys as JUDGE-INSTALL.md.
+  - The full journey on the final code: 10/10 PASS in 63 s (`submission/proof/golden-journey-2026-12-21-v5.27.txt`).
+  - Production 2.4.0 was deployed from the same code as development 5.27.0. It has no environment variables, so the test harness answers 404 there.
+- **Exact human steps to close the gap (about 15 minutes):**
+  1. Take a site with Jira Service Management Standard, Premium or Enterprise and Rovo that has never had CRA Desk, for example a teammate's Forge demo site.
+  2. Install CRA Desk with the production distribution link (developer console › CRA Desk › Distribution). Accept the scopes.
+  3. Follow `submission/JUDGE-INSTALL.md` from the top, word for word: Set up, Load demo product line, the five checks, the Rovo prompts, and the MCP section with entry 1 above for that site.
+  4. Note any step whose words do not match the screen, and anything that fails, in `DONE.md`.
+  5. Uninstall from that site afterwards if it is someone else's.
 
 ## 5. Demo video, install link, Devpost
 - **Why human:** uploading, publishing and submitting are outward-facing steps reserved for the user.
-- **Prepared:** the submission kit in `submission/` (README, judge install steps, Devpost text, 3-minute script, architecture diagram).
+- **Prepared:**
+  - the submission kit in `submission/`: judge install steps, Devpost text, the 3-minute script, architecture and flow diagrams;
+  - the gallery in `submission/gallery/`: seven cropped real frames with captions, no account names;
+  - proof of the real Rovo and MCP runs in `submission/proof/`.
+- **Still human:** the production distribution link for the Devpost "Install link", the film upload, and the Devpost form.

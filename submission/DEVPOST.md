@@ -4,6 +4,8 @@ Paste these fields into the Devpost form. The items marked *(human)* are filled 
 
 Devpost does not render Mermaid. Where a diagram appears below, insert the matching PNG from `submission/diagrams/` (`user-flow.png`, `architecture.png`, `agent-drafts.png`) with the editor's image button. Add the first two to the image gallery as well.
 
+**Image gallery:** the seven screenshots in `submission/gallery/`, in their numbered order, with the captions in `submission/gallery/README.md`. They are real frames of the demo site (cropped to the app, with no account names), and a real MCP client run.
+
 - **Project name:** CRA Desk
 - **Tagline:** The EU Cyber Resilience Act vulnerability desk in Jira Service Management. The list starts the investigation; you start the clock.
 - **Category:** Apps for Specialized Industries (manufacturing: makers of connected products)
@@ -31,7 +33,9 @@ At a 50-to-500-person router or gateway maker, this lands on one product securit
 
 As one practitioner put it, the record of "what you knew, when you knew it, and why you decided" is what defends the decision. That record usually lives in someone's inbox.
 
-We ran the 156 vulnerabilities that CISA KEV added between 11 Sep and 18 Dec 2026 against 13 real OpenWrt firmware SBOMs. Five touched the Linux kernel in those images. In four of them, the vulnerable code was not shipped or not reachable. Only one, CVE-2026-52910, really mattered, and it hit 10 of the 13 images. The work is mostly noise, and it starts at the worst moment: after the alarm, under the clock.
+In our research run, we checked the 156 vulnerabilities that CISA KEV added between 11 Sep and 18 Dec 2026 against 13 real OpenWrt firmware SBOMs. Five touched the Linux kernel in those images. In four of them, the vulnerable code was not shipped or not reachable. Only one, CVE-2026-52910, really mattered, and it hit 10 of the 13 images. The work is mostly noise, and it starts at the worst moment: after the alarm, under the clock.
+
+CRA trackers already exist that run the clocks after a person qualifies a case. CRA Desk moves the investigation before that point, so the case opens with the answer already there, and it gives a build engineer's agent a release gate over MCP.
 
 ## What it does
 
@@ -72,7 +76,7 @@ flowchart TD
 
 - **The overnight check.**
   - Every night it reads the EUVD exploited list (CISA KEV and EU KEV) and checks each new entry against the SBOM of every firmware version you ship. The firmware versions live in Assets.
-  - It opens a Jira Service Management case only when shipped firmware is in range. On our demo site, the check went from reading the lists to five open cases in 8 seconds.
+  - It opens a Jira Service Management case only when shipped firmware is in range. On our demo site on 21 Dec 2026, the check went from reading the lists to five open cases in under 7 seconds.
 - **A verdict per firmware version, with its evidence.**
   - Each verdict gives the rule ("6.12.71 is below the 6.12.94 fix on the 6.12 branch"), its source (the CNA's CVE record or NVD) and the fixed release on each kernel branch.
   - For Linux kernel CVEs, a code-presence check says whether the vulnerable code ships at all. For example: "no ebtables module package is in the SBOM; confirm CONFIG_BRIDGE_NF_EBTABLES is not built in".
@@ -172,7 +176,7 @@ Setup creates everything it needs:
 - a Jira software project for fix tasks and releases;
 - an Assets schema for products, firmware versions and SBOM components.
 
-The legal and matching logic lives in a pure engine with no Forge imports, tested with 80 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in 46 seconds.
+The legal and matching logic lives in a pure engine with no Forge imports, tested with 90 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in about a minute, checking every step.
 
 Outbound calls are GET requests to four public sources: CISA, ENISA EUVD, NVD and cve.org. No customer data leaves Atlassian.
 
@@ -186,15 +190,19 @@ CRA Desk's `rovo:mcp` module exposes six read-only tools:
 - `find-cases`
 - `draft-srp-fields`
 
-The useful client is not a chat window: it is the **firmware team's build agent**. Before a release is tagged, it sends the build's SBOM to `release-gate` and gets pass, review or fail. The answer comes with the exploited vulnerabilities found, their fixed versions, and what could not be checked. Shipping without known exploitable vulnerabilities is an essential requirement of the CRA (Annex I Part I(2)(a)), so the gate belongs in CI, not in a person's memory.
+The useful client is not a chat window: it is the **build engineer's coding agent** (Claude Code, Cursor, VS Code), signed in to the site as that engineer. Before a release is tagged, it sends the build's full SBOM (CycloneDX or SPDX JSON, about 17 KB for an OpenWrt image) to `release-gate` and gets pass, review or fail in about a second. The answer comes with the exploited vulnerabilities found, their fixed versions, and what could not be checked. Shipping without known exploitable vulnerabilities is an essential requirement of the CRA (Annex I Part I(2)(a)), so the gate belongs in the release step, not in a person's memory.
+
+The MCP server signs a person in with OAuth, so the agent works with that person's access, and CRA Desk checks it on every call with Jira's own permissions: the case tools need access to the CRA service project, the gate and check-exposure need CRA or the firmware project CRA2. A pipeline with no person signed in is not something Forge MCP offers today, so we do not claim one.
+
+**Run for real.** On 21 Dec 2026 an MCP client signed in with OAuth 2.1 called every tool on our demo site through the Forge MCP endpoint. The gate took a full 17 KB OpenWrt SBOM and answered PASS for Branch Router 3.1, and FAIL for 3.0 with three exploited kernel CVEs and the version that fixes each. `forge logs` shows every call arriving with the signed-in person and passing the access check. Called through our test harness with the account of a JSM customer, who cannot see the projects, the same actions refused to answer. The transcript, the answers and the log lines are in the repository under `submission/proof/`.
 
 We ship an open-source **`SKILL.md` for third-party agents** (`submission/skills/cra-desk-release-gate/SKILL.md`, MIT). It tells any MCP-capable agent:
 - how to find the SBOM in OpenWrt, Yocto or Buildroot output;
 - how to call the gate and act on each result;
-- to exit non-zero in CI;
+- to stop the release on fail or review (a non-zero exit when it runs the release script);
 - never to call a build "compliant" or record awareness.
 
-In the film, the firmware team's agent asks "may Branch Router 3.1 ship?". The gate answers PASS: 13 identified products (46 packages) checked against 1,896 exploited CVEs, and 84 packages without an identifier not checked. Releasing the version in Jira then starts the final-report clock on the security lead's case.
+In the film, the firmware team's agent asks "may Branch Router 3.1 ship?". On 21 Dec 2026 the gate answered PASS: 13 identified products (46 packages) checked against 1,896 exploited CVEs, and 84 packages without an identifier not checked. The gate reads the live lists, so a vulnerability listed tomorrow can turn the same build into a fail; that is why the agent asks before each release. Releasing the version in Jira then starts the final-report clock on the security lead's case.
 
 **Judges:** the MCP tools are off by default on each site. An admin enables them in admin.atlassian.com under Apps › Sites › your site › Connected apps › CRA Desk › Enable tools. The endpoint is `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
@@ -208,6 +216,10 @@ The **CRA Desk analyst** (`rovo:agent`) works on the same facts as the case pane
 - it saves drafts only after the person says so (`save-field-draft`).
 
 The drafts appear in the case panel with an **Agent draft** label and the source "Drafted by the CRA Desk analyst agent; check it". The person can edit them (relabelled as theirs) or revert them.
+
+The agent answers only with what the person asking can see in Jira: every action checks the caller's permissions first.
+
+**Run for real.** In a Rovo chat on 21 Dec 2026, the agent explained the CVE-2026-52910 case version by version with its sources. It then drafted three notification fields, and saved them only after the person confirmed Rovo's own "Please review" card. `forge logs` shows each action called with that person's account (`submission/proof/rovo-chat-2026-12-21.md`).
 
 ```mermaid
 sequenceDiagram
@@ -257,13 +269,14 @@ Other agents can use the skill and the eight actions.
 
 ## What we learned
 
-The valuable automation here is not writing the report; it is doing the investigation early. Of 178 newly exploited vulnerabilities, five touched our demo firmware, and in four of those the vulnerable code was not shipped or not reachable. Once the answer is ready before the question arrives, the 24-hour clock becomes a manageable task.
+The valuable automation here is not writing the report; it is doing the investigation early. On the demo product line (7 firmware versions, 6 of them shipped), the 178 vulnerabilities added to ENISA's EUVD exploited list between 11 Sep and 21 Dec 2026 opened five cases, and in four of those the vulnerable code was not shipped or not reachable. Once the answer is ready before the question arrives, the 24-hour clock becomes a manageable task.
 
 ## What's next
 
 - Yocto and Buildroot SBOM conventions beyond OpenWrt (kernel config upload to confirm code presence automatically).
 - Customer replies ("are we affected by CVE X?") drafted from the same verdicts, with the Article 14(8) user information.
 - A per-product security advisory page in Confluence, generated from the case.
+- A signed web trigger for unattended build pipelines, next to the MCP tools that act for a signed-in person.
 - A Marketplace listing.
 
 ## Built with
@@ -275,9 +288,9 @@ Atlassian Forge, Jira Service Management, Assets, Jira, Rovo (agents, skills, ac
 Install with the link above, then follow `submission/JUDGE-INSTALL.md`:
 1. Set up.
 2. Load demo product line.
-3. Open CRA-5.
+3. Open the case for CVE-2026-52910 (CRA-5 on a fresh site; the lists are live, so the guide names cases by CVE).
 
-You need a site with Rovo for the agent: a Forge demo site (`forge site provision`); free Cloud developer sites do not include Rovo. To use the MCP tools, an admin must enable them first (see above).
+You need Jira Service Management Standard, Premium or Enterprise, because CRA Desk keeps products and SBOMs in Assets (on a site without it, setup says so and creates nothing), and Rovo for the agent. A Forge demo site (`forge site provision`) has both; free Cloud developer sites do not include Rovo. To use the MCP tools, an admin must enable them first (see above).
 
 CRA Desk helps prepare and track CRA Article 14 notifications. It is not legal advice and does not submit anything to ENISA. The demo maker, its products and customers are fictional; the firmware contents and vulnerability data are real.
 

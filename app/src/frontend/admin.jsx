@@ -109,6 +109,9 @@ function OverviewTab({ status, busy, onStart, goTo }) {
             <ListItem><Text>Products and SBOM components: <Link href={`/jira/assets/object-schema/${status.assets.schemaId}`}>{`Assets › CRA Desk products (${status.assets.schemaKey})`}</Link></Text></ListItem>
           ) : null}
           <ListItem><Text>{`${plural(status.firmware.length, 'firmware version')} on record, ${onMarket} shipped.`}</Text></ListItem>
+          {service ? (
+            <ListItem><Text>{`On a case, the CRA case button under the summary opens its panel. To keep the panel open on every case, choose Show for all work items in the panel's ••• menu once. JSM's own SLAs on cases are not CRA deadlines; remove them in ${service.key} under Space settings › SLAs if they distract.`}</Text></ListItem>
+          ) : null}
         </List>
         {!status.fieldsFound ? <Muted>The CRA status and CRA next deadline fields were not found yet. Run setup again after the app upgrade finishes.</Muted> : null}
       </Section>

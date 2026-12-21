@@ -39,7 +39,7 @@ Within a minute, real exploited CVEs appear as cases.
   - version-range logic for per-branch kernel fixes, letter suffixes, wildcards and snapshot versions;
   - a code-presence analysis (kernel files → subsystems → shipped module packages).
 
-  24+ unit tests run on real records (`npm test`).
+  90 tests (`npm test`); the engine tests run on real records.
 - **Deep, native integration:**
   - JSM service project, request types, queue page and issue panel;
   - Assets objects (schema, types, references);
@@ -130,7 +130,7 @@ The final-report clock starts from the Jira release that makes the fix available
 | Risk | Mitigation |
 |---|---|
 | The judge's site has no CRA data | One-click demo setup with real SBOMs, idempotent, under a minute. Documented manual path for a judge's own SBOM. |
-| Live feeds change by judging day | The sync is incremental and the demo CVEs stay in KEV. A **"Replay demo signal"** button re-creates the CVE-2026-52910 case from cached records if the network is down; it is labelled as a replay. |
-| MCP tools off by default | Submission and setup page say how to enable them (Admin → Apps → Connected apps → CRA Desk → Enable tools). |
+| Live feeds change by judging day | The demo CVEs stay in KEV, and the sync is incremental. JUDGE-INSTALL.md names cases by CVE and gives counts and keys as of 21 Dec 2026. A fresh site opens cases oldest listing first, so a CVE listed later never takes an earlier key. |
+| MCP tools off by default | Submission and setup page say how to enable them (Admin → Apps → Sites → the site → Connected apps → CRA Desk → View app details → Enable tools). |
 | A legal claim the judges see as overreach | Only the wording from legal.md §12. 13: "helps you prepare and track CRA Article 14 notifications"; never "compliant", never "submits to ENISA". |
 | A shallow-wrapper perception | The video shows varied inputs: three different verdict types; a second CVE (OpenSSH, letter-suffix versions); a coarse CNA range overruled by NVD with the conflict flagged. |

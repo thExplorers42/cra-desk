@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseSbom } from '../src/engine/sbom.js';
-import { analyseCve, distinctProducts } from '../src/engine/triage.js';
+import { analyseCve, distinctProducts, oldestListedFirst } from '../src/engine/triage.js';
 import { DEMO_FIRMWARE, DEMO_PRODUCTS } from '../src/data/demo-product-line.js';
 
 const here = new URL('.', import.meta.url);
@@ -98,4 +98,21 @@ test('a CVE for a product we do not ship produces no case', () => {
   });
   assert.equal(a.relevant, false);
   assert.equal(a.needsCase, false);
+});
+
+test('a check opens cases oldest listing first, so a CVE listed later never takes an earlier key', () => {
+  const signals = [
+    { cveId: 'CVE-2026-60001', dateAdded: '2026-12-22' }, // newly on the EUVD list only: read first, opened last
+    { cveId: 'CVE-2026-52910', dateAdded: '2026-12-09' },
+    { cveId: 'CVE-2026-46300', dateAdded: '2026-10-28' },
+    { cveId: 'CVE-2025-39682', dateAdded: '2026-09-18' },
+    { cveId: 'CVE-2025-39964', dateAdded: '2026-09-18' },
+    { cveId: 'CVE-2026-53266', dateAdded: '2026-09-18' },
+  ];
+  // Same listing day: highest CVE ID first, whatever order the feeds list them in.
+  assert.deepEqual([...signals].sort(oldestListedFirst).map((s) => s.cveId), ['CVE-2026-53266', 'CVE-2025-39964', 'CVE-2025-39682', 'CVE-2026-46300', 'CVE-2026-52910', 'CVE-2026-60001']);
+  assert.deepEqual([...signals].reverse().sort(oldestListedFirst).map((s) => s.cveId), ['CVE-2026-53266', 'CVE-2025-39964', 'CVE-2025-39682', 'CVE-2026-46300', 'CVE-2026-52910', 'CVE-2026-60001']);
+  // CVE numbers compare as numbers: CVE-2026-10000 is higher than CVE-2026-9999.
+  const sameDay = [{ cveId: 'CVE-2026-9999', dateAdded: '2026-12-01' }, { cveId: 'CVE-2026-10000', dateAdded: '2026-12-01' }];
+  assert.deepEqual(sameDay.sort(oldestListedFirst).map((s) => s.cveId), ['CVE-2026-10000', 'CVE-2026-9999']);
 });

@@ -70,7 +70,7 @@ async function openCases(cfg) {
 
 export const getCase = friendly(async ({ issueKey, issueId }) => {
   const cfg = await getConfig();
-  if (!cfg.setupDone) return { mode: 'none', message: 'CRA Desk is not set up yet. A Jira admin can set it up in Apps > CRA Desk.' };
+  if (!cfg.setupDone) return { mode: 'none', message: 'CRA Desk is not set up yet. A Jira admin can set it up in Jira settings › Marketplace apps › CRA Desk.' };
   const issue = { id: issueId, key: issueKey };
   const doc = await getCaseDoc(issueId);
   if (doc) return caseResponse(cfg, issue, doc);
