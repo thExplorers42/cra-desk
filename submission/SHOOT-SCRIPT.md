@@ -23,7 +23,7 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | 10 | 2:07–2:18 | File it | Early warning: Prepare, Record | I file it myself |
 | 11 | 2:18–2:32 | The build agent asks | Claude Code, over MCP | May 3.1 ship? |
 | 12 | 2:32–2:41 | The fix ships | Jira release, final-report date | The last clock starts |
-| 13 | 2:41–2:55 | Close | Overview, architecture, name card | The line to remember |
+| 13 | 2:41–2:55 | Close | Overview, architecture, end card | The line to remember |
 
 Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 8, 9 or 11: they carry the story and both bonus prizes.
 
@@ -141,7 +141,7 @@ Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say 
 **Do:**
 1. **CRA overview:** hold 4 s on the tiles and the deadline timeline.
 2. [architecture.png](architecture.png), full screen, 5 s.
-3. Name card, 4 s: **Early Warning** · for Jira Service Management · github.com/thexplorers42/cra-desk
+3. End card, 4 s: [shoot-props/card-end.png](shoot-props/card-end.png), full screen (**Early Warning** · for Jira Service Management · github.com/thexplorers42/cra-desk).
 
 **Say:** "Every deadline in one place. The list starts the investigation. I start the clock." *(beat)* "And tonight, I go home."
 
@@ -179,6 +179,14 @@ Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say 
 - **Music:** one low, steady pulse. Drop it completely before "And the answer was already there" and after the click in shot 8.
 - **Cut:** page loads, dialog spinners, and the wait in shot 12.
 - **Speed up (4–8×):** Rovo while it is writing, and Claude Code while it is thinking. Keep the review card, the click and the PASS in real time.
+
+## Cards
+
+Both are 1920×1080 PNGs in the app's own look ([THEME.md](THEME.md)): white `#FFFFFF`, text `#292A2E`, blue `#1868DB`, red `#C9372C` only for "24 hours", the app's font.
+
+- **End card:** [card-end.png](shoot-props/card-end.png), shot 13.
+- **Title card:** [card-title.png](shoot-props/card-title.png), optional. Shot 1 works better without it; use it for a trailer or a still.
+- **Captions and labels** added in the edit: `#292A2E` on white, 8 px corners at 1080p, a `#DDDEE1` border. Straight cuts; no gradients, glows or zoom effects.
 
 ## YouTube
 

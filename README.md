@@ -7,7 +7,7 @@
 The app was called CRA Desk until 21 Dec 2026. The repository, app ID and project keys keep the old name.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":260},"themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Helvetica, Arial","background":"#FFFFFF","primaryColor":"#E9F2FE","primaryBorderColor":"#1868DB","primaryTextColor":"#292A2E","textColor":"#292A2E","secondaryColor":"#F8F8F8","tertiaryColor":"#FFFFFF","lineColor":"#505258","edgeLabelBackground":"#FFFFFF","clusterBkg":"#F8F8F8","clusterBorder":"#DDDEE1","titleColor":"#505258"}}}%%
 flowchart TD
     subgraph investigate["Investigate. No legal clock has started"]
         direction LR
@@ -29,12 +29,12 @@ flowchart TD
     end
     investigate --> file
 
-    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
-    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    classDef app fill:#E9F2FE,stroke:#1868DB,color:#292A2E,rx:8px,ry:8px
+    classDef person fill:#FFF5DB,stroke:#E06C00,color:#292A2E,rx:8px,ry:8px
     class check,report,draft,gate app
     class decide,aware,submit,fix person
-    style investigate fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
-    style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+    style investigate fill:#F8F8F8,stroke:#DDDEE1,color:#505258
+    style file fill:#F8F8F8,stroke:#DDDEE1,color:#505258
 ```
 
 *Blue: what Early Warning does. Yellow: what a person does ("you" is the product security lead). No legal clock runs until a person records awareness.*
@@ -68,7 +68,7 @@ Every step lands in the case's History, with who and when.
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 230}}}%%
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":230},"themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Helvetica, Arial","background":"#FFFFFF","primaryColor":"#E9F2FE","primaryBorderColor":"#1868DB","primaryTextColor":"#292A2E","textColor":"#292A2E","secondaryColor":"#F8F8F8","tertiaryColor":"#FFFFFF","lineColor":"#505258","edgeLabelBackground":"#FFFFFF","clusterBkg":"#F8F8F8","clusterBorder":"#DDDEE1","titleColor":"#505258"}}}%%
 flowchart LR
     subgraph people["People"]
         cust["Customers report problems in the portal"]
@@ -107,17 +107,17 @@ flowchart LR
     mcp -- "tools" --> forge
     feeds -- "read nightly" --> forge
 
-    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
-    classDef outside fill:#FFFFFF,stroke:#8590A2,color:#172B4D,stroke-dasharray: 5 4
-    classDef product fill:#F7F8F9,stroke:#8590A2,color:#172B4D
-    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
+    classDef person fill:#FFF5DB,stroke:#E06C00,color:#292A2E,rx:8px,ry:8px
+    classDef outside fill:#FFFFFF,stroke:#7D818A,color:#292A2E,rx:8px,ry:8px,stroke-dasharray: 5 4
+    classDef product fill:#F8F8F8,stroke:#7D818A,color:#292A2E,rx:8px,ry:8px
+    classDef app fill:#E9F2FE,stroke:#1868DB,color:#292A2E,rx:8px,ry:8px
     class cust,lead,eng person
     class agents,srp,feeds outside
     class jsm,assets,cra2,rovo,mcp product
     class triggers,jobs,ui,actions,engine,kvs app
-    style people fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
-    style atl fill:#FFFFFF,stroke:#DCDFE4,color:#44546F
-    style forge fill:#F5F9FF,stroke:#0C66E4,color:#0C66E4
+    style people fill:#FFFFFF,stroke:#DDDEE1,color:#505258
+    style atl fill:#FFFFFF,stroke:#DDDEE1,color:#505258
+    style forge fill:#FFFFFF,stroke:#1868DB,color:#1868DB
 ```
 
 *Thick arrows: a person decides. Dotted arrow: done by hand, outside Atlassian. Yellow: people. Grey: Atlassian products. Blue: the parts of the Forge app. Dashed: systems outside Atlassian. Public data is only read; no customer data leaves Atlassian.*

@@ -3,7 +3,7 @@
 Every step in this guide was run on the **production installation of Early Warning (version 2.6.0; the screens were redesigned and the app renamed from CRA Desk to Early Warning later that day, and the changed screens were checked again on the redesigned version)** on our demo site on 21 Dec 2026, by hand in a browser, unless a step says otherwise. Quoted text is what the screens said. Times are from that run, in CET (the demo organisation's time zone) or UTC where marked. The screenshots come from `submission/gallery/`. They were taken earlier the same day on the development installation, which runs the same screens.
 
 ```mermaid
-%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":260},"themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Helvetica, Arial","background":"#FFFFFF","primaryColor":"#E9F2FE","primaryBorderColor":"#1868DB","primaryTextColor":"#292A2E","textColor":"#292A2E","secondaryColor":"#F8F8F8","tertiaryColor":"#FFFFFF","lineColor":"#505258","edgeLabelBackground":"#FFFFFF","clusterBkg":"#F8F8F8","clusterBorder":"#DDDEE1","titleColor":"#505258"}}}%%
 flowchart TD
     subgraph investigate["Investigate. No legal clock has started"]
         direction LR
@@ -25,12 +25,12 @@ flowchart TD
     end
     investigate --> file
 
-    classDef app fill:#E9F2FF,stroke:#0C66E4,color:#172B4D
-    classDef person fill:#FFF7D6,stroke:#B38600,color:#172B4D
+    classDef app fill:#E9F2FE,stroke:#1868DB,color:#292A2E,rx:8px,ry:8px
+    classDef person fill:#FFF5DB,stroke:#E06C00,color:#292A2E,rx:8px,ry:8px
     class check,report,draft,gate app
     class decide,aware,submit,fix person
-    style investigate fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
-    style file fill:#F7F8F9,stroke:#B7B9BE,color:#44546F
+    style investigate fill:#F8F8F8,stroke:#DDDEE1,color:#505258
+    style file fill:#F8F8F8,stroke:#DDDEE1,color:#505258
 ```
 
 *Blue: what Early Warning does. Yellow: what a person does. No legal clock runs until a person records awareness.*

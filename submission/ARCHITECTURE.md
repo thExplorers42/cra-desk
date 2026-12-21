@@ -33,6 +33,7 @@ The source is [architecture.svg](architecture.svg) (hand-drawn, editable). Simpl
 The Rovo agent reads the case through actions and writes only narrative field drafts, and only when the person asks:
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Atlassian Sans, Segoe UI, Helvetica Neue, Helvetica, Arial","background":"#FFFFFF","primaryColor":"#E9F2FE","primaryBorderColor":"#1868DB","primaryTextColor":"#292A2E","textColor":"#292A2E","secondaryColor":"#F8F8F8","tertiaryColor":"#FFFFFF","lineColor":"#505258","edgeLabelBackground":"#FFFFFF","clusterBkg":"#F8F8F8","clusterBorder":"#DDDEE1","titleColor":"#505258","actorBkg":"#E9F2FE","actorBorder":"#1868DB","actorTextColor":"#292A2E","actorLineColor":"#DDDEE1","signalColor":"#505258","signalTextColor":"#292A2E","noteBkgColor":"#FFF5DB","noteBorderColor":"#E06C00","noteTextColor":"#292A2E"}}}%%
 sequenceDiagram
     actor Lead as Product security lead
     participant Agent as Rovo agent<br/>Early Warning analyst
