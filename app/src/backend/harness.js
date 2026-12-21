@@ -9,7 +9,7 @@
 import { timingSafeEqual, randomUUID } from 'node:crypto';
 import { __requestAtlassianAsApp } from '@forge/api';
 import { adminStatus, saveOrganisation, startAdminJob, previewGate } from './admin.js';
-import { getConfig, getJob, getCaseDoc, getReporting, getSyncState } from './store.js';
+import { getConfig, getJob, getCaseDoc, getReporting, getSyncState, wipeAllStorage } from './store.js';
 import { issueRef } from './cases.js';
 import { runReminders } from './reminders.js';
 import { startJob } from './jobs.js';
@@ -67,6 +67,11 @@ const OPS = {
     const body = { queueName: 'cra-jobs', jobId: randomUUID(), type: 'avi:forge:app:event', schema: 'ari:cloud:ecosystem::forge/app-event-2', payload: [event], time: new Date().toISOString() };
     const r = await __requestAtlassianAsApp('/webhook/queue/publish/{contextAri}/{environmentId}/{appId}/{appVersion}', { method: 'POST', body: JSON.stringify(body), headers: { 'content-type': 'application/json' } });
     return { status: r.status, text: (await r.text()).slice(0, 2000) };
+  },
+  // scripts/demo-reset.sh: clears the app's storage as an uninstall would, keeping the installation.
+  'wipe-storage': (b) => {
+    if (b.confirm !== 'wipe') throw new Error('send "confirm": "wipe" to delete all CRA Desk storage');
+    return wipeAllStorage();
   },
   // Rovo passes the action inputs plus a context; the account is the person chatting.
   action: (b) => {

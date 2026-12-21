@@ -80,7 +80,7 @@ The scripts in `scripts/` drive the real backend on a site without a browser. Th
 - `scripts/harness.sh <op> '<json>'` calls one operation (status, panel, action, overview, reminders, queue-ping …).
 - `scripts/job.sh <setup|demo|check|refresh-index>` starts a job and waits for it.
 - `scripts/golden-journey.sh` runs the whole journey on the site and checks every step (passed in 46 s on a fresh install).
-- `scripts/demo-reset.sh` puts the site back to a fresh install with the demo loaded. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own.
+- `scripts/demo-reset.sh` puts the site back to the state right after installing and loading the demo, in about 2 minutes. It first checks that CRA, CRA2 and the CRAD schema are CRA Desk's own. It clears the app's storage through the harness and keeps the installation, so an admin's MCP tools setting stays. `--reinstall` uninstalls and reinstalls instead (the true fresh-install test, about 5 minutes).
 - `scripts/demo-customers.mjs [report]` creates two fictional JSM customers with plus-addressed variants of the admin's own address, and can raise the demo report.
 - `scripts/capture-ui-fixtures.sh CRA-5 CRA-6 CRA-1` saves what the resolvers really return for each screen into `app/test/fixtures/ui/`, with account ids, hosts and e-mails replaced. The UI tests render from these files.
 

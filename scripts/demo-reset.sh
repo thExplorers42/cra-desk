@@ -5,15 +5,20 @@
 # What it does (development environment, demo site from the context pack .env):
 #   1. Checks that projects CRA and CRA2 carry CRA Desk's own project property (roles "service" and "firmware")
 #      and that the Assets schema with key CRAD is "CRA Desk products". It stops if anything is not CRA Desk's own.
-#   2. Uninstalls CRA Desk. This clears the app's storage: cases, notifications, drafts and settings.
+#   2. Clears the app's storage through the development harness: cases, notifications, drafts, firmware, the
+#      exploited index and settings, which is what an uninstall clears. The installation itself stays, so the
+#      MCP tools switch an admin turned on stays on.
+#      With --reinstall it uninstalls CRA Desk instead (the true fresh-install test); the MCP tools are then off
+#      until an admin enables them again (BLOCKERS.md 1).
 #   3. Deletes the Assets schema CRAD and permanently deletes the projects CRA and CRA2 (no trash, so the keys are free).
-#   4. Reinstalls CRA Desk, recreates the test-harness web trigger URL, waits for the job queue, then runs
-#      Set up (CRA, CRA2) and Load demo product line, which runs the first exploited-vulnerability check.
-# Afterwards, by hand: enable the MCP tools again (BLOCKERS.md 1) and check that the CRA case panel still shows
-# on every work item (BLOCKERS.md 3).
+#   4. (--reinstall only) Reinstalls CRA Desk and recreates the test-harness web trigger URL.
+#   5. Waits for the job queue, then runs Set up (CRA, CRA2) and Load demo product line, which runs the first
+#      exploited-vulnerability check.
+# Afterwards, by hand: check that the CRA case panel shows on an exposure case (BLOCKERS.md 3), and after
+# --reinstall enable the MCP tools again (BLOCKERS.md 1).
 #
-# Usage: scripts/demo-reset.sh [--yes]     Without --yes it asks you to type RESET first.
-# Output is masked: the site host and e-mail addresses never reach the terminal. Takes about 5 minutes.
+# Usage: scripts/demo-reset.sh [--yes] [--reinstall]     Without --yes it asks you to type RESET first.
+# Output is masked: the site host and e-mail addresses never reach the terminal. Takes 2 to 5 minutes.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/.."
@@ -21,7 +26,15 @@ site() { "$HERE/site.sh" "$@"; }
 say() { printf '\n== %s\n' "$*"; }
 die() { printf '\nSTOPPED: %s\n' "$*" >&2; exit 1; }
 
-if [[ "${1:-}" != "--yes" ]]; then
+yes=0; reinstall=0
+for arg in "$@"; do
+  case "$arg" in
+    --yes) yes=1 ;;
+    --reinstall) reinstall=1 ;;
+    *) die "unknown option $arg (use --yes and/or --reinstall)" ;;
+  esac
+done
+if [[ "$yes" != 1 ]]; then
   printf 'This deletes every CRA Desk case, the projects CRA and CRA2 and the Assets schema CRAD on the demo site.\nType RESET to continue: '
   read -r answer
   [[ "$answer" == "RESET" ]] || die "not confirmed"
@@ -48,8 +61,23 @@ else
 fi
 echo "CRA: $cra · CRA2: $cra2 · schema CRAD: $([[ -n "$schema_id" ]] && echo "ours (id $schema_id)" || echo absent)"
 
-say "2. Uninstalling CRA Desk (development)"
-"$HERE/forge.sh" uninstall -e development -s @SITE -p jira --non-interactive 2>&1 | tail -2 || true
+if [[ "$reinstall" == 1 ]]; then
+  say "2. Uninstalling CRA Desk (development)"
+  "$HERE/forge.sh" uninstall -e development -s @SITE -p jira --non-interactive 2>&1 | tail -2 || true
+else
+  say "2. Clearing CRA Desk's storage (the installation and its MCP tools switch stay)"
+  [[ -s .secrets/url-test-harness && -s .secrets/harness.key ]] || die "the development harness is not set up (README, Develop); run with --reinstall instead"
+  total=0
+  for round in $(seq 1 20); do
+    r="$("$HERE/harness.sh" wipe-storage '{"confirm":"wipe"}')"
+    [[ "$(jq -r 'type' <<< "$r" 2>/dev/null)" == object && "$(jq -r '.error // empty' <<< "$r")" == "" ]] \
+      || die "the harness did not clear the storage: $(head -c 300 <<< "$r"); nothing else was changed"
+    total=$((total + $(jq -r '.deleted' <<< "$r")))
+    [[ "$(jq -r '.done' <<< "$r")" == true ]] && break
+    [[ "$round" == 20 ]] && die "storage not empty after 20 rounds ($total keys deleted); run it again"
+  done
+  echo "deleted $total stored keys"
+fi
 
 say "3. Deleting the CRAD schema and the CRA and CRA2 projects"
 if [[ -n "$schema_id" ]]; then site DELETE "/gateway/api/jsm/assets/workspace/$WS/v1/objectschema/$schema_id" > /dev/null || true; fi
@@ -66,13 +94,15 @@ done
 [[ "$left" == 0 ]] || die "the projects were not deleted after 150 s; check Jira settings > Projects"
 echo "deleted"
 
-say "4. Installing CRA Desk again"
-"$HERE/forge-install.sh" 2>&1 | tail -2
-out="$("$HERE/forge.sh" webtrigger create -f test-harness -e development -s @SITE -p jira --non-interactive 2>&1)"
-url="$(printf '%s\n' "$out" | grep -oE 'https://[A-Za-z0-9./_-]+' | grep -v '<site>' | grep -vi 'atlassian.com' | tail -1 || true)"
-[[ -n "$url" ]] || die "could not create the test-harness web trigger URL"
-mkdir -p .secrets && (umask 077; printf '%s' "$url" > .secrets/url-test-harness)
-echo "test-harness URL saved to .secrets/ (not printed)"
+if [[ "$reinstall" == 1 ]]; then
+  say "4. Installing CRA Desk again"
+  "$HERE/forge-install.sh" 2>&1 | tail -2
+  out="$("$HERE/forge.sh" webtrigger create -f test-harness -e development -s @SITE -p jira --non-interactive 2>&1)"
+  url="$(printf '%s\n' "$out" | grep -oE 'https://[A-Za-z0-9./_-]+' | grep -v '<site>' | grep -vi 'atlassian.com' | tail -1 || true)"
+  [[ -n "$url" ]] || die "could not create the test-harness web trigger URL"
+  mkdir -p .secrets && (umask 077; printf '%s' "$url" > .secrets/url-test-harness)
+  echo "test-harness URL saved to .secrets/ (not printed)"
+fi
 
 say "Waiting for the job queue (new installs need a minute or two)"
 for i in $(seq 1 18); do
@@ -89,9 +119,10 @@ say "Load demo product line and run the first check"
 say "Result"
 "$HERE/harness.sh" status | jq -c '{setupDone, demoLoaded, service: .projects.service.key, firmware: .projects.firmware.key, firmwareVersions: (.firmware | length)}'
 "$HERE/harness.sh" overview | jq -c '{cases: [.cases[]? | {key, state, title}]}'
-cat <<'EOF'
-
-Done. By hand, before recording:
-  - admin.atlassian.com > Apps > Sites > demo site > Connected apps > CRA Desk > Enable tools (BLOCKERS.md 1)
-  - open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3)
-EOF
+printf '\nDone. By hand, before recording:\n'
+if [[ "$reinstall" == 1 ]]; then
+  echo "  - admin.atlassian.com > Apps > Sites > demo site > Connected apps > CRA Desk > Enable tools (BLOCKERS.md 1)"
+else
+  echo "  - nothing for the MCP tools: the installation was kept, so the switch is as an admin left it"
+fi
+echo '  - open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3)'

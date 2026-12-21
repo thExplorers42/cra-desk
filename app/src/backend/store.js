@@ -219,3 +219,36 @@ export async function setReporting(list) {
   const seen = new Set();
   await kvs.set(K.reporting, list.filter((r) => r && r.id && !seen.has(r.id) && seen.add(r.id)));
 }
+
+/* ------------------------------------------------------- demo reset only -- */
+
+/**
+ * Deletes every key this installation stored: settings, firmware, the exploited index, cases, drafts,
+ * jobs. That is what uninstalling clears, without losing what an admin set on the installation (the
+ * MCP tools switch). Only the development harness calls it. Works in rounds within a time budget, so
+ * call it again until it answers done.
+ */
+export async function wipeAllStorage({ budgetMs = 15000 } = {}) {
+  const started = Date.now();
+  let deleted = 0;
+  let retried = 0;
+  while (Date.now() - started < budgetMs) {
+    // Index chunks are large values, so read few at a time. Deleted keys drop out of later queries, though a
+    // query can still list a key deleted a moment ago; the batch then refuses it and a plain delete (which
+    // accepts a missing key) settles it.
+    const page = await kvs.query().limit(20).getMany();
+    const keys = (page.results || []).map((r) => r.key);
+    if (!keys.length) return { deleted, retried, done: true };
+    const res = await kvs.batchDelete(keys.map((key) => ({ key })));
+    deleted += (res.successfulKeys || []).length;
+    for (const f of res.failedKeys || []) {
+      try {
+        await kvs.delete(f.key);
+        retried += 1;
+      } catch (e) {
+        throw new Error(`could not delete key ${f.key}: batch said ${f.error && f.error.code} ${f.error && f.error.message}; delete said ${e.message}`);
+      }
+    }
+  }
+  return { deleted, retried, done: false };
+}

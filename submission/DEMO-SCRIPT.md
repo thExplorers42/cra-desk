@@ -81,8 +81,8 @@ Spoken words: about 316, roughly 2:15 at a calm 140 words a minute, which leaves
 ## Recording runbook (exact steps on the demo site)
 
 **The evening before:**
-1. Run `scripts/demo-reset.sh` (about 5 minutes). The case history then genuinely shows the case opened the night before ("Last night CRA Desk checked…").
-2. Enable the MCP tools again: BLOCKERS.md step 1. The setting is per installation, so a reset turns it off.
+1. Run `scripts/demo-reset.sh` (about 2 minutes). The case history then genuinely shows the case opened the night before ("Last night CRA Desk checked…").
+2. If an admin has not yet enabled the MCP tools, do it now: BLOCKERS.md step 1. The reset keeps the installation, so once enabled they stay enabled.
 3. Open CRA-5 and make sure the CRA case panel shows. If it does not, use **Show for all work items** (BLOCKERS.md step 3).
 
 **Browser:**
@@ -118,7 +118,7 @@ Spoken words: about 316, roughly 2:15 at a calm 140 words a minute, which leaves
 - **Undo** a recorded submission;
 - **Revert** a field.
 
-For a clean slate, run `scripts/demo-reset.sh` again and redo the evening-before steps.
+For a clean slate, run `scripts/demo-reset.sh` again (about 2 minutes) and check step 3 of the evening before. The MCP tools stay enabled.
 
 ## Disclosures (upload text and AUDIT.md, never in the film)
 

@@ -1,0 +1,29 @@
+# scripts/demo-reset.sh --yes on 2026-12-21, 05:10:37-05:12:12 UTC, development 5.19.0.
+# Keeps the installation (so the MCP tools switch an admin set stays) and clears the app's storage through the development harness instead of uninstalling.
+
+
+== 1. Checking that CRA, CRA2 and CRAD belong to CRA Desk
+CRA: ours · CRA2: ours · schema CRAD: ours (id 19)
+
+== 2. Clearing CRA Desk's storage (the installation and its MCP tools switch stay)
+deleted 0 stored keys
+
+== 3. Deleting the CRAD schema and the CRA and CRA2 projects
+deleted
+
+== Waiting for the job queue (new installs need a minute or two)
+queue ready
+
+== Set up: projects CRA and CRA2, request type, Assets schema
+{"state":"done","error":null,"summary":"Setup complete."}
+
+== Load demo product line and run the first check
+{"state":"done","error":null,"summary":"5 cases opened, 0 updated, 0 unchanged. 178 exploited CVEs added since 2026-09-11 were checked against 7 firmware versions."}
+
+== Result
+{"setupDone":true,"demoLoaded":true,"service":"CRA","firmware":"CRA2","firmwareVersions":7}
+{"cases":[{"key":"CRA-5","state":"needs_assessment","title":"CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected"},{"key":"CRA-4","state":"needs_assessment","title":"CVE-2026-46300 · Linux kernel · suggested not affected (vulnerable code not in execute path)"},{"key":"CRA-3","state":"needs_assessment","title":"CVE-2025-39682 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-2","state":"needs_assessment","title":"CVE-2025-39964 · Linux kernel · suggested not affected (vulnerable code not present)"},{"key":"CRA-1","state":"needs_assessment","title":"CVE-2026-53266 · Linux kernel · suggested not affected (vulnerable code not present)"}]}
+
+Done. By hand, before recording:
+  - nothing for the MCP tools: the installation was kept, so the switch is as an admin left it
+  - open an exposure case and check the CRA case panel shows; if not, use its "Show for all work items" (BLOCKERS.md 3)

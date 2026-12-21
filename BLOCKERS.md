@@ -4,7 +4,7 @@ Each entry: what is blocked, why only a human can do it, exact steps.
 
 ## 1. Enable the MCP tools for CRA Desk (site admin)
 - **Blocks:** the Best MCP bonus proof (MCP client calls in `forge logs`).
-- **Why human:** it is a site-wide admin setting with no API for apps. It is set per installation, so redo it after every `scripts/demo-reset.sh`.
+- **Why human:** it is a site-wide admin setting with no API for apps. It is set per installation. `scripts/demo-reset.sh` keeps the installation, so the setting survives it; only `scripts/demo-reset.sh --reinstall` turns it off.
 - **Steps:**
   1. Go to admin.atlassian.com, then Apps, then Sites, then the demo site.
   2. Open Connected apps, then CRA Desk (development), then View app details.
@@ -33,8 +33,10 @@ Each entry: what is blocked, why only a human can do it, exact steps.
   3. In the panel's "..." menu, choose "Show for all work items".
 
 ## 4. UI check and screenshots (any signed-in user)
-- **Blocks:** the visual part of the UI pass and the Devpost gallery.
+- **Blocks:** the live-site screenshots and the Devpost gallery.
 - **Why human:** no signed-in browser is available to the agent (see 2).
+- **Once the agent browser is signed in to the demo site (HUMAN-TODO 1):** run `node scripts/preview/site-shots.mjs` (after `npm --prefix scripts/preview install`). It saves the CRA-5 case panel, the admin page and the CRA overview to `.dev/site-shots/`. It works on a temporary copy of the browser's session, so the agent browser can stay open.
+- **Until then:** every screen and dialog is drawn locally with the real Atlaskit components from saved resolver output: `node scripts/preview/render.mjs && node scripts/preview/shoot.mjs` (README, Develop).
 - **Screens:**
   - Jira admin page "CRA Desk": the tabs Overview, Product line, Organisation, Release gate and Data sources.
   - CRA service project: Queues, then Apps, then "CRA overview".

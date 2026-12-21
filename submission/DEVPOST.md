@@ -82,7 +82,7 @@ Setup creates everything it needs:
 - a Jira software project for fix tasks and releases;
 - an Assets schema for products, firmware versions and SBOM components.
 
-The legal and matching logic lives in a pure engine with no Forge imports, tested with 71 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in 46 seconds.
+The legal and matching logic lives in a pure engine with no Forge imports, tested with 76 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in 46 seconds.
 
 Outbound calls are GET requests to four public sources: CISA, ENISA EUVD, NVD and cve.org. No customer data leaves Atlassian.
 

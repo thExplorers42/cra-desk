@@ -203,3 +203,31 @@ Each entry: date, decision, why, alternatives rejected.
 - **How:**
   - `scripts/golden-journey.sh` runs every step through the development harness and checks each answer. It covers report, evidence, decisions, fix plan, awareness, fields, agent draft, submission, release gate, Jira release, reminders, overview, and a not-affected close. It passed on the fresh install in 46 s.
   - `scripts/demo-reset.sh` reinstalls the app and deletes only CRA, CRA2 and the CRAD schema. It deletes them only after checking that they carry CRA Desk's own markers (the project property role and the schema name), and stops otherwise. Then it runs setup and the demo load.
+
+### 2026-12-21: The demo reset keeps the installation
+- **Why:** the MCP tools switch is set per installation and has no API. With an uninstall in every reset, the user had to go back to admin.atlassian.com after each reset, including between film takes.
+- **How:**
+  - The development harness gained `wipe-storage`, which deletes every key the app stored (settings, firmware, the exploited index, cases, drafts, jobs). It needs `"confirm": "wipe"` and, like the whole harness, answers 404 in production.
+  - `scripts/demo-reset.sh` now clears the storage, then deletes CRA, CRA2 and CRAD after the same ownership check, then runs setup and the demo load. It takes about 2 minutes instead of 5.
+  - `--reinstall` keeps the old way (uninstall and reinstall) for the true fresh-install test.
+  - Checked on the site: the reset produced the same five cases as the fresh install, and the golden journey passed on that state (10/10, 52 s, no errors in forge logs).
+  - A storage query can still list a key deleted a moment ago, and the batch delete then refuses it. A plain delete, which accepts a missing key, settles those keys.
+
+### 2026-12-21: Check the screens locally with the real Atlaskit components
+- **Why:** the agent browser cannot open the demo site (HUMAN-TODO 1), and the coordinator asked for a local check with the real components and real resolver output meanwhile.
+- **How:**
+  - `scripts/preview/render.mjs` renders each screen and dialog from the saved resolver output (`app/test/fixtures/ui/`, captured from the site and masked) with the UI test doubles, and saves the element tree.
+  - `scripts/preview/shoot.mjs` draws that tree with Atlaskit components in headless Chrome, at the width of the Jira issue column (680 px) or a settings page. The frame only imitates Jira, so it is for layout and wording.
+  - `scripts/preview/site-shots.mjs` takes the live screenshots once the browser is signed in. It copies only the session (cookies, local storage, preferences) into a temporary profile, so the agent browser can stay open, and deletes the copy afterwards.
+  - It is development-only and git-ignores its `node_modules` and output (`.dev/`).
+
+### 2026-12-21: UI fixes found with the local preview
+- **State labels** in the case panel and overview are short ("Reporting"); the stage is already shown elsewhere. The long label was cut off at the lozenge's width.
+- **Narrow columns** show the person without the word "by", and the tables set column widths, so names no longer break letter by letter.
+- **Lozenges and button groups** are aligned to the start of their cell instead of stretching.
+- **Times in the case history** use the site's time zone ("since 21 Dec 2026, 05:54 CET (04:54 UTC)"), never a raw ISO timestamp.
+- **Report excerpts** drop a leading greeting ("Hello,") and cut at a word boundary.
+- **Optional date fields** say "Date" instead of Atlaskit's sample date.
+- **The admin page** does not repeat its title: Jira already shows it above the page.
+- **Plan fix** prefills the firmware version only when it is one being built (in development). It names that build's kernel ("ship with the fixed Linux kernel 6.12.122"). Otherwise it names the fixed versions for the product's affected firmware (one per kernel branch). Before, it suggested the version already on the market, and a fix from the wrong branch.
+- **"Waiting for" lines** read as one sentence: "Final report: waiting for a corrective or mitigating measure to become available. Record it when it is."

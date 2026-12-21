@@ -1,0 +1,63 @@
+# forge logs -e development, 05:10-05:13 UTC on 2026-12-21: the keep-install demo reset, then the golden journey (development 5.19.0). 0 ERROR or WARN lines.
+
+INFO    2026-12-21T05:10:42.547Z 296cd04e-24b8-4526-8715-499bd50c228c harness wipe-storage: ok (281 ms)
+INFO    2026-12-21T05:10:55.262Z 7a87ec60-9460-4d3f-ae1d-0aa2ef006df5 harness queue-ping: ok (654 ms)
+INFO    2026-12-21T05:10:56.308Z ae4f88a4-84b5-4bdb-a978-fca66dfbdd38 harness job: ok (245 ms)
+INFO    2026-12-21T05:10:56.847Z 2424db43-921a-4cf8-8154-9a192f26cd23 job ping-mxwth5zk started
+INFO    2026-12-21T05:10:56.967Z 0676ab3f-9bc2-448f-bb48-73eab91c4334 harness job-status: ok (25 ms)
+INFO    2026-12-21T05:10:57.110Z 2424db43-921a-4cf8-8154-9a192f26cd23 job ping-mxwth5zk done
+INFO    2026-12-21T05:11:05.830Z dd05ad34-7047-4a79-b370-b236968ad6a1 harness job-status: ok (42 ms)
+INFO    2026-12-21T05:11:14.718Z 46d0e5b5-ce1c-4800-a52f-a877afef61f6 harness job-status: ok (36 ms)
+INFO    2026-12-21T05:11:16.804Z 785bb007-94aa-49a9-9de5-e33b7fb1ff63 job setup-mxwth74q started
+INFO    2026-12-21T05:11:23.565Z ff802683-64fc-485b-81e7-2c1751f6574b harness job-status: ok (33 ms)
+INFO    2026-12-21T05:11:32.504Z 62836d5c-8772-45d6-8e0b-7154d9726f61 harness job-status: ok (100 ms)
+INFO    2026-12-21T05:11:37.360Z 785bb007-94aa-49a9-9de5-e33b7fb1ff63 job setup-mxwth74q done
+INFO    2026-12-21T05:11:41.449Z ad6d997e-0cd0-4418-ac3f-c23797f5e4a2 harness job-status: ok (25 ms)
+INFO    2026-12-21T05:11:42.639Z e40d8614-2214-472c-b3a4-cc4198f08247 harness job: ok (398 ms)
+INFO    2026-12-21T05:11:43.111Z 54f4a517-fb8f-4213-a613-c9448677eaaa job demo-mxwti6rg started
+INFO    2026-12-21T05:11:43.311Z 079d4c26-3610-496d-bbb8-94b371fac18a harness job-status: ok (26 ms)
+INFO    2026-12-21T05:11:52.049Z ec1fea5e-7d03-42d0-9fcc-15115ca12e0f harness job-status: ok (31 ms)
+INFO    2026-12-21T05:12:01.335Z 7daea320-c715-4f3a-95d3-d9872a6e8c4b harness job-status: ok (34 ms)
+INFO    2026-12-21T05:12:03.129Z 54f4a517-fb8f-4213-a613-c9448677eaaa CRA Desk check (after demo load): 1896 exploited, 178 since 2026-09-11, cases created CRA-1,CRA-2,CRA-3,CRA-4,CRA-5, updated none, errors 0
+INFO    2026-12-21T05:12:03.158Z 54f4a517-fb8f-4213-a613-c9448677eaaa job demo-mxwti6rg done
+INFO    2026-12-21T05:12:10.196Z f0da9ba5-1c1e-4464-a009-12bb1e2a1b03 harness job-status: ok (35 ms)
+INFO    2026-12-21T05:12:11.084Z 7f0722c3-7cea-4f94-9049-4951255cc9ca harness status: ok (311 ms)
+INFO    2026-12-21T05:12:12.015Z 30c6c7a2-3877-48b7-8a5f-99aa555b79ec harness overview: ok (161 ms)
+INFO    2026-12-21T05:12:32.539Z 042b7ade-2c76-4724-b57d-d9a8b37e93da find-cases: 1 cases
+INFO    2026-12-21T05:12:32.540Z 042b7ade-2c76-4724-b57d-d9a8b37e93da action find-cases: ok (154 ms)
+INFO    2026-12-21T05:12:32.541Z 042b7ade-2c76-4724-b57d-d9a8b37e93da harness action find-cases: ok (154 ms)
+INFO    2026-12-21T05:12:33.645Z 580ca3b7-a7b5-4832-8cc4-d698457777ec harness panel getCase: ok (309 ms)
+INFO    2026-12-21T05:12:39.443Z d7251fc0-3d0b-46ee-bf3c-d38e3c162324 harness panel getCase: ok (300 ms)
+INFO    2026-12-21T05:12:40.393Z 9d794987-b17e-497a-8b3f-d6243fdea7b6 report CRA-6: suggested as evidence for CRA-5 (strong: mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation ("exploited", "rooted", "compromised"))
+INFO    2026-12-21T05:12:46.210Z af19bc80-d043-4ae0-8f29-892c78b08b8d harness panel getCase: ok (401 ms)
+INFO    2026-12-21T05:12:49.367Z 03394607-ad29-4da8-b15b-883837f6e473 harness panel linkEvidence: ok (2294 ms)
+INFO    2026-12-21T05:12:50.433Z 8355d45e-0ded-4819-ab20-21cfac741f61 harness panel getCase: ok (231 ms)
+INFO    2026-12-21T05:12:52.431Z 9a3ec3d8-ead1-42ea-8a0a-86365f21cb50 harness panel decide: ok (1167 ms)
+INFO    2026-12-21T05:12:55.646Z 906a7a3a-46b5-4540-ace0-9ee7122891b1 harness panel planFix: ok (2297 ms)
+INFO    2026-12-21T05:12:58.051Z 18a32ced-dab6-4149-89af-044b32783eb6 harness panel recordAwareness: ok (1652 ms)
+INFO    2026-12-21T05:12:59.061Z b5e6c293-f375-46cf-80a0-fef720abe9d9 harness panel getDraft: ok (226 ms)
+INFO    2026-12-21T05:12:59.846Z 0338d31c-5f89-482e-8641-bfaec278e2d4 draft-srp-fields CRA-5 Branch Router notification: 0 missing
+INFO    2026-12-21T05:12:59.847Z 0338d31c-5f89-482e-8641-bfaec278e2d4 action draft-srp-fields: ok (239 ms)
+INFO    2026-12-21T05:12:59.848Z 0338d31c-5f89-482e-8641-bfaec278e2d4 harness action draft-srp-fields: ok (239 ms)
+INFO    2026-12-21T05:13:01.236Z f010ea57-a954-4f7b-bdf7-4192c00cef85 save-field-draft CRA-5 Branch Router field v21: saved (319 chars)
+INFO    2026-12-21T05:13:01.237Z f010ea57-a954-4f7b-bdf7-4192c00cef85 action save-field-draft: ok (578 ms)
+INFO    2026-12-21T05:13:01.238Z f010ea57-a954-4f7b-bdf7-4192c00cef85 harness action save-field-draft: ok (578 ms)
+INFO    2026-12-21T05:13:02.139Z a4801f67-1481-416b-867d-1090f0f364a0 harness panel getDraft: ok (252 ms)
+INFO    2026-12-21T05:13:04.142Z 65e72e80-575d-4717-abf7-78d35a663e85 harness panel recordSubmission: ok (1237 ms)
+INFO    2026-12-21T05:13:05.185Z 59b53f33-51df-478f-af0d-09814bd8daf5 release-gate Branch Router 3.1: PASS, 0 findings, 0 to review, 84 not checked
+INFO    2026-12-21T05:13:05.186Z 59b53f33-51df-478f-af0d-09814bd8daf5 action release-gate: ok (150 ms)
+INFO    2026-12-21T05:13:05.187Z 59b53f33-51df-478f-af0d-09814bd8daf5 harness action release-gate: ok (150 ms)
+INFO    2026-12-21T05:13:07.282Z b34d31f5-b520-49d5-bb53-4dfe523da78d harness panel getCase: ok (298 ms)
+INFO    2026-12-21T05:13:09.986Z 3adeca7e-57a1-478a-ade7-2368033dd797 version released Branch Router 3.1: CRA-5 (Branch Router), final report clock started; Branch Router 3.1 is now on the market
+INFO    2026-12-21T05:13:13.535Z 43564701-720d-454e-8064-54f42d7558f1 harness panel getCase: ok (276 ms)
+INFO    2026-12-21T05:13:14.989Z 98882fc1-77f1-49ae-bd82-a31c27a280e4 harness reminders: ok (703 ms)
+INFO    2026-12-21T05:13:15.585Z 7d20a6c4-21c5-4872-a234-7e4bac5b8401 harness overview: ok (182 ms)
+INFO    2026-12-21T05:13:16.513Z 72229823-b6b9-40f8-9fb3-664e066a7b80 list-deadlines: 2 open stages, 0 waiting
+INFO    2026-12-21T05:13:16.514Z 72229823-b6b9-40f8-9fb3-664e066a7b80 action list-deadlines: ok (117 ms)
+INFO    2026-12-21T05:13:16.515Z 72229823-b6b9-40f8-9fb3-664e066a7b80 harness action list-deadlines: ok (117 ms)
+INFO    2026-12-21T05:13:17.645Z d28a938a-896a-4c20-8684-5554103062b9 find-cases: 1 cases
+INFO    2026-12-21T05:13:17.646Z d28a938a-896a-4c20-8684-5554103062b9 action find-cases: ok (117 ms)
+INFO    2026-12-21T05:13:17.647Z d28a938a-896a-4c20-8684-5554103062b9 harness action find-cases: ok (117 ms)
+INFO    2026-12-21T05:13:18.692Z 7d4f3310-fb2f-4364-8e3a-6ab317b1598c harness panel getCase: ok (259 ms)
+INFO    2026-12-21T05:13:20.585Z b8c9fb23-c3b6-4b62-8cf5-5008dc801409 harness panel decide: ok (1084 ms)
+INFO    2026-12-21T05:13:22.947Z 44b6d815-1f1a-4a45-862a-7c3fc135d006 harness panel closeCase: ok (1519 ms)

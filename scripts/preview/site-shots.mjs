@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Screenshots of CRA Desk on the demo site itself, taken in the agent browser's own profile once that browser is
-// signed in to the demo site (HUMAN-TODO 1). Read-only: it opens pages and never signs in, signs out or clicks
-// anything that changes data (only the "CRA overview" link in the queue sidebar).
+// Screenshots of CRA Desk on the demo site itself, using the agent browser's session once that browser is signed
+// in to the demo site (HUMAN-TODO 1). Read-only: it opens pages and never signs in, signs out or clicks anything
+// that changes data (only the "CRA overview" link in the queue sidebar).
 //
 //   node scripts/preview/site-shots.mjs [case key]          default CRA-5; writes .dev/site-shots/*.png
 //
 // The profile is the newest ~/Library/Caches/ms-playwright-mcp/mcp-chrome-* (set CRA_DESK_BROWSER_PROFILE to choose).
-// Chrome locks a profile while it runs, so close the agent browser first (playwright browser_close).
+// It runs on a temporary copy of that profile's session (cookies, local storage, preferences; never saved
+// passwords), so the agent browser can stay open and its profile is not changed. The copy is deleted at the end.
 // The site hostname comes from the context pack .env (CRA_DESK_ENV) and is never printed.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -41,19 +42,28 @@ const profile = process.env.CRA_DESK_BROWSER_PROFILE || (fs.existsSync(cache)
   : null);
 if (!profile) { console.error('No agent browser profile found. Set CRA_DESK_BROWSER_PROFILE.'); process.exit(1); }
 
-// A running Chrome holds SingletonLock in its profile. Starting a second Chrome on it would hand the pages to that
-// browser (someone else's session), so stop here instead.
-const locked = (() => { try { fs.lstatSync(path.join(profile, 'SingletonLock')); return true; } catch { return false; } })();
-if (locked) { console.error('The agent browser is open with this profile. Close it (playwright browser_close) and run again.'); process.exit(1); }
+// A running Chrome locks its profile, and starting a second Chrome on it would hand the pages to that browser.
+// So copy just the session into a temporary profile and work there.
+const SESSION = ['Local State', 'Default/Cookies', 'Default/Cookies-journal', 'Default/Network/Cookies', 'Default/Network/Cookies-journal', 'Default/Preferences', 'Default/Local Storage'];
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'cra-site-shots-'));
+const cleanup = () => fs.rmSync(work, { recursive: true, force: true });
+let copied = 0;
+for (const rel of SESSION) {
+  const src = path.join(profile, rel);
+  if (!fs.existsSync(src)) continue;
+  fs.mkdirSync(path.dirname(path.join(work, rel)), { recursive: true });
+  fs.cpSync(src, path.join(work, rel), { recursive: true });
+  copied += 1;
+}
+if (!copied) { cleanup(); console.error('The agent browser profile has no session to copy. Set CRA_DESK_BROWSER_PROFILE.'); process.exit(1); }
 
 fs.mkdirSync(OUT, { recursive: true });
 let context;
 try {
-  context = await chromium.launchPersistentContext(profile, { channel: 'chrome', headless: true, viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 });
+  context = await chromium.launchPersistentContext(work, { channel: 'chrome', headless: true, viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 });
 } catch (e) {
-  console.error(/ProcessSingleton|already in use|SingletonLock/i.test(e.message)
-    ? 'The agent browser is open with this profile. Close it (playwright browser_close) and run again.'
-    : `Could not start Chrome: ${mask(e.message.split('\n')[0])}`);
+  cleanup();
+  console.error(`Could not start Chrome: ${mask(e.message.split('\n')[0])}`);
   process.exit(1);
 }
 
@@ -62,13 +72,20 @@ let failed = 0;
 async function shot(name, url, waitText, before) {
   try {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    // Signed out, the site sends the browser to a login page (sometimes after the first load): stop there.
+    // Signed out, the site sends the browser to a login page (sometimes after the first load). Signed in to an
+    // account without access, it shows a no-access page. Stop at either and say which.
+    const never = new Promise(() => {});
     const target = page.getByText(waitText, { exact: false }).first();
     const ready = (async () => { if (before) await before(); await target.waitFor({ timeout: 60000 }); return 'ready'; })();
-    const login = page.waitForURL(/id\.atlassian\.com|\/login/, { timeout: 60000 }).then(() => 'login', () => new Promise(() => {}));
-    if (await Promise.race([ready, login]) === 'login') {
+    const login = page.waitForURL(/id\.atlassian\.com|\/login/, { timeout: 60000 }).then(() => 'login', () => never);
+    const noAccess = page.getByText(/don.t have access|request access|need access to|log in with a different account/i).first()
+      .waitFor({ timeout: 60000 }).then(() => 'no-access', () => never);
+    const outcome = await Promise.race([ready, login, noAccess]);
+    if (outcome !== 'ready') {
       ready.catch(() => {});
-      throw new Error(`the agent browser is not signed in to the demo site (HUMAN-TODO 1); it was sent to ${mask(page.url().split('?')[0])}`);
+      throw new Error(outcome === 'login'
+        ? `the agent browser is not signed in to the demo site (HUMAN-TODO 1); it was sent to ${mask(page.url().split('?')[0])}`
+        : `the agent browser is signed in to an account without access to the demo site (HUMAN-TODO 1); page ${mask(page.url().split('?')[0])}`);
     }
     await target.scrollIntoViewIfNeeded();
     await page.waitForTimeout(2500);
@@ -91,5 +108,6 @@ try {
   });
 } finally {
   await context.close();
+  cleanup();
 }
 process.exitCode = failed ? 1 : 0;
