@@ -186,7 +186,7 @@ The judges' MCP step, which they do on their own site, is in the bonus write-up,
 
 ## 6. Video
 
-**VIDEO: none yet.** `submission/film/` has no MP4. The film (about 2:50) is being recorded separately on the production installation. When it exists, use the fields below. The Codegeist rules want it **under 5 minutes and public on YouTube**, showing the project working and the bonus prize parts (the Rovo agent and the MCP release gate).
+**VIDEO: none yet.** The user records it from [SHOOT-SCRIPT.md](SHOOT-SCRIPT.md), which has the shots, the voice-over, the prep checklist and the **current title and description**. The older draft below is kept for its thumbnail and upload notes. The Codegeist rules want the video **under 5 minutes and public on YouTube**, showing the project working and the bonus prize parts (the Rovo agent and the MCP release gate).
 
 **TITLE (DRAFT):**
 - `Early Warning · hacked routers, 24 hours to warn the EU` (pick: it matches the elevator pitch and the thumbnails)

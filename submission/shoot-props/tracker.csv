@@ -1,0 +1,8 @@
+Product,Firmware,Linux kernel,Last checked,CVE-2026-52910?,Who,Notes
+Edge Gateway,3.4,5.15.???,02.09.2026,yes?,Jonas,see wiki
+Edge Gateway,4.1,6.6.144,02.09.2026,,Milan,should be fine
+Branch Router,2.8,5.15.167,,???,,ASK MILAN
+Branch Router,3.0,6.6.73 (wiki),14.06.2026,no,Jonas,
+Branch Router,3.0 (copy),6.12.71,12.11.2026,yes,Milan,which row is right??
+Wi-Fi 6 AP,1.2,6.6.73,,,,is this still on sale?
+Wi-Fi 6 AP,1.6,TBD,,,,
