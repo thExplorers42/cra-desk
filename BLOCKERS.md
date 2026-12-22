@@ -55,5 +55,5 @@ Each entry: what is blocked, why only a human can do it, exact steps. Status as 
 ## Marketplace listing (account owner)
 - **Status (22 Dec, 01:09 UTC):** submitted, pending approval by Atlassian: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245). The owner accepted the publisher agreement.
 - **Owner, payouts:** marketplace.atlassian.com/manage/vendors/350686116/payment: contact, bank and tax details, then Save. The publish step did not ask for them.
-- **Owner, Privacy & Security tab:** marketplace.atlassian.com/manage/apps/3359922311/privacy-and-security. Not filled in; the security contact email and the answers marked **owner** in PRIVACY-SECURITY-ANSWERS.md are needed.
+- **Owner, Privacy & Security tab:** marketplace.atlassian.com/manage/apps/3359922311/privacy-and-security. All answers are saved as a draft. Click **Save and preview**, check them, tick the consent box, click **Submit and publish**. Left open: the two CCPA questions and a data processing agreement (the form shows "No").
 - **Watch the ticket** for questions from the reviewer.

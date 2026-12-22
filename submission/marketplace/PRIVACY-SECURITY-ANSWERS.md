@@ -8,14 +8,14 @@ Answers follow the code as deployed. Items marked **owner** are statements the a
 |---|---|
 | Stores end-user data outside Atlassian? | No |
 | Processes end-user data outside Atlassian? | No |
-| Logs end-user data? | No. Logs name the action, the result and the kind of access, never the person. |
+| Logs end-user data? | Yes, inside Forge only: case keys, product and firmware version names, and the text of a decision made through the agent. Never names, emails or account IDs of people. |
 | Remote REST APIs? | No |
 | Shares end-user data with third parties? | No |
 | Data residency | Yes: all data is in Forge storage, Jira and Assets, which follow the site's residency settings. |
 | Keeps data after uninstall? | No app-side copy: Forge deletes the app's storage. Work items and Assets objects stay on the customer's site. |
 | Custom retention period? | No |
 | Privacy enhancing technologies? | No |
-| GDPR role | Processor for account IDs and case text the customer enters. **owner** |
+| GDPR role | Not a controller. Processor for account IDs and case text the customer enters. **owner** confirms |
 | CCPA role | Service provider. **owner** |
 | DPA | None yet. **owner** |
 | Moves EEA data outside the EEA? | Not by the app; the site's Atlassian residency settings apply. |
@@ -48,7 +48,7 @@ Outbound addresses, all GET requests for public data, no customer data sent: www
 | 5 | No display conditions |
 | 6 | No data egress. Public data is read over HTTPS from four named hosts, no wildcards. |
 | 7 | Yes, least privilege; see the table above |
-| 8 | No sensitive data in logs |
+| 8 | No credentials or personal data in logs. They do contain case keys, product and version names, and decision text. |
 | 9 | Yes. SBOMs are parsed as JSON with size and format checks; CVE IDs, keys, dates and choices are matched against fixed patterns or lists; Jira paths are built with Forge's `route`; the UI is UI Kit, which escapes text. |
 | 10 | Yes. `npm audit --omit=dev`: 0 vulnerabilities on 22 Dec 2026. Keeping them up to date: **owner** |
 | 11, 12 | No credentials collected |
