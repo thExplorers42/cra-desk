@@ -39,8 +39,8 @@ What the research supports ([voices.md](../research/voices.md)): only 32% of sur
 ### Shot 1 · The email (0:00–0:09)
 **Say:** "A customer writes. Two of our routers were hacked last night. Is it our firmware?"
 
-**Prop A:** open [email.html](shoot-props/email.html) in the browser, full screen. The subject is "FW: FW: URGENT: Two Branch Router units on firmware 3.0 were rooted", from Lena Marquardt, forwarded with "not sure who takes this one?".
-**Film:** screen capture. Hold on the subject for 3 s, then scroll to the bold question.
+**Prop A:** open [email.html](shoot-props/email.html) in the browser, full screen. The subject is "FW: FW: URGENT: Two Branch Router units on firmware 3.0 were rooted", from Lena Marquardt. Below it, Anke from support: "not sure who takes this one?".
+**Film:** screen capture. Hold on the subject for 3 s, then scroll once to Anke's message.
 
 ### Shot 2 · The group chat (0:09–0:22)
 **Say:** "So I ask the team. The wiki is wrong. The build engineer is on a train. And nobody can say if the bad code is even in there."

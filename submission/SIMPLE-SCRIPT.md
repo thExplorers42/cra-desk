@@ -6,7 +6,7 @@ Film the rows from top to bottom. Each step sets up the next one.
 
 | # | Say | Show and do |
 |---|---|---|
-| 1 | "Hey, I'm [name]. Imagine I'm in charge of security at a company that makes internet routers. This morning a customer wrote to us: our routers were hacked. Is it your software?" | You on camera, then the [email](shoot-props/email.html). Scroll to the question. |
+| 1 | "Hey, I'm [name]. Imagine I'm in charge of security at a company that makes internet routers. This morning a customer wrote to us: our routers were hacked. Is it your software?" | You on camera, then the [email](shoot-props/email.html). Hold on "Is our firmware affected", then scroll once to Anke's message. |
 | 2 | "So I ask the team. The wiki is out of date, and the person who built that version is on a train. Nobody knows." | The [group chat](shoot-props/chat.html), scrolling |
 | 3 | "And I have to hurry. Once we know hackers are using a hole in our product, EU law gives us 24 hours to send a warning." | The [spreadsheet](shoot-props/tracker.csv). Move the pointer between the two Branch Router 3.0 rows. |
 | 4 | "That's why we built Early Warning. It lives inside Jira, and we've submitted it to the Atlassian Marketplace." | The [banner](marketplace/banner-1120x548.png), full screen |
