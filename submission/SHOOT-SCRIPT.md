@@ -12,7 +12,7 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | # | Time | Beat | Picture | Voice, in short |
 |---|---|---|---|---|
 | 1 | 0:00–0:09 | The email | Prop A: the forwarded email | Two routers were hacked |
-| 2 | 0:09–0:22 | "any update??" | Prop B: the group chat, on a phone | Is it our code? |
+| 2 | 0:09–0:22 | "any update??" | Prop B: the group chat | Is it our code? |
 | 3 | 0:22–0:38 | The tracker | Prop C: the spreadsheet, then a quote | 24 hours, a web form |
 | 4 | 0:38–0:50 | The twist | The same report, in Jira | The answer was already there |
 | 5 | 0:50–1:12 | The product, and how it knew | Marketplace banner, then CRA-5, Exposure map | Any maker can add it to Jira |
@@ -45,7 +45,7 @@ What the research supports ([voices.md](../research/voices.md)): only 32% of sur
 ### Shot 2 · The group chat (0:09–0:22)
 **Say:** "So I ask the team. The wiki is wrong. The build engineer is on a train. And nobody can say if the bad code is even in there."
 
-**Prop B:** open [chat.html](shoot-props/chat.html) on a phone (send yourself the file), or in a 390 px wide browser window. The group is "FIRMWARE SECURITY!!":
+**Prop B:** open [chat.html](shoot-props/chat.html) in the browser, full screen. (Under 700 px wide it switches to a phone layout.) The group is "FIRMWARE SECURITY!!":
 
 | Who | Time | Message |
 |---|---|---|
@@ -60,7 +60,7 @@ What the research supports ([voices.md](../research/voices.md)): only 32% of sur
 | You | 18:22 | Who has the login for the ENISA portal? |
 | Anke (support) | 18:40 | any update?? |
 
-**Film:** a second phone filming the first in your hand, or a phone screen recording. Scroll slowly and stop on Petra's question.
+**Film:** screen capture. Scroll slowly and stop on Petra's question.
 
 ### Shot 3 · The tracker (0:22–0:38)
 **Say:** "The spreadsheet has two rows for the same firmware. They disagree. And once we know it's being exploited in our product, EU law gives us twenty-four hours to send an early warning. Typed into a web form."
