@@ -53,8 +53,7 @@ Each entry: what is blocked, why only a human can do it, exact steps. Status as 
 - **Still human:** the production distribution link for the Devpost "Install link", the film upload, and the Devpost form.
 
 ## Marketplace listing (account owner)
-- **Status (22 Dec, 01:00 UTC):** not submitted. The paid copy is in the vendor's developer space and the listing form offers it. The form cannot continue: "Couldn't load compatible products" (Atlassian answers 412), probably until the identity check below is done.
-- **Owner, screen 1:** done. The admin role is set and the app was transferred to "thexplorers42".
-- **Owner, screen 2:** marketplace.atlassian.com/manage/vendors/350686116/addons, "Verify your identity": the 8-digit code Atlassian emails.
-- **Owner, later:** any agreement, bank or tax details, and Atlassian's identity check.
-- **Then:** submit at marketplace.atlassian.com/manage/apps/create with LISTING.md, and put the ticket link in README, DEVPOST, DEVPOST-SHORT, SUBMIT-PACK and LISTING.md.
+- **Status (22 Dec, 01:09 UTC):** submitted, pending approval by Atlassian: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245). The owner accepted the publisher agreement.
+- **Owner, payouts:** marketplace.atlassian.com/manage/vendors/350686116/payment: contact, bank and tax details, then Save. The publish step did not ask for them.
+- **Owner, Privacy & Security tab:** marketplace.atlassian.com/manage/apps/3359922311/privacy-and-security. Not filled in; the security contact email and the answers marked **owner** in PRIVACY-SECURITY-ANSWERS.md are needed.
+- **Watch the ticket** for questions from the reviewer.

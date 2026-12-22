@@ -73,5 +73,5 @@ Each highlight also has a 580 × 330 crop: `highlight-N-…-cropped.png`.
 ## Who does what
 
 - **Ready:** the listed copy is deployed to production, and installs and enforces its licence in development ([screenshot](../proof/images/marketplace-copy-unlicensed.png), 22 Dec 2026: without a licence the app stays readable and refuses changes; Atlassian blocks production installs of a licensed app until the listing is approved); texts, images and answers are in this folder.
-- **Needs the account owner:** the emailed identity code, any agreement, bank or tax details, and Atlassian's identity check after submission. Exact screens: `BLOCKERS.md`.
-- **After submission:** put the review-ticket link here: _pending_.
+- **Needs the account owner:** bank and tax details for payouts, and the **owner** answers in the Privacy & Security tab. Exact screens: `BLOCKERS.md`.
+- **Submitted** 22 Dec 2026, 01:09 UTC, version 2.3.0, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245).

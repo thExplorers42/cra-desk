@@ -40,7 +40,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 **Category: Apps for Specialized Industries.** Early Warning serves one regulated industry: makers of connected products sold in the EU, such as routers and gateways. Its user is the product security lead, who has had to meet the reporting duty of Article 14 of the Cyber Resilience Act since 11 Sep 2026.
 
-**Bonus prize to pick (the form takes one):** Best Marketplace published app. It needs the review-ticket link, so submit the listing first ([marketplace/LISTING.md](marketplace/LISTING.md)). If there is no ticket by the deadline, pick Best Agents.
+**Bonus prize to pick (the form takes one):** Best Marketplace published app. The listing is submitted and pending approval: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245).
 
 **Not picked:**
 - Best Agents and Best app with Atlassian MCP: both work and the story shows them, but the form takes one choice.
@@ -48,7 +48,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 ### Write-up: Best Marketplace published app (paste)
 
-> Since 11 September 2026, makers of connected products sold in the EU have 24 hours to send an early warning once they learn a flaw in their product is being exploited. Fines reach EUR 15 million or 2.5% of turnover. The product security lead owns that duty and needs a tool for it. Early Warning is submitted as a paid Jira app: a separate licensed copy with its own app id, so the judges' install link stays free. When a licence ends the app turns read-only, but deadlines stay visible and reminders for running clocks keep coming. No customer data leaves Atlassian, and every change checks the person's own Jira permissions. Review ticket: [add link]
+> Since 11 September 2026, makers of connected products sold in the EU have 24 hours to send an early warning once they learn a flaw in their product is being exploited. Fines reach EUR 15 million or 2.5% of turnover. The product security lead owns that duty and needs a tool for it. Early Warning is submitted as a paid Jira app: a separate licensed copy with its own app id, so the judges' install link stays free. When a licence ends the app turns read-only, but deadlines stay visible and reminders for running clocks keep coming. No customer data leaves Atlassian, and every change checks the person's own Jira permissions. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201245
 
 ### Write-up: Best Agents (fallback)
 

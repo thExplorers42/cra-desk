@@ -189,7 +189,7 @@ Since 11 September 2026, every maker of connected products sold in the EU has 24
 - **Built for a buyer's security review.** No server of ours, no customer data leaving Atlassian, four named hosts for public data, and a permission check before every change.
 - **Listing kit:** texts, images, pricing and the security answers are in [submission/marketplace/](https://github.com/thexplorers42/cra-desk/blob/main/submission/marketplace/LISTING.md).
 
-Review ticket: *(human: link after submission)*
+Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
 
 ## Also: a Rovo agent that works the case
 

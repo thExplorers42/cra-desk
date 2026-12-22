@@ -73,7 +73,7 @@ Makers of connected products must now warn the EU within 24 hours, by law, and t
 - **A licence that fails safely.** When it ends, nothing new can be recorded, but cases, deadlines and drafts stay readable and reminders for running clocks keep coming.
 - **Ready for a security review:** no server of ours, no customer data leaving Atlassian, and every change checks the person's own Jira permissions first.
 
-Review ticket: _pending_
+Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
 
 ## Extra: a Rovo agent that works the case
 
