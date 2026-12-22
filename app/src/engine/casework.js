@@ -138,7 +138,7 @@ export function applyDecisions(doc, decisions, { by, note = '', source = 'person
     parts.push(`${row.product} ${row.version}: ${DECISIONS[d.status].toLowerCase()}${justification ? ` (${VEX_JUSTIFICATIONS[justification].toLowerCase()})` : ''}`);
   }
   const text = parts.join('; ');
-  addTrail(doc, by, `Recorded ${text}.${note ? ` Note: ${clean(note, 300)}` : ''}`, source !== 'person' ? { via: source } : {});
+  addTrail(doc, by, `Recorded ${text}${source === 'Rovo agent' ? ' through a Rovo agent' : ''}.${note ? ` Note: ${clean(note, 300)}` : ''}`, source !== 'person' ? { via: source } : {});
   return text;
 }
 

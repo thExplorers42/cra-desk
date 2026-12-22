@@ -451,10 +451,8 @@ function StageFields({ data, n, stage, act, onClose, onRecord }) {
                 {f.value ? <TextArea isReadOnly value={f.value} minimumRows={f.multiline ? 3 : 1} /> : <Muted>Empty</Muted>}
                 <Inline spread="space-between" alignBlock="center">
                   <Inline space="space.050" alignBlock="center">
-                    <Muted>{f.source}</Muted>
-                    {f.editedBy ? <Muted>· saved by</Muted> : null}
+                    <Muted>{[f.source, f.max ? `${f.length} of ${f.max} characters` : null, f.editedBy ? 'saved by' : null].filter(Boolean).join(' · ')}</Muted>
                     {f.editedBy ? <User accountId={f.editedBy} /> : null}
-                    {f.max ? <Muted>{`· ${f.length} of ${f.max} characters`}</Muted> : null}
                   </Inline>
                   <ButtonGroup>
                     {f.note ? null : <Button spacing="compact" onClick={() => setEditing(f)}>Edit</Button>}
