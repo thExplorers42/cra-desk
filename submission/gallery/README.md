@@ -2,7 +2,7 @@
 
 Upload these to the Devpost image gallery in this order, with the captions below. Devpost suggests a 3:2 ratio; each image is at most 0.5 MB.
 
-The product images are real frames of the production installation on the demo site, taken on 21 Dec 2026 after the UI upgrade and the rename to Early Warning. They are cropped to the app: no account name or avatar, no other apps' spaces in the sidebar, no JSM SLA panel. Image 7 is a real terminal run, typeset for legibility. `node scripts/gallery/build.mjs` builds the Devpost images from these files.
+The product images are real frames of the production installation on the demo site, taken on 21 and 22 Dec 2026. They are cropped to the app: no account name or avatar, no other apps' spaces in the sidebar, no JSM SLA panel. Image 7 is a real terminal run, typeset for legibility. `node scripts/gallery/build.mjs` builds the Devpost and Marketplace images from these files.
 
 | File | Caption | State of the site |
 |---|---|---|
@@ -13,6 +13,7 @@ The product images are real frames of the production installation on the demo si
 | `05-notifications.png` | One notification per product. The early warning and the notification run from the awareness time a person recorded; the final report waits for the fix. | Same. |
 | `06-overview.png` | The CRA overview in the service project: what is due next, what is waiting, and every exposure case with the shipped firmware it affects. | Same. |
 | `08-deadline-clock.png` | The countdown to the early warning, and the timeline of all three Article 14 stages. | Same. |
+| `09-report-fields.png` | The early warning, field by field, with the source of each text. Used in the Marketplace listing, not on Devpost. | Same. |
 | `07-mcp-release-gate.png` | Over MCP, a build engineer's agent asks before a release. Branch Router 3.1's full SBOM passes; 3.0 fails on three exploited kernel CVEs, each with its fixed version. | Real MCP client run on the production installation, 13:58 UTC. |
 
 Notes:

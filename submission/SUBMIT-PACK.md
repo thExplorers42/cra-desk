@@ -86,7 +86,7 @@ Every night, Early Warning checks newly exploited vulnerabilities against the SB
 
 ![The CRA case panel for CVE-2026-53266. The version numbers are in range, but the vulnerable code is ebtables, and no ebtables module package is in any SBOM. Early Warning suggests "not affected" for every version in range and names the kernel option to confirm: CONFIG_BRIDGE_NF_EBTABLES is not built in.](devpost/gallery-2-noise-removed.png)
 
-![The case after a person recorded awareness for Branch Router. A card counts down to the early warning, with 23 h 58 min left and the Prepare button. The timeline below runs from the awareness time to the early warning (within 24 hours), the vulnerability notification (within 72 hours) and the final report, which waits for the fix (Art 14(2)).](devpost/gallery-3-clocks.png)
+![The case after a person recorded awareness for Branch Router. A card counts down to the early warning, with 23 h 50 min left and the Prepare button. The timeline below runs from the awareness time to the early warning (within 24 hours), the vulnerability notification (within 72 hours) and the final report, which waits for the fix (Art 14(2)).](devpost/gallery-3-clocks.png)
 
 ![Two Rovo chat panels with the Early Warning analyst agent. Left: it explains the CVE-2026-52910 case version by version, citing the CVE record of the kernel's CNA. Right: asked to "Save them.", Rovo first shows its own "Please review" card for the "Save notification field draft" action, with the case key, field ID, product and value.](devpost/gallery-4-rovo-agent.png)
 
@@ -265,15 +265,15 @@ All are real screens of Early Warning on the demo site, or real transcripts and 
 
 | File | Size | Use | What it is |
 |---|---|---|---|
-| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "Early Warning" with the hook "Hacked routers. 24 hours to warn the EU." over two tilted real cards (Exposure and Notifications) |
+| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "Early Warning" with the hook "Hacked routers. 24 hours to warn the EU." next to two real screens (exposure map and deadline clock) |
 | [`youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) | 1280×720, 0.25 MB | YouTube thumbnail | The real customer report from the film's recording ("Two Branch Router units on firmware 3.0 were rooted"), with "24 hours to warn the EU. Is it our firmware?" It does not give the twist away |
-| [`gallery-1-answer-first.png`](devpost/gallery-1-answer-first.png) | 1400×1620, 0.25 MB | Gallery and story | "The case opens with the answer": the Exposure tab for CVE-2026-52910 |
-| [`gallery-2-noise-removed.png`](devpost/gallery-2-noise-removed.png) | 1400×1602, 0.28 MB | Gallery and story | "The noise, removed": CVE-2026-53266, ebtables not shipped |
-| [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1410, 0.30 MB | Gallery and story | "The clocks start when a person says so": the countdown and the deadline timeline |
-| [`gallery-4-rovo-agent.png`](devpost/gallery-4-rovo-agent.png) | 1400×1345, 0.30 MB | Gallery and story | "A Rovo agent that drafts, then waits": two real Rovo chat panels |
-| [`gallery-5-mcp-release-gate.png`](devpost/gallery-5-mcp-release-gate.png) | 1400×1318, 0.26 MB | Gallery and story | "A release gate for build agents, over MCP": the real transcript (`proof/mcp-release-gate-transcript-2026-12-21.txt`), typeset unchanged |
-| [`diagram-user-flow.png`](devpost/diagram-user-flow.png) | 1400×531, 0.16 MB | Gallery and story | The README's user-flow Mermaid diagram (`diagrams/user-flow.mmd`) |
-| [`diagram-architecture.png`](devpost/diagram-architecture.png) | 1400×892, 0.25 MB | Gallery and story | The README's architecture Mermaid diagram (`diagrams/architecture.mmd`) |
+| [`gallery-1-answer-first.png`](devpost/gallery-1-answer-first.png) | 1400×1515, 0.36 MB | Gallery and story | "The case opens with the answer": the Exposure tab for CVE-2026-52910 |
+| [`gallery-2-noise-removed.png`](devpost/gallery-2-noise-removed.png) | 1400×1525, 0.41 MB | Gallery and story | "The noise, removed": CVE-2026-53266, ebtables not shipped |
+| [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1132, 0.20 MB | Gallery and story | "The clocks start when a person says so": the countdown and the deadline timeline |
+| [`gallery-4-rovo-agent.png`](devpost/gallery-4-rovo-agent.png) | 1400×1013, 0.24 MB | Gallery and story | "A Rovo agent that drafts, then waits": two real Rovo chat panels |
+| [`gallery-5-mcp-release-gate.png`](devpost/gallery-5-mcp-release-gate.png) | 1400×1283, 0.25 MB | Gallery and story | "A release gate for build agents, over MCP": the real transcript (`proof/mcp-release-gate-transcript-2026-12-21.txt`), typeset unchanged |
+| [`diagram-user-flow.png`](devpost/diagram-user-flow.png) | 1400×532, 0.19 MB | Gallery and story | The README's user-flow Mermaid diagram (`diagrams/user-flow.mmd`) |
+| [`diagram-architecture.png`](devpost/diagram-architecture.png) | 1400×921, 0.29 MB | Gallery and story | The README's architecture Mermaid diagram (`diagrams/architecture.mmd`) |
 
 **Gallery order and captions** (upload in this order):
 1. gallery-1: "The case opens with the answer."

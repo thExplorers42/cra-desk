@@ -47,7 +47,25 @@ ${shot('01-exposure-cra5.png', 'left:830px;top:84px;width:900px')}${shot('08-dea
 const film = (inner) => `<body style="margin:0"><div style="width:1920px;height:1080px;box-sizing:border-box;padding:0 200px;display:flex;flex-direction:column;justify-content:center;background:#fff;color:${INK};${FONT}">${inner}</div></body>`;
 const lockup = `<div style="display:flex;align-items:center;gap:32px;font-weight:653;font-size:132px;line-height:150px;letter-spacing:-3px">${shield(150)}Early Warning</div>`;
 
+// Marketplace images at Atlassian's sizes: logo 144×144, banner 1120×548, highlights 1840×900 with 580×330 crops.
+const box = (w, h, inner, bg = '#fff') => `<body style="margin:0"><div style="position:relative;overflow:hidden;width:${w}px;height:${h}px;background:${bg};color:${INK};${FONT}">${inner}</div></body>`;
+const highlight = (title, sub, f, style) => box(1840, 900, `<div style="position:absolute;left:760px;top:0;width:1080px;height:900px;background:${BLUE_SOFT}"></div>
+<div style="position:absolute;left:80px;top:80px;display:flex;align-items:center;gap:14px;font-weight:653;font-size:36px;color:${BLUE}">${shield(52)}Early Warning</div>
+<div style="position:absolute;left:80px;top:290px;width:600px"><div style="font-weight:653;font-size:62px;line-height:70px;letter-spacing:-1.5px">${title}</div><div style="margin-top:28px;font-size:30px;line-height:42px;color:${SUBTLE}">${sub}</div></div>${shot(f, style)}`);
+const crop = (f, style) => box(580, 330, shot(f, `border:0;border-radius:0;${style}`));
+
 const SHOTS = {
+  '../marketplace/logo-144': () => [144, box(144, 144, `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">${shield(136)}</div>`)],
+  '../marketplace/banner-1120x548': () => [1120, box(1120, 548, `<div style="position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:18px;font-weight:653;font-size:46px;letter-spacing:-.8px;color:${BLUE}">${shield(64)}Early Warning</div>
+<div style="position:absolute;left:72px;top:196px;font-weight:653;font-size:62px;line-height:72px;letter-spacing:-1.6px">Which firmware is hit?<br><span style="color:${RED}">24 hours</span> to warn the EU.</div>
+<div style="position:absolute;left:72px;top:372px;font-size:28px;line-height:38px;color:${SUBTLE}">Cyber Resilience Act vulnerability desk<br>for Jira Service Management</div>
+<div style="position:absolute;left:72px;top:478px;font-size:22px;color:${SUBTLEST}">by thexplorers42</div>`, BLUE_SOFT)],
+  '../marketplace/highlight-1-exposure': () => [1840, highlight('Four shipped versions hit. Two already fixed.', 'Every firmware’s SBOM is checked against newly exploited vulnerabilities each night.', '01-exposure-cra5.png', 'left:820px;top:60px;width:960px')],
+  '../marketplace/highlight-2-clocks': () => [1840, highlight('The clocks start when a person says so', '24 hours, 72 hours, then a final report that waits for the fix.', '08-deadline-clock.png', 'left:820px;top:134px;width:960px')],
+  '../marketplace/highlight-3-report': () => [1840, highlight('A report that is already drafted', 'Every field shows where its text came from. You edit it, submit it and record the reference.', '09-report-fields.png', 'left:820px;top:122px;width:960px')],
+  '../marketplace/highlight-1-exposure-cropped': () => [580, crop('01-exposure-cra5.png', 'left:0;top:-34px;width:580px')],
+  '../marketplace/highlight-2-clocks-cropped': () => [580, crop('08-deadline-clock.png', 'left:0;top:-66px;width:580px')],
+  '../marketplace/highlight-3-report-cropped': () => [580, crop('09-report-fields.png', 'left:0;top:0;width:580px')],
   'gallery-1-answer-first': () => [1400, page('The case opens with the answer', 'CVE-2026-52910: four shipped firmware versions are affected, two already contain the fix. Early Warning suggests each decision and a person confirms it.', card('01-exposure-cra5.png'))],
   'gallery-2-noise-removed': () => [1400, page('The noise, removed', 'CVE-2026-53266 matches by version, but its code is ebtables, and no ebtables module is in any SBOM. Early Warning suggests “not affected” and names the kernel option to confirm.', card('02-exposure-noise-cra1.png'))],
   'gallery-3-clocks': () => [1400, page('The clocks start when a person says so', 'After a person records awareness: early warning within 24 h, notification within 72 h, and a final report that waits for the fix (Art 14(2)).', card('08-deadline-clock.png'))],
@@ -65,7 +83,7 @@ for (const name of process.argv.length > 2 ? process.argv.slice(2) : Object.keys
   const [w, html] = SHOTS[name]();
   const p = await browser.newPage({ viewport: { width: w, height: 400 } });
   await p.setContent(`<!doctype html><meta charset="utf-8">${html}`, { waitUntil: 'load' });
-  await p.locator(/thumbnail|card-/.test(name) ? 'body > div' : 'body').screenshot({ path: path.join(OUT, `${name}.png`) });
+  await p.locator(/thumbnail|card-|marketplace/.test(name) ? 'body > div' : 'body').screenshot({ path: path.join(OUT, `${name}.png`) });
   await p.close();
   console.log(name);
 }
