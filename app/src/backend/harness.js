@@ -30,7 +30,7 @@ function sameSecret(a, b) {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-const PANEL = new Set(['getCase', 'getDraft', 'decide', 'undoDecision', 'planFix', 'recordAwareness', 'withdrawNotification', 'recordSubmission', 'undoSubmission', 'saveField', 'revertField', 'recordFixAvailable', 'undoFix', 'linkEvidence', 'dismissSuggestion', 'closeCase', 'reopenCase']);
+const PANEL = new Set(['getCase', 'getDraft', 'decide', 'undoDecision', 'planFix', 'recordAwareness', 'withdrawNotification', 'recordSubmission', 'undoSubmission', 'saveField', 'revertField', 'recordFixAvailable', 'undoFix', 'linkEvidence', 'getReply', 'sendReply', 'dismissSuggestion', 'closeCase', 'reopenCase']);
 const ACTIONS = {
   'check-exposure': actions.checkExposure,
   'release-gate': actions.releaseGateAction,

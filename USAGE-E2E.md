@@ -97,7 +97,7 @@ Click **CRA case** under the summary to open the panel (once per work item, or *
 - **Exposure:** one line on top ("4 in range · 2 have the fix · 1 not shipped yet"), why the code is present ("net/core/filter.c is core networking, which is built into every Linux kernel"), a map of products and versions coloured by result, then one row for each version a person decides: the fixed kernel, the suggested decision and **Decide**.
 - **Fix:** per product, the affected versions, the upstream fix and which version already contains it ("Branch Router 3.1 already contains the fix"), with **Plan the fix** and **Record fix available**.
 - **Notifications:** empty until awareness is recorded.
-- **Evidence:** linked reports, and **Link a report as evidence**.
+- **Evidence:** linked reports, and **Link a report as evidence**. A linked report that waits for a reply has **Answer the customer**.
 - **History:** every step with when and who, starting with "Opened by the Early Warning check … No legal clock has started."
 
 ### 3.4 The noise: CRA-1, CVE-2026-53266
@@ -126,6 +126,11 @@ One notification per product, with its stages: early warning, vulnerability noti
 
 ### 3.10 Release the fix in Jira
 Open **CRA2 › Releases › Branch Router 3.1**, then **Release** (choose "Ignore unresolved work items" if the task is still open). Early Warning records the fix as available, starts the final-report clock and marks Branch Router 3.1 as on the market. Verified twice on production: by hand at 13:54 UTC, and as the admin through Jira's REST API at 16:53 UTC. Afterwards the final report was due "4 Jan 2027, 17:53 CET (16:53 UTC)", 14 days after the release.
+
+### 3.11 Answer the customer
+On a linked report (CRA-6), or on the case's **Evidence** tab, **Answer the customer** opens a draft made only from what is recorded on the case: "Branch Router firmware 2.8 and 3.0 are affected by CVE-2026-52910" and, once the fix is available, "update to firmware 3.1, which fixes it". Before anything is decided it says that you are still checking. Under the text it lists its sources and what is still missing, such as interim advice. Edit it, then **Send to customer**: it becomes a public reply on the request, an internal note on the case says who sent it, and History records it. A sent reply cannot be taken back.
+
+![The reply to the customer, drafted from the case](submission/gallery/10-customer-reply.png)
 
 ## 4. The Rovo agent "Early Warning analyst"
 
@@ -204,12 +209,13 @@ Over MCP the signed-in person is the caller, so an unattended CI pipeline with n
 | **Report created** (`avi:jira:created:issue`, filter `ignoreSelf: true`) | A person creates a work item | Reads a new request in the CRA project. If it names the CVE of an open case, or a product and firmware version that case affects, it puts a suggestion on the request's CRA case panel ("May be evidence for …"), adds an internal comment saying so, and notes it in the case's History. Words such as "exploited" or "compromised" make the suggestion stronger. If two cases match equally on product and version alone, it does not guess. It never links, decides or starts a clock by itself. | CRA-6 at 16:12 UTC: "report CRA-6: suggested as evidence for CRA-5" |
 | **Version released** (`avi:jira:released:version`) | A person releases a version in CRA2 | Records the fix as available for that product on every case planned with that version, starts the final-report clock (14 days), and marks the firmware version as on the market in Assets. | 13:54 UTC: "version released Branch Router 3.1: CRA-5 (Branch Router), final report clock started" |
 | **Hourly reminders** (scheduled, every hour) | Every hour | For a stage due within 6 hours, within 1 hour, or overdue, it adds an internal comment on the case that mentions the SRP representatives chosen on the admin page (the backup only from 1 hour). Jira then notifies them. It also turns "due" into "overdue" in the CRA status. | Every hour at :20 UTC, for example 16:20: "reminders: 0 sent for 0 cases with running clocks" |
+| **New case notice** | A check opens a case | Adds an internal comment that mentions the primary representative chosen on the admin page, so Jira notifies them. Cases that only touch the example products notify nobody. | 22 Dec, about 01:46 UTC, with a test product: one internal comment on each of 4 new cases |
 | **Nightly check** (scheduled, once a day) | Once every 24 hours | Rebuilds the exploited-vulnerability index from NVD, then runs the check. It opens a case only when a newly exploited vulnerability touches firmware you ship, and updates open cases. | Yes: it ran on production on 21 Dec at 22:37 UTC (admin page, trigger "scheduled"; 0 new cases) |
 | **Job queue** (Forge async events) | Set up, Load example products, Check now, Refresh now, Add firmware version | Runs the long work in the background; the page shows progress and the result. | Every job in this guide |
 
 **The `ignoreSelf` behaviour.** Forge drops events that Early Warning causes itself from the report trigger. That is intended: the work items Early Warning creates (exposure cases, CRA2 fix tasks) are not customer reports and must not be read as evidence. Nothing Early Warning does waits for one of its own events: each panel action, agent action and job writes its result directly. Early Warning has no trigger for status changes, and it never releases a version itself. We checked every path by hand on production on 21 Dec 2026: [`submission/proof/production-walk-2026-12-21.txt`](submission/proof/production-walk-2026-12-21.txt).
 
-**Never automatic:** recording awareness, deciding "affected" or "not affected", submitting to the SRP, and closing a case. A person does each one, and each can be undone.
+**Never automatic:** recording awareness, deciding "affected" or "not affected", submitting to the SRP, answering a customer, and closing a case. A person does each one, and each can be undone in Early Warning except a sent reply.
 
 ## 7. Reset and demo data
 

@@ -11,6 +11,7 @@ import {
   undoFixAvailable, setFix, addTrail, fixCandidates, draftContext, computeState, DECISIONS,
 } from '../engine/casework.js';
 import { draftStage } from '../engine/drafts.js';
+import { draftReply, evidenceOf, recordReply, replyText } from '../engine/reply.js';
 import { VEX_JUSTIFICATIONS } from '../engine/exposure.js';
 import { NOTIFICATION_TYPES, wallClockToIso, isoToWallClock } from '../engine/deadlines.js';
 import { formatDateTime } from '../engine/drafts.js';
@@ -75,6 +76,12 @@ async function openCases(cfg) {
     .map((r) => ({ key: r.key, cveId: r.cveId, title: r.doc.analysis.title, state: computeState(r.doc) }));
 }
 
+/** The evidence entry of a report on its case, or null when either is gone. */
+async function linkedEvidence(caseKey, reportKey) {
+  const doc = await loadCase(caseKey).catch(() => null);
+  return doc ? (doc.evidence || []).find((e) => e.issueKey === reportKey) || null : null;
+}
+
 /* ------------------------------------------------------------------ read -- */
 
 export const getCase = friendly(async ({ issueKey, issueId }) => {
@@ -85,7 +92,8 @@ export const getCase = friendly(async ({ issueKey, issueId }) => {
   if (doc) return caseResponse(cfg, issue, doc);
   const marker = await getIssueProperty(issueKey, MARKER);
   if (marker && marker.kind === 'report') {
-    return { mode: 'report', issue, report: marker, openCases: await openCases(cfg) };
+    const linked = marker.linkedCase ? await linkedEvidence(marker.linkedCase, issueKey) : null;
+    return { mode: 'report', issue, report: { ...marker, replies: linked ? linked.replies || [] : [] }, timeZone: organisationOf(cfg).timeZone, openCases: await openCases(cfg) };
   }
   return { mode: 'none', message: 'Early Warning has nothing on this work item.' };
 });
@@ -295,6 +303,42 @@ export const linkEvidence = friendly(async (ctx) => {
   // Skip the comment on a resolved report: the default JSM automation would reopen it.
   if (report.statusCategory !== 'done') await addComment(report.key, adf.doc(adf.p('Linked as evidence to the exposure case ', adf.issue(cfg.siteUrl, caseRef.key), ' by ', who(ctx.accountId), '.'))).catch(warn('internal comment'));
   return hereDoc ? res : getCase(ctx);
+});
+
+/* ------------------------------------------------- answering the customer -- */
+
+/** The case and the report a reply is about, from the case panel or from the panel on the report itself. */
+async function replyTarget(ctx) {
+  const doc = await getCaseDoc(ctx.issueId);
+  if (doc) return { caseRef: { id: ctx.issueId, key: ctx.issueKey }, doc, reportKey: String(ctx.payload.reportKey || '').trim().toUpperCase(), onCase: true };
+  const marker = await getIssueProperty(ctx.issueKey, MARKER);
+  if (!marker || !marker.linkedCase) throw new CaseError('Link this report to an exposure case first.');
+  const caseRef = await issueRef(marker.linkedCase);
+  const linked = await loadCase(caseRef);
+  if (!linked) throw new CaseError(`${marker.linkedCase} is not an Early Warning case any more.`);
+  return { caseRef, doc: linked, reportKey: ctx.issueKey, onCase: false };
+}
+
+/** A reply drafted from the case, for a person to edit. Sends nothing. */
+export const getReply = friendly(async (ctx) => {
+  const cfg = await getConfig();
+  const { doc, reportKey } = await replyTarget(ctx);
+  evidenceOf(doc, reportKey);
+  const i = await jira('GET', route`/rest/api/3/issue/${reportKey}?fields=summary,description,reporter`);
+  const draft = draftReply(doc, { reportText: `${i.fields.summary || ''}\n${adfToText(i.fields.description)}`, manufacturer: organisationOf(cfg).manufacturer });
+  return { ...draft, reportKey, to: i.fields.reporter ? i.fields.reporter.displayName : null };
+});
+
+/** Post the reply the person confirmed as a public comment on the customer's request. */
+export const sendReply = friendly(async (ctx) => {
+  const text = replyText(ctx.payload.text);
+  const { caseRef, reportKey, onCase } = await replyTarget(ctx);
+  const res = await change({ issueKey: caseRef.key, issueId: caseRef.id }, async (doc) => {
+    evidenceOf(doc, reportKey);
+    await addComment(reportKey, adf.doc(text.split(/\n{2,}/).map((p) => adf.p(p.split('\n').flatMap((line, n) => (n ? [{ type: 'hardBreak' }, line] : [line]))))), { internal: false });
+    recordReply(doc, reportKey, { by: by(ctx.accountId) });
+  }, () => adf.doc(adf.p(`Customer answered on ${reportKey} by `, who(ctx.accountId), '.')));
+  return res.error || onCase ? res : getCase(ctx);
 });
 
 /** Hide a suggested link (on the report or on the case). */

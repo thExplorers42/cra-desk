@@ -43,5 +43,8 @@ export function openSteps(view) {
     out.push({ step: `Draft the ${s.label.toLowerCase()} text for ${n.productName}, due ${s.dueText}`, who: AGENT, tool: 'draft-srp-fields', inputs: { product: n.productName, stage: s.key } });
     out.push({ step: `Submit the ${s.label.toLowerCase()} for ${n.productName} on the ENISA platform and record it`, who: PERSON });
   }
+  if ((view.rows || []).some((r) => r.decision)) {
+    for (const e of (view.evidence || []).filter((x) => !(x.replies || []).length)) out.push({ step: `Answer the customer on ${e.issueKey}`, who: PERSON });
+  }
   return out;
 }

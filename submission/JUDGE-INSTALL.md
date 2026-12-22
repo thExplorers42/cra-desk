@@ -50,8 +50,9 @@ The case also shows JSM's own SLAs, which every new service project gets ("Time 
 7. **Start the clocks.** Click **Record awareness**. Branch Router is preselected because the report names it. Read the deadlines, then click **Record awareness and start the clocks**. The case now counts down ("Early warning: 23 h 59 min left") and shows a timeline of every deadline.
 8. **Prepare and record.** Open the **Notifications** tab, then **Early warning › Prepare**. The SRP fields come in the SRP's own order, drafted from the case, each with its source. Close the dialog, then use **Record submission** with any reference, for example `DEMO-EW-0001`.
 9. **Release the fix.** Open **CRA2 › Releases › Branch Router 3.1 › Release**. Back on the case, the final report is now due 14 days after the release. The History tab shows every step, with who did it and when.
+10. **Answer the customer.** Open the customer report from step 4 and click **Answer the customer**. The draft names the affected firmware and the update that fixes it. Edit it if you like, then **Send to customer** posts it as a public reply.
 
-Every consequential step asks for confirmation and can be undone: **Undo** a decision, **Withdraw** a notification, **Undo** a submission, **Revert** a field.
+Every consequential step asks for confirmation and can be undone: **Undo** a decision, **Withdraw** a notification, **Undo** a submission, **Revert** a field. The exception is a sent reply to a customer.
 
 ## 5. The Rovo agent: "Early Warning analyst"
 Open Rovo chat, choose **Early Warning analyst** (or open it from the case), and try:

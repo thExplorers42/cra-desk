@@ -176,7 +176,7 @@ Setup creates everything it needs:
 - a Jira software project for fix tasks and releases;
 - an Assets schema for products, firmware versions and SBOM components.
 
-The legal and matching logic lives in a pure engine with no Forge imports, tested with 107 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in about a minute, checking every step.
+The legal and matching logic lives in a pure engine with no Forge imports, tested with 111 tests against real CVE records, NVD answers and OpenWrt SBOMs. The tests include a render test that clicks every button of the panel. A scripted end-to-end check (`scripts/golden-journey.sh`) runs the whole journey on a live site in about a minute, checking every step.
 
 Outbound calls are GET requests to four public sources: CISA, ENISA EUVD, NVD and cve.org. No customer data leaves Atlassian.
 
@@ -294,10 +294,9 @@ The valuable automation here is not writing the report; it is doing the investig
 ## What's next
 
 - Yocto and Buildroot SBOM conventions beyond OpenWrt (kernel config upload to confirm code presence automatically).
-- Customer replies ("are we affected by CVE X?") drafted from the same verdicts, with the Article 14(8) user information.
 - A per-product security advisory page in Confluence, generated from the case.
 - A signed web trigger for unattended build pipelines, next to the MCP tools that act for a signed-in person.
-- A Marketplace listing.
+- Approval of the Marketplace listing, which is submitted and pending.
 
 ## Built with
 

@@ -91,7 +91,7 @@ sequenceDiagram
 
 ## How it was verified
 
-- `npm test`: 107 tests. They cover the engine on real records, the access rules, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel (70 on a case whose clocks run, 70 while the final report waits for the fix, 33 on a new case) and the admin page (6), from fixtures captured from the real backend.
+- `npm test`: 111 tests. They cover the engine on real records, the access rules, the drafts, ADF validity, the fix plan, and a UI render smoke test that clicks every button of the panel and the admin page, from fixtures captured from the real backend.
 - `scripts/golden-journey.sh`: the whole journey on the demo site, every step checked. It passed in 46 s on a fresh install, and in 63 s on the final code (development 5.27.0; production 2.5.0 differs from it only in a code comment), both on 21 Dec 2026.
 - Real clients: a Rovo chat with the Early Warning analyst (an explanation with sources, then three field drafts saved after Rovo's own confirmation card) and an MCP client signed in with OAuth 2.1 calling every tool, including the gate with a full SBOM. The `forge logs` lines are in submission/proof/.
 - `scripts/demo-reset.sh`: clear the app's storage, delete, setup and demo load, about 2 minutes, keeping the installation (and so the admin's MCP tools setting). `--reinstall` uninstalls and reinstalls instead, about 5 minutes. On a fresh install the check went from reading the lists to five open cases in 8 s.

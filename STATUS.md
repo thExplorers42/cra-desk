@@ -1,6 +1,6 @@
 # STATUS: cra-desk
 
-**DONE** (22 Dec 2026, 00:55 UTC, production 2.21.0): Early Warning. 107 tests pass. UI polish passed on production in light mode; dark mode was not checked. Demo site reset to its starting state; the test-harness key is removed (harness answers 404). Rovo and MCP were re-run on production (`submission/proof/`).
+**DONE** (22 Dec 2026, 01:52 UTC, production 2.24.0): Early Warning. 111 tests pass. New: "Answer the customer" (a public reply that a person sends) and a mention of the primary representative on new cases, both checked on production. The Marketplace copy (2.3.0, in review) does not have these two yet. UI polish passed on production in light mode; dark mode was not checked. Demo site reset to its starting state; the test-harness key is removed (harness answers 404). Rovo and MCP were re-run on production (`submission/proof/`).
 
 **Still open, owner only:** the Marketplace listing is submitted and pending approval ([ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)); the payout details and the Privacy & Security answers are in BLOCKERS.md. The film is the owner's to record from `submission/SHOOT-SCRIPT.md`. Older entries below keep the old name.
 

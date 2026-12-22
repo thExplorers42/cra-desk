@@ -3,7 +3,7 @@
 // issue id; a small summary rides on the work item as the "cra-desk" issue property
 // (the case panel's display condition), and the app fields "CRA status" and
 // "CRA next deadline" mirror it for queues and JQL. Key steps are also internal comments.
-import { jira, route, setIssueProperty, setAppFieldValue } from './jira.js';
+import { jira, route, adf, addComment, setIssueProperty, setAppFieldValue } from './jira.js';
 import { getCaseKey, setCaseKey, getReporting, setReporting, getCaseDoc, setCaseDoc } from './store.js';
 import { caseDescription } from '../engine/casetext.js';
 import { addTrail, computeState, statusText, caseNextDeadline, STATE_TEXT } from '../engine/casework.js';
@@ -93,6 +93,21 @@ export async function createCaseIssue(cfg, doc) {
   const properties = [{ key: MARKER, value: { kind: 'case', cveId: doc.cveId } }];
   const created = await jira('POST', route`/rest/api/3/issue`, { fields, properties });
   return { id: String(created.id), key: created.key };
+}
+
+/**
+ * Tell the primary representative that a case has opened (an internal comment that mentions them, so Jira
+ * notifies them). Returns whether someone was told.
+ */
+export async function announceCase(cfg, issue, doc) {
+  const rep = cfg.organisation && cfg.organisation.primaryRep;
+  if (!rep) return false;
+  const inRange = doc.analysis.rows.filter((r) => r.shipped && r.verdict.status !== 'not_affected').map((r) => `${r.product} ${r.version}`);
+  await addComment(issue.key, adf.doc(adf.p(
+    adf.mention(rep), ' ', adf.strong('New exposure case: '),
+    `${doc.cveId} is being exploited and is in range for ${inRange.join(', ')}. No legal clock has started. Open the CRA case panel to decide each version.`,
+  )));
+  return true;
 }
 
 /** The case document of a work item ({id, key} or a key), or null. */

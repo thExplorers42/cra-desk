@@ -64,6 +64,8 @@ resolver.define('revertField', change(panel.revertField));
 resolver.define('recordFixAvailable', change(panel.recordFixAvailable));
 resolver.define('undoFix', change(panel.undoFix));
 resolver.define('linkEvidence', change(panel.linkEvidence));
+resolver.define('getReply', allowed('screen-write', onIssue(panel.getReply)));
+resolver.define('sendReply', change(panel.sendReply));
 resolver.define('dismissSuggestion', change(panel.dismissSuggestion));
 resolver.define('closeCase', change(panel.closeCase));
 resolver.define('reopenCase', change(panel.reopenCase));

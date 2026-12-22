@@ -80,7 +80,7 @@ Since 11 September 2026, EU law has given a router maker 24 hours to warn ENISA 
 
 ### What it does
 
-Every night, Early Warning checks newly exploited vulnerabilities against the SBOM of every firmware version in Assets. A match opens a Jira Service Management case with the answer ready: a verdict per version, with its source, and whether the vulnerable code ships at all. Customer reports of rooted devices are suggested as evidence. No legal clock runs until a person records awareness. Then Early Warning tracks the 24-hour, 72-hour and final-report deadlines and prepares ENISA's form fields, with a Rovo agent drafting the text. Build agents ask over MCP: may this firmware ship?
+Every night, Early Warning checks newly exploited vulnerabilities against the SBOM of every firmware version in Assets. A match opens a Jira Service Management case with the answer ready: a verdict per version, with its source, and whether the vulnerable code ships at all. Customer reports of rooted devices are suggested as evidence. No legal clock runs until a person records awareness. Then Early Warning tracks the 24-hour, 72-hour and final-report deadlines and prepares ENISA's form fields, with a Rovo agent drafting the text. Build agents ask over MCP: may this firmware ship? And the customer who asked gets an answer, drafted from the recorded decisions and sent by a person.
 
 **Measured on our demo site, 21 Dec 2026:** five cases in under 7 s; in four, the vulnerable code isn't shipped or isn't reachable.
 
@@ -94,11 +94,13 @@ Every night, Early Warning checks newly exploited vulnerabilities against the SB
 
 ![A terminal transcript, typeset unchanged, of a real MCP client calling release-gate on the production installation on 21 Dec 2026 at 13:58 UTC. Branch Router 3.1's 17 KB OpenWrt SBOM gets "PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs." Branch Router 3.0 gets "fail", with CVE-2026-46300 fixed in 6.12.91, CVE-2026-52910 fixed in 6.12.94 and CVE-2026-53362 fixed in 6.12.95.](devpost/gallery-5-mcp-release-gate.png)
 
+![The Answer the customer dialog. The drafted reply says that Branch Router firmware 2.8 and 3.0 are affected by CVE-2026-52910 and that updating to firmware 3.1 fixes it. A line below names the recorded decisions it is based on. The button says Send to customer.](devpost/gallery-7-customer-reply.png)
+
 ![User flow in two stages. Investigate, with no legal clock running: every night Early Warning checks new exploited CVEs against the firmware SBOMs and opens a case; a customer report is suggested as evidence; a person confirms the decisions and records awareness, which starts the Article 14 clocks. Report and fix, under the clock: Early Warning prepares the SRP fields and the Rovo agent drafts the text; a person submits on ENISA's platform; a build agent asks over MCP whether the fixed firmware may ship; releasing the fix in Jira starts the final-report clock.](devpost/diagram-user-flow.png)
 
 ### How we built it
 
-A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with ten actions and two skills, and `rovo:mcp`. Its engine is JavaScript with 107 tests.
+A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with ten actions and two skills, and `rovo:mcp`. Its engine is JavaScript with 111 tests.
 
 ![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the Early Warning analyst agent) and the app's MCP server (6 read-only tools). The Early Warning Forge app contains 10 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
 
@@ -126,7 +128,7 @@ Its data lives in Jira, JSM, Assets and Forge KVS. Its only outbound calls are G
 
 ### What's next
 
-Next come Yocto and Buildroot SBOMs with kernel-config upload, customer replies drafted from the same verdicts, and a Marketplace listing.
+Next come Yocto and Buildroot SBOMs with kernel-config upload, and approval of the Marketplace listing, which is submitted and pending.
 
 ### Try it
 
@@ -263,7 +265,7 @@ gh repo view thexplorers42/cra-desk --json owner -q .owner.login   # must print 
 
 ## 8. Images (`submission/devpost/`)
 
-All are real screens of Early Warning on the demo site, or real transcripts and diagrams. There is no fake UI; the two thumbnails are drawn. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
+All are real screens of Early Warning on the demo site, or real transcripts and diagrams. There is no fake UI; the two thumbnails are drawn. Each was checked for account names, emails and site hosts. The only names visible are fictional: the demo customer and the demo maker's products.
 
 | File | Size | Use | What it is |
 |---|---|---|---|
@@ -274,6 +276,8 @@ All are real screens of Early Warning on the demo site, or real transcripts and 
 | [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1132, 0.20 MB | Gallery and story | "The clocks start when a person says so": the countdown and the deadline timeline |
 | [`gallery-4-rovo-agent.png`](devpost/gallery-4-rovo-agent.png) | 1400×1013, 0.24 MB | Gallery and story | "A Rovo agent that drafts, then waits": two real Rovo chat panels |
 | [`gallery-5-mcp-release-gate.png`](devpost/gallery-5-mcp-release-gate.png) | 1400×1283, 0.25 MB | Gallery and story | "A release gate for build agents, over MCP": the real transcript (`proof/mcp-release-gate-transcript-2026-12-21.txt`), typeset unchanged |
+| [`gallery-6-overview.png`](devpost/gallery-6-overview.png) | 1400 wide | Gallery | "Every deadline in one place": the CRA overview |
+| [`gallery-7-customer-reply.png`](devpost/gallery-7-customer-reply.png) | 1400 wide | Gallery and story | "The customer gets an answer": the drafted reply before it is sent |
 | [`diagram-user-flow.png`](devpost/diagram-user-flow.png) | 1400×532, 0.19 MB | Gallery and story | The README's user-flow Mermaid diagram (`diagrams/user-flow.mmd`) |
 | [`diagram-architecture.png`](devpost/diagram-architecture.png) | 1400×921, 0.29 MB | Gallery and story | The README's architecture Mermaid diagram (`diagrams/architecture.mmd`) |
 
@@ -283,8 +287,10 @@ All are real screens of Early Warning on the demo site, or real transcripts and 
 3. gallery-3: "The clocks start when a person says so."
 4. gallery-4: "A Rovo agent that drafts, then waits."
 5. gallery-5: "A build agent asks: may 3.1 ship?"
-6. diagram-user-flow: "Investigate first. Then the clock."
-7. diagram-architecture: "One Forge app across JSM, Assets, Jira and Rovo."
+6. gallery-6: "Every deadline in one place."
+7. gallery-7: "The customer gets an answer."
+8. diagram-user-flow: "Investigate first. Then the clock."
+9. diagram-architecture: "One Forge app across JSM, Assets, Jira and Rovo."
 
 Gallery 4 puts two real Rovo panels side by side, each cropped from a full frame (`gallery/03-rovo-answer.png`, `gallery/04-rovo-confirm.png`). Gallery 5 typesets the real terminal text in a larger font, because the original screenshot (`gallery/07-mcp-release-gate.png`) is unreadable at 1400 px. Its footer says so.
 
@@ -296,7 +302,7 @@ Gallery 4 puts two real Rovo panels side by side, each cropped from a full frame
 - [x] Pitch options and a pick, category, bonus choices and both bonus write-ups (including the MCP switch line).
 - [x] Devpost story at the skill's lengths, with "How it meets the Forge requirement", the testing note (Rovo-enabled site, Forge demo site), the MCP switch, links and an AI-assistance disclosure.
 - [x] Built-with tags.
-- [x] Nine images in `submission/devpost/`: real screens, viewed at 320 px, OCR-checked.
+- [x] Eleven images in `submission/devpost/`: real screens, viewed at 320 px, OCR-checked (gallery-7 was checked by eye only).
 - [x] Repo made push-ready: LICENSE, video ignore rules, README setup notes, AI disclosure, no local paths in the current files, main scanned. 90 of 90 tests pass.
 - [x] A draft YouTube title, description and credits.
 
@@ -338,7 +344,7 @@ Every number in this pack, and where it comes from. Paths are relative to the re
 | Rovo: linked the report, recorded three decisions, planned the fix, each after a confirmed card | Agents write-up | `submission/proof/rovo-chat-production-2026-12-22.md` |
 | JSM customer and no-account calls refused | Accomplishments | `submission/proof/access-check-2026-12-21.txt` lines 18–20 |
 | 10 actions, 2 skills, 6 MCP tools, 2 custom fields, 2 scheduled triggers, 2 triggers, the module list | story, write-ups | `app/manifest.yml` |
-| 107 tests | story, section 7 | `cd app && npm test`, run on 22 Dec 2026: 107 pass, 0 fail; `README.md` |
+| 111 tests | story, section 7 | `cd app && npm test`, run on 22 Dec 2026: 111 pass, 0 fail; `README.md` |
 | Journey 10 of 10 PASS in 63 s (final code) and 46 s (fresh install) | Accomplishments | `submission/proof/golden-journey-2026-12-21-v5.27.txt` line 14; `golden-journey-2026-12-21.txt` line 13 |
 | 3 products, 7 firmware versions | images, JUDGE-INSTALL | `demo-load-steps-2026-12-21.txt` lines 6–13 |
 | First commit 20 Dec 2026 (23:05 UTC) | AI assistance | `git log --reverse` |

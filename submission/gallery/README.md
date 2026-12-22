@@ -15,6 +15,7 @@ The product images are real frames of the production installation on the demo si
 | `08-deadline-clock.png` | The countdown to the early warning, and the timeline of all three Article 14 stages. | Same. |
 | `09-report-fields.png` | The early warning, field by field, with the source of each text. Used in the Marketplace listing, not on Devpost. | Same. |
 | `07-mcp-release-gate.png` | Over MCP, a build engineer's agent asks before a release. Branch Router 3.1's full SBOM passes; 3.0 fails on three exploited kernel CVEs, each with its fixed version. | Real MCP client run on the production installation, 13:58 UTC. |
+| `10-customer-reply.png` | The reply to the customer, drafted from the recorded decisions and the fix. A person edits and sends it. | After Branch Router 3.1 was released, 22 Dec. |
 
 Notes:
 - Image 7 shows the production installation, so the tool is `release-gate`, as a judge sees it (on a development installation Forge MCP adds the suffix `_development`; the same calls there at 08:39 UTC gave identical answers). The text in the image is the unchanged transcript in `submission/proof/mcp-release-gate-transcript-2026-12-21.txt`, and `forge logs` for both calls is at its end.

@@ -57,8 +57,9 @@ Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/D
 | Step in the product security lead's day | What Early Warning does | Who decides |
 |---|---|---|
 | A vulnerability is added to an exploited list | The nightly check reads the EUVD exploited list (CISA KEV and EU KEV) and matches every new entry against each firmware version's SBOM in Assets. | – |
-| "Are we affected?" | Opens one case per vulnerability that touches shipped firmware. Each version gets a verdict with its rule ("6.12.71 is below the 6.12.94 fix on the 6.12 branch"), its source (the CNA's CVE record or NVD) and a flag when the two disagree. For Linux kernel CVEs it checks whether the vulnerable code ships at all (kernel files to subsystems to module packages), and it counts the components it could not check. | A person confirms each suggested decision (VEX status and justification). |
+| "Are we affected?" | Opens one case per vulnerability that touches shipped firmware and mentions the primary representative (not for the example products). Each version gets a verdict with its rule ("6.12.71 is below the 6.12.94 fix on the 6.12 branch"), its source (the CNA's CVE record or NVD) and a flag when the two disagree. For Linux kernel CVEs it checks whether the vulnerable code ships at all (kernel files to subsystems to module packages), and it counts the components it could not check. | A person confirms each suggested decision (VEX status and justification). |
 | A customer reports compromised devices | New requests in the service project are matched to open cases (CVE named, product named, signs of exploitation) and suggested as evidence. | A person links or dismisses. |
+| "Is our firmware affected?", asks that customer | "Answer the customer" drafts a reply from the recorded decisions and the fix, and shows what it is based on. It goes out as a public reply on the request. | A person edits and sends it. |
 | The legal clock | After a person records awareness, it computes the Art 14 deadlines in calendar hours and the case's time zone. Actively exploited vulnerabilities get an early warning in 24 h, a notification in 72 h and a final report 14 days after the fix is available. Severe incidents get 24 h, 72 h, then one month after the notification. It sends reminders 6 h and 1 h before each deadline, and when it is overdue. "CRA status" and "CRA next deadline" fields feed queues and JQL. | Only a person records awareness. Being on a list does not start a clock. |
 | Filing on the SRP | Drafts every SRP field of each stage in the order of the SRP glossary, from the case's facts. The Rovo agent drafts the narrative fields (general information, severity, impact, user actions). Every field shows its source; agent drafts are labelled and can be edited or reverted. | A person submits on the SRP and records the reference. |
 | Shipping the fix | "Plan the fix" creates a version and a task in the firmware project. Releasing that version in Jira records the fix as available and starts the final-report clock. The release gate checks a build's SBOM against every exploited CVE. It compares versions only, so it errs on the safe side: it can flag a CVE that a case suggests is not affected because of how the kernel is built (CVE-2026-46300 on Branch Router 3.0). | Engineering releases; anyone can run the gate. |
@@ -151,7 +152,7 @@ The diagram sources and PNG copies are in [submission/diagrams/](submission/diag
 |---|---|---|
 | `jira:adminPage` "Early Warning" (one page, declared twice) | Settings (⚙) › Marketplace apps › **Early Warning** in the sidebar's Apps list; the same page is the app's Get started and Configure page | Set up, demo product line, firmware versions and SBOM upload, organisation and SRP representatives, release gate, data sources |
 | `jiraServiceManagement:queuePage` "CRA overview" | Service project › Queues › Apps | What is due next, exposure cases, firmware × open cases |
-| `jira:issuePanel` "CRA case" | On exposure cases and customer reports | Exposure, Fix, Notifications, Evidence and History tabs; evidence suggestions on reports |
+| `jira:issuePanel` "CRA case" | On exposure cases and customer reports | Exposure, Fix, Notifications, Evidence and History tabs; evidence suggestions and "Answer the customer" on reports |
 | `jira:customField` × 2 | Case view, queues, JQL | "CRA status", "CRA next deadline" |
 | `scheduledTrigger` × 2 | – | Nightly check; hourly reminders |
 | `trigger` × 2 | – | Work item created (evidence suggestions); version released (fix available) |
@@ -190,7 +191,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 107 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 111 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.

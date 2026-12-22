@@ -73,5 +73,5 @@ test('every resolver that changes a case is guarded', async () => {
   const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
   const lines = src.split('\n').filter((l) => /^resolver\.define\(.*panel\./.test(l));
   const open = lines.filter((l) => !/change\(panel\./.test(l)).map((l) => l.match(/define\('(\w+)'/)[1]);
-  assert.deepEqual(open.sort(), ['getCase', 'getDraft']);
+  assert.deepEqual(open.sort(), ['getCase', 'getDraft', 'getReply']);
 });

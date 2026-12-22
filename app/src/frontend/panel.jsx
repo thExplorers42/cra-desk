@@ -561,6 +561,10 @@ function EvidenceTab({ data, act, open }) {
           {e.excerpt ? <Text size="small">{`"${wholeSentences(e.excerpt)}"`}</Text> : null}
           <Muted>{`Reported ${fmt(e.reportedAt, c.timeZone)}${e.reporter ? ` by ${e.reporter.displayName}` : ''}`}</Muted>
           <Inline space="space.050" alignBlock="center"><Muted>Linked by</Muted><Who id={e.linkedBy} /></Inline>
+          <Inline space="space.100" alignBlock="center">
+            <Button spacing="compact" onClick={() => open('reply', e.issueKey)}>{(e.replies || []).length ? 'Send an update' : 'Answer the customer'}</Button>
+            {(e.replies || []).length ? <Muted>{`Answered ${fmt(e.replies[e.replies.length - 1].at, c.timeZone)}`}</Muted> : null}
+          </Inline>
         </Section>
       )) : <EmptyState header="No evidence yet" description="Customer reports that match this case are suggested here." />}
       <Stack space="space.050">
@@ -572,6 +576,39 @@ function EvidenceTab({ data, act, open }) {
       </Stack>
       <ErrorBox error={error} />
     </Stack>
+  );
+}
+
+/** The answer to the customer: drafted from the case, edited and sent by a person. */
+function ReplyModal({ reportKey, act, onClose }) {
+  const [draft, setDraft] = useState(null);
+  const [text, setText] = useState('');
+  const [error, setError] = useState(null);
+  useEffect(() => {
+    call('getReply', { reportKey }).then((d) => {
+      setDraft(d);
+      setText(d.text || '');
+    }).catch((e) => setError(e.message));
+  }, [reportKey]);
+  if (!draft) {
+    return (
+      <Modal onClose={onClose} width="medium">
+        <ModalHeader><ModalTitle>Answer the customer</ModalTitle></ModalHeader>
+        <ModalBody>{error ? <ErrorBox error={error} /> : <Loading label="Drafting the reply from the case" />}</ModalBody>
+        <ModalFooter><Button appearance="subtle" onClick={onClose}>Close</Button></ModalFooter>
+      </Modal>
+    );
+  }
+  return (
+    <Confirm title="Answer the customer" confirmLabel="Send to customer" onClose={onClose} onConfirm={() => act('sendReply', { reportKey, text })}>
+      <Text>{`Goes to ${draft.to || 'the reporter'} as a public reply on ${draft.reportKey || reportKey}. Check it first: a sent reply cannot be taken back.`}</Text>
+      {(draft.toCheck || []).length ? <SectionMessage appearance="warning" title="Before you send"><Stack space="space.050">{draft.toCheck.map((x) => <Text key={x}>{x}</Text>)}</Stack></SectionMessage> : null}
+      <Stack space="space.050">
+        <Label labelFor="reply">Reply<RequiredAsterisk /></Label>
+        <TextArea id="reply" value={text} onChange={(e) => setText(e.target.value)} minimumRows={12} />
+        <Muted>{`From this case: ${(draft.basis || []).join(' · ')}`}</Muted>
+      </Stack>
+    </Confirm>
   );
 }
 
@@ -769,6 +806,7 @@ function CasePanel({ data, setData }) {
         ) : null}
         {modal && modal.kind === 'fields' ? <StageFields data={data} n={modal.arg.n} stage={modal.arg.stage} act={act} onClose={close} onRecord={() => open('submission', modal.arg)} /> : null}
         {modal && modal.kind === 'withdraw' ? <WithdrawModal n={modal.arg} onClose={close} act={act} /> : null}
+        {modal && modal.kind === 'reply' ? <ReplyModal reportKey={modal.arg} onClose={close} act={act} /> : null}
         {modal && modal.kind === 'close' ? <CloseModal onClose={close} act={act} /> : null}
         {modal && modal.kind === 'reopen' ? (
           <Confirm title="Reopen this case?" confirmLabel="Reopen" onClose={close} onConfirm={() => act('reopenCase', {})}>
@@ -812,6 +850,7 @@ function ReportPanel({ data, setData }) {
   const r = data.report;
   const s = r.suggestion;
   const [caseChoice, setCaseChoice] = useState(null);
+  const [replying, setReplying] = useState(false);
   const [error, setError] = useState(null);
   const act = async (name, payload) => {
     setError(null);
@@ -826,6 +865,13 @@ function ReportPanel({ data, setData }) {
     return (
       <Stack space="space.100">
         <Text>Linked as evidence to the exposure case <Link href={`/browse/${r.linkedCase}`}>{r.linkedCase}</Link>.</Text>
+        <Inline space="space.100" alignBlock="center">
+          <Button appearance={(r.replies || []).length ? 'default' : 'primary'} onClick={() => setReplying(true)}>{(r.replies || []).length ? 'Send an update' : 'Answer the customer'}</Button>
+          {(r.replies || []).length ? <Muted>{`Answered ${fmt(r.replies[r.replies.length - 1].at, data.timeZone)}`}</Muted> : null}
+        </Inline>
+        <ModalTransition>
+          {replying ? <ReplyModal reportKey={data.issue.key} onClose={() => setReplying(false)} act={async (name, payload) => setData(await call(name, payload))} /> : null}
+        </ModalTransition>
       </Stack>
     );
   }

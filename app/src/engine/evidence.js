@@ -34,6 +34,17 @@ function versionsNear(text, name, versions) {
   return [...found];
 }
 
+/**
+ * The firmware a report names, among the given rows ({product, version}).
+ * @returns {{rows:Array, versions:boolean}} rows of the named versions, else of the named products; versions = whether it named any
+ */
+export function namedFirmware(text, rows) {
+  const body = String(text || '');
+  const ofProducts = rows.filter((r) => productPattern(r.product).test(body));
+  const exact = ofProducts.filter((r) => versionsNear(body, r.product, [r.version]).length);
+  return { rows: exact.length ? exact : ofProducts, versions: exact.length > 0 };
+}
+
 export function exploitationWords(text) {
   const lower = ` ${String(text).toLowerCase()} `;
   return EXPLOITATION_WORDS.filter((w) => new RegExp(`(^|[^a-z])${escapeRe(w)}([^a-z]|$)`).test(lower));

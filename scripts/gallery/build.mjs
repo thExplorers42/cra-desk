@@ -73,6 +73,7 @@ const SHOTS = {
   'gallery-5-mcp-release-gate': () => [1400, page('A release gate for build agents, over MCP', 'A real MCP client sends Branch Router 3.1’s 17 KB SBOM: PASS. Branch Router 3.0: FAIL on three exploited kernel CVEs, each with the version that fixes it.', term(23), 'Real run on the production installation, 21 Dec 2026, 13:58 UTC. Transcript typeset unchanged.')],
   '../gallery/07-mcp-release-gate': () => [1400, `<body style="margin:0;${FONT}">${term(20)}</body>`],
   'gallery-6-overview': () => [1400, page('Every deadline in one place', 'What is due next, what is waiting, and every open case.', card('06-overview.png'))],
+  'gallery-7-customer-reply': () => [1400, page('The customer gets an answer', 'Drafted from the decisions and the fix recorded on the case. A person checks it, edits it and sends it.', card('10-customer-reply.png'))],
   'devpost-thumbnail-1500x1000': () => [1500, thumb()],
   '../shoot-props/card-title': () => [1920, film(`${lockup}<div style="margin-top:36px;font-size:52px;line-height:68px;color:${SUBTLE}">Hacked routers. <span style="color:${RED}">24 hours</span> to warn the EU.</div>`)],
   '../shoot-props/card-end': () => [1920, film(`${lockup}<div style="margin-top:36px;font-size:52px;line-height:68px;color:${SUBTLE}">for Jira Service Management</div><div style="margin-top:80px;padding-top:36px;border-top:2px solid ${LINE};font-size:38px;color:${BLUE}">github.com/thexplorers42/cra-desk</div>`)],

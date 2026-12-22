@@ -15,6 +15,8 @@ Since 11 September 2026, EU law gives router makers 24 hours to send a warning o
   ![Countdowns for the early warning and the 72-hour notification, with the final report waiting for a fix](devpost/gallery-3-clocks.png)
 - An AI helper in Rovo, Atlassian's assistant, explains the case, links the customer's report, records your decisions, plans the fix and drafts the text. It asks before every change.
   ![The Rovo agent explaining a case, and a review card shown before it saves a draft](devpost/gallery-4-rovo-agent.png)
+- When you know the answer, it drafts the reply to the customer who asked. A person checks it and sends it.
+  ![A drafted reply that names the affected firmware and the update that fixes it](devpost/gallery-7-customer-reply.png)
 - Other AI tools can ask "is this firmware safe to ship?" and get pass, review or fail.
   ![A terminal where one firmware version passes and another fails with three known holes](devpost/gallery-5-mcp-release-gate.png)
 

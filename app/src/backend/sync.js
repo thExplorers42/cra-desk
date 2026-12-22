@@ -4,7 +4,7 @@ import { getEuvdExploited, getCisaKev, getNvdCve, getCveRecord, getNvdKevPage } 
 import { getConfig, loadFirmware, loadIndex, saveIndex, getSyncState, saveSyncState, getCachedCve5, cacheCve5 } from './store.js';
 import { analyseCve, distinctProducts, oldestListedFirst } from '../engine/triage.js';
 import { compactCve, buildIndex, toCpeMatches } from '../engine/kevindex.js';
-import { newCaseDoc, createCaseIssue, saveCase, loadCase, rememberCase, caseForCve, analysisForDoc, LISTED_BY } from './cases.js';
+import { newCaseDoc, createCaseIssue, announceCase, saveCase, loadCase, rememberCase, caseForCve, analysisForDoc, LISTED_BY } from './cases.js';
 import { addTrail } from '../engine/casework.js';
 import { addedByMonth } from '../engine/progress.js';
 
@@ -64,6 +64,7 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
   if (!cfg.setupDone) return { skipped: 'Setup has not run yet.' };
   const firmware = await loadFirmware();
   if (!firmware.length) return { skipped: 'No firmware versions yet. Add a firmware version, or load the example products.' };
+  const examples = new Set(firmware.filter((f) => f.demo).map((f) => f.key));
   const since = (cfg.sync && cfg.sync.since) || '2026-09-11';
   const result = {
     at: new Date().toISOString(),
@@ -154,6 +155,9 @@ export async function runCheck({ trigger = 'manual', by = null, report = async (
         const fresh = newCaseDoc({ analysis, signal: s, vuln: { cvss: cve5 && cve5.cvss }, sources });
         const issue = await createCaseIssue(cfg, fresh);
         await rememberCase(s.cveId, issue);
+        // The example products are for trying the app, so their cases notify nobody.
+        const real = fresh.analysis.rows.some((r) => r.shipped && r.verdict.status !== 'not_affected' && !examples.has(r.firmwareKey));
+        if (real && await announceCase(cfg, issue, fresh).catch((e) => console.warn(`new case notice on ${issue.key}: ${e.message}`))) addTrail(fresh, null, 'The primary representative was notified of the new case.');
         await saveCase(cfg, issue, fresh);
         result.created.push(issue.key);
         await report(`Opened ${issue.key}: ${analysis.title}`);

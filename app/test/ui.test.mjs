@@ -131,6 +131,7 @@ function panelInvoke(getCase) {
   return async (name, payload = {}) => {
     if (name === 'getCase') return getCase;
     if (name === 'getDraft') return drafts[payload.stage] || drafts.ew;
+    if (name === 'getReply') return { text: 'Hello,\n\nBranch Router firmware 3.0 is affected.', basis: ['Branch Router 3.0: decided affected'], toCheck: [], to: 'Lena', reportKey: 'CRA-6' };
     return getCase; // every change answers with the fresh case state
   };
 }
@@ -209,6 +210,7 @@ test('case panel: the SRP fields of a stage show sources and agent drafts', asyn
 test('case panel: report, closed and empty work items, and a failing backend', async () => {
   const report = await clickEverything('panel', panelInvoke(fixture('panel-report')));
   assert.ok(report.text.includes('CRA-5'), 'the report panel names the linked case');
+  assert.ok(report.seen.includes('Answer the customer > Send to customer'), `the reply can be sent from the report: ${report.seen.join(' | ')}`);
   const closed = await clickEverything('panel', panelInvoke(fixture('panel-closed')));
   assert.ok(/closed/i.test(closed.text), 'a closed case says it is closed');
   assert.ok(closed.text.includes('4 in range without the vulnerable code · 2 have the fix · 1 not shipped yet'), 'the ebtables case summary line');

@@ -16,16 +16,17 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | 3 | 0:22–0:38 | The tracker | Prop C: the spreadsheet, then a quote | 24 hours, a web form |
 | 4 | 0:38–0:50 | The twist | The same report, in Jira | The answer was already there |
 | 5 | 0:50–1:12 | The product, and how it knew | Marketplace banner, then CRA-5, Exposure map | Any maker can add it to Jira |
-| 6 | 1:12–1:18 | The noise | CRA overview, firmware grid | The other four cases |
-| 7 | 1:18–1:32 | Decide and plan | CRA-5, two dialogs | The list starts no clock |
-| 8 | 1:32–1:47 | Start the clock | Record awareness, then the timeline | I start the clock |
-| 9 | 1:47–2:07 | Rovo drafts | Rovo chat and its review card | It asks before it saves |
-| 10 | 2:07–2:18 | File it | Early warning: Prepare, Record | I file it myself |
-| 11 | 2:18–2:32 | The build agent asks | Claude Code, over MCP | May 3.1 ship? |
-| 12 | 2:32–2:41 | The fix ships | Jira release, final-report date | The last clock starts |
-| 13 | 2:41–2:55 | Close | Overview, architecture, end card | The line to remember |
+| 6 | 1:12–1:15 | The noise | CRA overview, firmware grid | The other four cases |
+| 7 | 1:15–1:29 | Decide and plan | CRA-5, two dialogs | The list starts no clock |
+| 8 | 1:29–1:44 | Start the clock | Record awareness, then the timeline | I start the clock |
+| 9 | 1:44–2:04 | Rovo drafts | Rovo chat and its review card | It asks before it saves |
+| 10 | 2:04–2:15 | File it | Early warning: Prepare, Record | I file it myself |
+| 11 | 2:15–2:29 | The build agent asks | Claude Code, over MCP | May 3.1 ship? |
+| 12 | 2:29–2:36 | The fix ships | Jira release, final-report date | The last clock starts |
+| 13 | 2:36–2:44 | The answer | The customer's report, CRA-6 | The customer hears back |
+| 14 | 2:44–2:55 | Close | Overview, architecture, end card | The line to remember |
 
-Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 5, 8, 9 or 11: they carry the story, the product, the agent and MCP.
+Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 5, 8, 9, 11 or 13: they carry the story, the product, the agent, MCP and the answer the customer asked for in shot 1.
 
 ---
 
@@ -81,19 +82,19 @@ Cut to black for one second of silence.
 ### Shot 5 · The product, and how it knew (0:50–1:12) · Marketplace
 **First, 5 s:** the listing banner full screen, [banner-1120x548.png](marketplace/banner-1120x548.png).
 **Say:** "Early Warning is an app for Jira, for every maker with this duty."
-**Caption, only once Atlassian has given a review ticket:** Submitted to the Atlassian Marketplace
+**Caption:** Submitted to the Atlassian Marketplace
 
 **Then:**
 **Page:** `/browse/CRA-5`, **CRA case** panel, **Exposure** tab.
 **Do:** hold on "4 in range · 2 have the fix · 1 not shipped yet" and the red and green map (6 s). Scroll slowly to the table and rest on Branch Router 3.0.
 **Say:** "Every night it checks newly exploited vulnerabilities against the parts list of every firmware we ship. This one hits four of our six shipped versions. Two already have the fix. And it shows why."
 
-### Shot 6 · The noise, removed (1:12–1:18)
+### Shot 6 · The noise, removed (1:12–1:15)
 **Page:** CRA vulnerability desk › Queues › Apps › **CRA overview**.
-**Do:** start on the four tiles, then scroll to **Exposure by firmware**. Hold on the grid: CRA-5 in red, the others grey, "Likely not affected".
-**Say:** "It clears the noise too. In the other four cases, we're most likely not affected."
+**Do:** scroll to **Exposure by firmware** before you record. Hold still on the grid: CRA-5 in red, the others grey, "Likely not affected".
+**Say:** "The other four? Most likely not affected."
 
-### Shot 7 · Decide, and plan the fix (1:18–1:32)
+### Shot 7 · Decide, and plan the fix (1:15–1:29)
 **Page:** CRA-5.
 **Do:**
 1. On the card "4 versions to decide", click **Review and confirm**, then **Record these decisions**.
@@ -104,7 +105,7 @@ Cut to black for one second of silence.
 
 **Say:** "Being on an exploited list doesn't start the legal clock. So I confirm what's affected, and plan the fix. The list starts the investigation."
 
-### Shot 8 · Start the clock (1:32–1:47)
+### Shot 8 · Start the clock (1:29–1:44)
 **Do:**
 1. On the card, click **Record awareness**. Leave the time at now and **Branch Router** ticked.
 2. Hold 2 s on the deadlines in the dialog. Click **Record awareness and start the clocks**. Leave one second of silence after the click.
@@ -112,7 +113,7 @@ Cut to black for one second of silence.
 
 **Say:** "Hacked devices at a customer? Now I'm certain." *(click, silence)* "I start the clock. Twenty-four hours, seventy-two hours, and a final report once the fix is out."
 
-### Shot 9 · Rovo drafts, then waits (1:47–2:07) · the agent
+### Shot 9 · Rovo drafts, then waits (1:44–2:04) · the agent
 **Do:**
 1. Click **Ask Rovo**, open the agent list and choose **Early Warning analyst**.
 2. Paste: `Draft the general information, severity and impact fields for the Branch Router vulnerability notification on CRA-5.`
@@ -123,7 +124,7 @@ Cut to black for one second of silence.
 **Say:** "The long part is the writing. Rovo drafts it from the case, with its sources. It can't save a word until I confirm. And every draft stays labelled, so I can edit it or put it back."
 **Caption:** Rovo agent
 
-### Shot 10 · File it (2:07–2:18)
+### Shot 10 · File it (2:04–2:15)
 **Do:**
 1. Under Early warning, click **Prepare** and hold 2 s on the filled fields. Close it.
 2. Click **Record submission**, choose submitted on the SRP, and enter the reference `DEMO-EW-0001`. Confirm.
@@ -132,25 +133,33 @@ Cut to black for one second of silence.
 **Say:** "The early warning is already filled in. I file it myself on ENISA's platform, and record the reference."
 **Do not** open or type anything on ENISA's site.
 
-### Shot 11 · The build agent asks (2:18–2:32) · MCP
+### Shot 11 · The build agent asks (2:15–2:29) · MCP
 **Page:** Claude Code in a dark terminal, large font, already connected (see the checklist).
 **Do:** paste: `We want to ship Branch Router 3.1. Ask the Early Warning release gate whether it may ship.`
 Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say PASS, with no exploited vulnerability found. Leave a second of silence on it.
 **Say:** "Meanwhile, the firmware team's own AI agent asks one question. May 3.1 ship?" *(silence on the answer)* "It may."
 **Caption:** MCP tool: release-gate
 
-### Shot 12 · The fix ships (2:32–2:41)
+### Shot 12 · The fix ships (2:29–2:36)
 **Page:** the CRA2 project › **Releases** › **Branch Router 3.1**.
 **Do:** click **Release**, choose "Ignore unresolved work items" if asked, and confirm. Go to CRA-5, **Notifications**, and reload until the final report has a due date (allow up to two minutes; cut the wait).
 **Say:** "They release it in Jira, and the final-report clock starts by itself."
 
-### Shot 13 · Close (2:41–2:55)
+### Shot 13 · The answer (2:36–2:44)
+**Page:** the customer's request, `/browse/CRA-6`, **CRA case** panel. It has to be linked to CRA-5 (shot 4, or the agent in shot 7).
 **Do:**
-1. **CRA overview:** hold 4 s on the tiles and the deadline timeline.
-2. [architecture.png](architecture.png), full screen, 5 s.
+1. Click **Answer the customer**. Hold 3 s on the draft: "Branch Router firmware 2.8 and 3.0 are affected", "update to firmware 3.1, which fixes it".
+2. Click **Send to customer**, then scroll to the public reply in the request's comments and hold 2 s. Crop out your avatar beside the comment box.
+
+**Say:** "And the customer gets an answer, drafted from what we decided. I check it, and send it."
+
+### Shot 14 · Close (2:44–2:55)
+**Do:**
+1. **CRA overview:** hold 3 s on the tiles and the deadline timeline.
+2. [architecture.png](architecture.png), full screen, 4 s.
 3. End card, 4 s: [shoot-props/card-end.png](shoot-props/card-end.png), full screen (**Early Warning** · for Jira Service Management · github.com/thexplorers42/cra-desk).
 
-**Caption over the architecture, once the listing is submitted:** Paid app, submitted to the Atlassian Marketplace
+**Caption over the architecture:** Paid app, submitted to the Atlassian Marketplace
 **Say:** "Every deadline in one place. The list starts the investigation. I start the clock." *(beat)* "And tonight, I go home."
 
 ---
@@ -176,11 +185,11 @@ Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say 
 - [ ] Your name and avatar show at the top right, under Assignee, in **History** and beside "Linked by" in **Evidence**. Stay off those two tabs, and crop or blur the rest. Rovo's greeting uses your name too: start that clip after the agent is chosen.
 - [ ] Two default SLAs on the case say "within 1h" and "within 24h". They are not the legal deadlines. Crop out the right-hand column.
 
-**Retakes:** **Undo** reverses a decision or a recorded submission, and **Withdraw** removes a notification before anything is submitted. A Jira release is harder to take back, so record shot 12 last. For a clean start, run `scripts/shoot-reset.sh` again.
+**Retakes:** **Undo** reverses a decision or a recorded submission, and **Withdraw** removes a notification before anything is submitted. A Jira release is harder to take back, and a sent reply stays sent, so record shots 12 and 13 last. For a clean start, run `scripts/shoot-reset.sh` again.
 
 ## Recording tips
 
-- **Order:** 4 to 11 in one sitting, then 12 and 13, then the props. The product shots depend on each other; the props do not.
+- **Order:** 4 to 11 in one sitting, then 12, 13 and 14, then the props. The product shots depend on each other; the props do not.
 - **Screen:** QuickTime (File › New Screen Recording) or OBS at 1920×1080, 30 fps. One file per shot. Hold still for 2 s before the first click and after the last one.
 - **Phone:** clean the lens, lock focus and exposure, film sideways, no overhead light on the screen.
 - **Voice:** record it separately in a quiet room with soft furnishings, a hand's width from the mic, peaks around −12 dB. Calm and quick, never frightened. Record 10 s of room silence for the edit.
@@ -192,7 +201,7 @@ Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say 
 
 Both are 1920×1080 PNGs in the app's own look ([THEME.md](THEME.md)): white `#FFFFFF`, text `#292A2E`, blue `#1868DB`, red `#C9372C` only for "24 hours", the app's font.
 
-- **End card:** [card-end.png](shoot-props/card-end.png), shot 13.
+- **End card:** [card-end.png](shoot-props/card-end.png), shot 14.
 - **Title card:** [card-title.png](shoot-props/card-title.png), optional. Shot 1 works better without it; use it for a trailer or a still.
 - **Captions and labels** added in the edit: `#292A2E` on white, 8 px corners at 1080p, a `#DDDEE1` border. Straight cuts; no gradients, glows or zoom effects.
 
@@ -205,7 +214,7 @@ Both are 1920×1080 PNGs in the app's own look ([THEME.md](THEME.md)): white `#F
 ```text
 Hackers find your router before you do.
 
-Two routers hacked, and 24 hours to warn the EU. Early Warning is a Forge app for Jira Service Management. Every night it checks newly exploited vulnerabilities against the parts list (SBOM) of each firmware version you ship. When a person records awareness, it runs the Cyber Resilience Act Article 14 deadlines and shows them on one timeline. A Rovo agent drafts the notification text and waits for your confirmation. Build agents ask over MCP whether firmware may ship. Early Warning is not legal advice and does not submit anything to ENISA.
+Two routers hacked, and 24 hours to warn the EU. Early Warning is a Forge app for Jira Service Management. Every night it checks newly exploited vulnerabilities against the parts list (SBOM) of each firmware version you ship. When a person records awareness, it runs the Cyber Resilience Act Article 14 deadlines and shows them on one timeline. A Rovo agent drafts the notification text and waits for your confirmation. Build agents ask over MCP whether firmware may ship. When the fix is out, it drafts the answer to the customer, and a person sends it. Early Warning is not legal advice and does not submit anything to ENISA.
 
 Install: https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira
 
