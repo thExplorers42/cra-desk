@@ -46,19 +46,22 @@ Each highlight also has a 580 × 330 crop: `highlight-N-…-cropped.png`.
 >
 > No customer data leaves Atlassian. Early Warning helps you prepare and track notifications. It does not submit them for you and it is not legal advice.
 
-## Pricing (monthly, per user)
+## Pricing (USD per month, per Jira Service Management agent)
 
-| Users | Price |
+Saved on the listing on 22 Dec 2026. Atlassian adds the bands up, and a year costs ten months.
+
+| Agents | Price per agent |
 |---|---|
-| Up to 10 | $10 flat |
-| 11 to 100 | $1.50 |
+| Up to 3 | Free |
+| 1 to 15 (teams of 4 or more) | $3.00 |
+| 16 to 100 | $1.50 |
 | 101 to 250 | $1.00 |
 | 251 to 1,000 | $0.40 |
 | Above 1,000 | $0.10 |
 
-- A 100-person maker pays about $150 a month; a 50-person one $75. The buyer is the product security lead, who already owns this duty by law.
-- Jira apps bill every Jira user, not just the security team, so the price falls quickly with size.
-- These are our own numbers, not benchmarked against other listings. Check them against the form's price guidance before submitting; they can be changed later.
+- A team of 15 agents pays $45 a month; 100 agents pay $172.50. The buyer is the product security lead, who already owns this duty by law.
+- Only Jira Service Management agents are billed, not every Jira user.
+- These are our own numbers, not benchmarked against other listings. They can be changed later.
 - When a licence ends, the app becomes read-only: cases, deadlines and drafts stay readable, and reminders for clocks that already run keep coming.
 
 ## First release
