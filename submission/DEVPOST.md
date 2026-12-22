@@ -190,7 +190,7 @@ Since 11 September 2026, every maker of connected products sold in the EU has 24
 - **Priced to start small.** Free for up to 3 Jira Service Management agents, then from $3 per agent a month, falling with size.
 - **Listing kit:** texts, images, pricing and the security answers are in [submission/marketplace/](https://github.com/thexplorers42/cra-desk/blob/main/submission/marketplace/LISTING.md).
 
-Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
+Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245). The copy under Marketplace review is the version before the customer reply and new-case mention; both ship in its next version.
 
 ## Also: a Rovo agent that works the case
 

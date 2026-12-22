@@ -48,7 +48,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 ### Write-up: Best Marketplace published app (paste)
 
-> Since 11 September 2026, makers of connected products sold in the EU have 24 hours to send an early warning once they learn a flaw in their product is being exploited. Fines reach EUR 15 million or 2.5% of turnover. The product security lead owns that duty and needs a tool for it. Early Warning is submitted as a paid Jira app: a separate licensed copy with its own app id, so the judges' install link stays free. When a licence ends the app turns read-only, but deadlines stay visible and reminders for running clocks keep coming. No customer data leaves Atlassian, and every change checks the person's own Jira permissions. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201245
+> Since 11 September 2026, makers of connected products sold in the EU have 24 hours to send an early warning once they learn a flaw in their product is being exploited. Fines reach EUR 15 million or 2.5% of turnover. The product security lead owns that duty and needs a tool for it. Early Warning is submitted as a paid Jira app: a separate licensed copy with its own app id, so the judges' install link stays free. When a licence ends the app turns read-only, but deadlines stay visible and reminders for running clocks keep coming. No customer data leaves Atlassian, and every change checks the person's own Jira permissions. Review ticket: https://ecosystem.atlassian.net/browse/ECOHELP-201245. The copy under Marketplace review is the version before the customer reply and new-case mention; both ship in its next version.
 
 ### Write-up: Best Agents (fallback)
 

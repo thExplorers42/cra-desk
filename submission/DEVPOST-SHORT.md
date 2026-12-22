@@ -37,4 +37,4 @@ It is a Forge app (Atlassian's app platform) that works inside Jira Service Mana
 
 ## Category and bonus
 
-Category: Apps for Specialized Industries. Bonus prize: Best Marketplace published app. EU law makes this a paid job for every maker of connected products, so a licensed copy is submitted to the Atlassian Marketplace and pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
+Category: Apps for Specialized Industries. Bonus prize: Best Marketplace published app. EU law makes this a paid job for every maker of connected products, so a licensed copy is submitted to the Atlassian Marketplace and pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245). The copy under Marketplace review is the version before the customer reply and new-case mention; both ship in its next version.
