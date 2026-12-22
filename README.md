@@ -2,7 +2,7 @@
 
 **A vulnerability desk in Jira Service Management for makers of connected products under the EU Cyber Resilience Act (CRA).**
 
-*The list starts the investigation; you start the clock.*
+*Hackers find your router before you do.*
 
 The app was called CRA Desk until 21 Dec 2026. The repository, app ID and project keys keep the old name.
 

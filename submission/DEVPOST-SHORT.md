@@ -1,5 +1,4 @@
 # Early Warning
-
 Hackers find your router before you do.
 
 ## The problem

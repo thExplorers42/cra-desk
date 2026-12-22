@@ -24,12 +24,12 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 | # | Pitch | Words | Why, and the catch |
 |---|---|---|---|
-| 1 | **Hacked routers. 24 hours to warn the EU.** | 8 | Stakes, one hard number and who is watching. It holds back the twist: the check has already run, and the clock starts only when a person says so. It matches both thumbnails. **My pick.** |
+| 1 | **Hacked routers. 24 hours to warn the EU.** | 8 | Stakes, one hard number and who is watching. It holds back the twist: the check has already run, and the clock starts only when a person says so. It matches both thumbnails. |
 | 2 | Your routers were rooted. Is it your firmware? | 8 | A question that puts the reader in the security lead's chair. It echoes the customer's question in the film ("Is our firmware affected?"), which the YouTube thumbnail also asks. |
 | 3 | Is it your firmware? You have 24 hours. | 8 | The same question with the clock, but a little generic. |
 | 4 | 178 exploited bugs since September. Which hit yours? | 8 | Concrete and real (21 Dec 2026), but it comes from a live list, so the number goes stale. |
 | 5 | Exploited tonight. Checked by morning. Reported by you. | 8 | Good rhythm and shows the human gate, but softer than a hard deadline. |
-| 6 | The list starts the investigation. You start the clock. | 9 | The app's own tagline. It is precise, but it explains the twist instead of teasing it, so it works better as the film's last line. |
+| 6 | The list starts the investigation. You start the clock. | 9 | An earlier tagline. It is precise, but it explains the twist instead of teasing it, so it works better as the film's last line. |
 | 7 | Rooted at 17:50. Early warning due in 24 hours. | 9 | From the first script ("ten to six"). The film no longer names a time, so it would not match the video. |
 
 **Final pick:** "Hackers find your router before you do." It keeps the clock for the story.

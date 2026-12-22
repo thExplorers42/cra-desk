@@ -7,7 +7,7 @@ Devpost does not render Mermaid. Where a diagram appears below, insert the match
 **Image gallery:** the seven screenshots in `submission/gallery/`, in their numbered order, with the captions in `submission/gallery/README.md`. They are real frames of the demo site (cropped to the app, with no account names), and a real MCP client run.
 
 - **Project name:** Early Warning
-- **Tagline:** The EU Cyber Resilience Act vulnerability desk in Jira Service Management. The list starts the investigation; you start the clock.
+- **Tagline:** Hackers find your router before you do.
 - **Category:** Apps for Specialized Industries (manufacturing: makers of connected products)
 - **Bonus prize:** Best Marketplace published app (the form takes one). The app also has a Rovo agent and MCP tools.
 - **Video:** *(human: YouTube link)*

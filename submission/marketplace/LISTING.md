@@ -7,7 +7,7 @@ Everything the submission form asks for, ready to paste. Character limits are At
 | Listed app | `13910e07-5839-460f-bd87-829f50f53eb4` (`app-id.txt`), a separate copy with licensing on. The judges' install link belongs to another app id and does not change. |
 | App key | com.thexplorers42.early-warning |
 | App name (60) | Early Warning: CRA Vulnerability Desk for Jira |
-| Tagline (130) | Know which firmware an exploited vulnerability hits, and never miss the EU's 24-hour warning deadline. |
+| Tagline (130) | Hackers find your router before you do. |
 | Summary (250) | For makers of connected products sold in the EU. Matches exploited vulnerabilities to the SBOM of every firmware you ship, then runs the 24-hour, 72-hour and final-report deadlines of the Cyber Resilience Act. A person makes every decision. |
 | Compatible with | Jira Cloud. Needs Jira Service Management with Assets (Standard, Premium or Enterprise). Rovo is optional, for the agent. |
 | Categories | Security & Compliance; IT Support & Helpdesk (pick the closest the form offers) |
