@@ -56,6 +56,6 @@ Outbound addresses, all GET requests for public data, no customer data sent: www
 | 14 | Yes: SCA (npm audit) |
 | 15, 16, 17 | **owner** |
 
-## Known gap
+## Personal data declaration (developer console, Distribution)
 
-The app stores Atlassian account IDs, and the display name of a person whose report is linked as evidence. Atlassian's personal-data reporting API (to erase data of closed accounts) is not wired up yet. It is needed before the first customer.
+**No.** The app stores Atlassian account IDs as references and no names, email addresses or other profile data; names are read from Jira when shown. Atlassian staff on the developer community: "Atlassian does not consider the Account ID alone to be personal data", and a display name is. Linked reports are copied as the customer wrote them, so the privacy policy names that text.

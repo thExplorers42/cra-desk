@@ -40,13 +40,22 @@ function organisationOf(cfg) {
   return { timeZone: 'Europe/Berlin', ...(cfg.organisation || {}) };
 }
 
+/** Names are personal data, so the case keeps account IDs only and the reporter's name is read when it is shown. */
+async function withReporterNames(evidence) {
+  return Promise.all(evidence.map(async (e) => {
+    const i = await jira('GET', route`/rest/api/3/issue/${e.issueKey}?fields=reporter`).catch(() => null);
+    return { ...e, reporter: i && i.fields.reporter ? { displayName: i.fields.reporter.displayName } : null };
+  }));
+}
+
 async function caseResponse(cfg, issue, doc) {
   const organisation = organisationOf(cfg);
   const now = new Date();
+  const view = caseView(doc, { organisation, products: await productTypes(), now, includeDrafts: false });
   return {
     mode: 'case',
     issue,
-    case: caseView(doc, { organisation, products: await productTypes(), now, includeDrafts: false }),
+    case: { ...view, evidence: await withReporterNames(view.evidence) },
     organisation: { timeZone: organisation.timeZone, primaryRep: organisation.primaryRep || null, backupRep: organisation.backupRep || null, manufacturer: organisation.manufacturer || '', mainEstablishment: organisation.mainEstablishment || '' },
     projects: { service: cfg.projects && cfg.projects.service ? cfg.projects.service.key : null, firmware: cfg.projects && cfg.projects.firmware ? cfg.projects.firmware.key : null },
     nowWall: isoToWallClock(now, organisation.timeZone),
@@ -253,7 +262,7 @@ async function reportFacts(key) {
     summary: i.fields.summary,
     excerpt: excerptOf(adfToText(i.fields.description)),
     reportedAt: i.fields.created,
-    reporter: i.fields.reporter ? { accountId: i.fields.reporter.accountId, displayName: i.fields.reporter.displayName, accountType: i.fields.reporter.accountType } : null,
+    reporter: i.fields.reporter ? { accountId: i.fields.reporter.accountId, accountType: i.fields.reporter.accountType } : null,
     projectId: String(i.fields.project.id),
     statusCategory: i.fields.status && i.fields.status.statusCategory ? i.fields.status.statusCategory.key : null,
   };
