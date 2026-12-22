@@ -5,6 +5,7 @@ Everything the submission form asks for, ready to paste. Character limits are At
 | Field | Value |
 |---|---|
 | Listed app | `13910e07-5839-460f-bd87-829f50f53eb4` (`app-id.txt`), a separate copy with licensing on. The judges' install link belongs to another app id and does not change. |
+| App key | com.thexplorers42.early-warning |
 | App name (60) | Early Warning: CRA Vulnerability Desk for Jira |
 | Tagline (130) | Know which firmware an exploited vulnerability hits, and never miss the EU's 24-hour warning deadline. |
 | Summary (250) | For makers of connected products sold in the EU. Matches exploited vulnerabilities to the SBOM of every firmware you ship, then runs the 24-hour, 72-hour and final-report deadlines of the Cyber Resilience Act. A person makes every decision. |
@@ -72,5 +73,5 @@ Each highlight also has a 580 × 330 crop: `highlight-N-…-cropped.png`.
 ## Who does what
 
 - **Ready:** the listed copy is deployed to production, and installs and enforces its licence in development ([screenshot](../proof/images/marketplace-copy-unlicensed.png), 22 Dec 2026: without a licence the app stays readable and refuses changes; Atlassian blocks production installs of a licensed app until the listing is approved); texts, images and answers are in this folder.
-- **Needs the account owner:** admin role in the developer space of the Marketplace vendor, the emailed identity code, any agreement, bank or tax details, and Atlassian's identity check after submission. Exact screens: `BLOCKERS.md`.
+- **Needs the account owner:** the emailed identity code, any agreement, bank or tax details, and Atlassian's identity check after submission. Exact screens: `BLOCKERS.md`.
 - **After submission:** put the review-ticket link here: _pending_.
