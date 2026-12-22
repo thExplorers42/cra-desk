@@ -74,8 +74,8 @@
 
   <rect class="product" x="340" y="396" width="310" height="80" rx="8"/>
   <text x="354" y="420" class="t">Rovo · Early Warning analyst</text>
-  <text x="354" y="440" class="b">agent with the Article 14 triage skill</text>
-  <text x="354" y="458" class="b">drafts with sources; saves only when asked</text>
+  <text x="354" y="440" class="b">agent with two skills: work a case, triage</text>
+  <text x="354" y="458" class="b">a person confirms every write</text>
 
   <rect class="product" x="340" y="488" width="310" height="104" rx="8"/>
   <text x="354" y="512" class="t">MCP server of the app</text>
@@ -110,10 +110,10 @@
   <text x="768" y="452" class="b">CRA case panel · two custom fields</text>
 
   <rect class="inner" x="756" y="472" width="358" height="80" rx="6"/>
-  <text x="768" y="492" class="t">Actions (8, for Rovo; 6 also MCP tools)</text>
-  <text x="768" y="510" class="b">check-exposure · release-gate · list-deadlines</text>
-  <text x="768" y="526" class="b">get-case · find-cases · draft-srp-fields</text>
-  <text x="768" y="542" class="b">save-field-draft · record-decision (Rovo only)</text>
+  <text x="768" y="492" class="t">Actions (10, for Rovo; 6 also MCP tools)</text>
+  <text x="768" y="510" class="b">reads: get-case · find-cases · check-exposure</text>
+  <text x="768" y="526" class="b">release-gate · list-deadlines · draft-srp-fields</text>
+  <text x="768" y="542" class="b">writes: link-evidence, record-decision, plan-fix, save-field-draft</text>
 
   <rect class="inner" x="756" y="564" width="358" height="62" rx="6"/>
   <text x="768" y="584" class="t">Forge KVS</text>

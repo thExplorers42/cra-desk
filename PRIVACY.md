@@ -1,12 +1,12 @@
 # Privacy: Early Warning
 
-Early Warning is a hackathon entry (Atlassian Codegeist 2026), built on Atlassian Forge.
+Early Warning is a Forge app. It runs on Atlassian's servers only.
 
-- **What it stores:** case documents and settings, including the Atlassian account IDs of the people who took each step and the SRP representatives; work items and Assets objects on your site.
+- **What it stores:** case documents and settings, including the Atlassian account IDs of the people who took each step and of the SRP representatives, and the name of a person whose report is linked as evidence; work items and Assets objects on your site.
 - **Where:** only inside Atlassian: the app's Forge storage and your own site (work items, comments and issue properties). There is no outside server run by us.
 - **Data leaving Atlassian:** none of your data. The app only makes GET requests for public vulnerability data (CISA, ENISA EUVD, NVD, cve.org).
-- **Who can see it:** people on your site, with Jira's own permissions. We (the developers) cannot read your data.
+- **Who can see it:** people on your site, with Jira's own permissions: the app checks them before it shows or changes a case. We (the developers) have no access to your stored data.
 - **Deleting it:** uninstalling the app deletes its Forge storage. Work items it created stay on your site until you delete them.
-- **Contact:** open an issue on this repository.
+- **Contact:** see [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md).
 
-No warranty: this is a hackathon project, provided as is.
+Early Warning is provided as is under the [MIT licence](LICENSE). It is not legal advice.

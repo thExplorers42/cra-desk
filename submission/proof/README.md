@@ -1,9 +1,11 @@
 # Proof files
 
-All runs were on the shared demo site on 21 Dec 2026: on the development installation until 11:16 UTC, on the production installation after that (`production-walk-2026-12-21.txt`, `mcp-release-gate-transcript-2026-12-21.txt`). Site host and e-mail addresses are masked.
+Runs of 21 Dec 2026 before 11:16 UTC were on the development installation of the shared demo site. Everything after that, and both runs of 22 Dec, were on production. Site host and e-mail addresses are masked.
 
 | File | What it shows |
 |---|---|
+| `rovo-chat-production-2026-12-22.md` | **Rovo chat on production:** the agent works case CRA-5 step by step. Three review cards confirmed: report linked, three decisions recorded, fix task CRA2-1 created. With the log lines. |
+| `mcp-client-production-2026-12-22.txt`, `mcp-client-answers-production-2026-12-22.json` | **A real MCP client on production:** all six tools, signed in with OAuth 2.1. The release gate passes Branch Router 3.1 from its 17 KB SBOM and fails 3.0. With the log lines and full answers. |
 | `golden-journey-2026-12-21.txt` | `scripts/golden-journey.sh` on a fresh install: all 10 steps PASS in 46 s. The steps run from the customer report to the final-report clock and a not-affected close. |
 | `forge-logs-golden-journey-2026-12-21.txt` | `forge logs` for that run. It shows every action the Rovo agent and MCP clients use (`find-cases`, `draft-srp-fields`, `save-field-draft`, `release-gate`, `list-deadlines`), the version-released trigger and the reminders, with no errors or warnings. These calls came through the development harness, which calls the same functions. |
 | `demo-reset-2026-12-21.txt` | `scripts/demo-reset.sh --reinstall` (then the only mode): ownership check, uninstall, delete, reinstall, setup and demo load. Five cases opened: 178 exploited CVEs added since 2026-09-11 were checked against 7 firmware versions. |
@@ -19,4 +21,4 @@ All runs were on the shared demo site on 21 Dec 2026: on the development install
 | `production-walk-2026-12-21.txt` | **The production installation walked by hand** in the browser (13:32–14:05 UTC), the check for the `ignoreSelf` trap: set-up and demo load, a customer's report processed by the report-created trigger, the panel steps, the Rovo drafts, closing a case, and a release in Jira processed by the fix-released trigger. With `forge logs`, Jira REST before and after, the reset to the film's starting state, and the Forge LLM count for a judge run (0). |
 | `demo-load-steps-2026-12-21.txt` | The demo-load job's own timed steps: the first check read the lists and opened the fifth case in under 7 seconds. |
 
-Tests: `cd app && npm test` gives 90 pass, 0 fail (engine, access rules, drafts, ADF and the UI render smoke test). `forge lint` reports no issues.
+Tests: `cd app && npm test` gives 107 pass, 0 fail (engine, access rules, drafts, ADF and the UI render smoke test). `forge lint` reports no issues.

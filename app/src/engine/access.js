@@ -16,6 +16,13 @@ export const ACTION_NEEDS = {
   'plan-fix': 'edit-cases-and-plan',
 };
 
+/** The same rules for the screens: reading the overview, and changing a case in the panel. */
+export const SCREEN_NEEDS = {
+  'screen-read': 'read-cases',
+  'screen-write': 'edit-cases',
+  'screen-plan': 'edit-cases-and-plan',
+};
+
 const ONLY_WHAT_YOU_SEE = 'Early Warning answers only with what you can already see in Jira.';
 export const NO_CALLER = 'Early Warning could not tell who is asking, so it shares nothing. Ask in Rovo chat on this site, or from an MCP client signed in to it.';
 
@@ -26,7 +33,7 @@ export const NO_CALLER = 'Early Warning could not tell who is asking, so it shar
  * Returns { allow, caseData, reason }. caseData false: answer from firmware data only, without cases.
  */
 export function accessVerdict(name, accountId, perms, projects) {
-  const need = ACTION_NEEDS[name] || 'read-cases';
+  const need = ACTION_NEEDS[name] || SCREEN_NEEDS[name] || 'read-cases';
   if (!accountId) return { allow: false, caseData: false, reason: NO_CALLER };
   const p = perms || {};
   if (need === 'edit-cases' || need === 'edit-cases-and-plan') {

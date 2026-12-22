@@ -301,3 +301,19 @@ Each entry: date, decision, why, alternatives rejected.
 - **What:** tiles, a progress tracker, a deadline timeline, an exposure map, two charts and a first-run tour (UI-UPGRADE.md). Demo wording is gone from the seeded data; its provenance stays in the README. The new name is in the manifest, the screens, the Rovo agent, the MCP server, the Assets schema, the docs and the developer console (`scripts/rename-app.mjs`). Module keys, scopes, the app ID, the repository and the project keys are unchanged, so no reinstall was needed.
 - **Name against the legal term:** "early warning" is also the first Article 14 stage. The app is always written "Early Warning"; the stage is "Early warning" with its deadline or status next to it.
 - **Older records** (proof, reviews, earlier decisions) keep the name CRA Desk.
+
+### 2026-12-22: Polish pass: one primary action per screen
+- **What:** the next-step card holds the only primary button; tables list only what a person decides; the deadline table became dates on the timeline; one colour per meaning (submission/THEME.md).
+
+### 2026-12-22: The agent works a case step by step
+- **What:** new actions `link-evidence` and `plan-fix`, a `work-exposure-case` skill, and `openSteps` in the answers of `get-case` and the case writes, so any agent can see what is next and who does it.
+- **Limit kept:** recording awareness or a submission has no action. Those start or end legal clocks.
+
+### 2026-12-22: Lead bonus is Best Marketplace published app, with a separate paid copy
+- **Why:** the user's decision. Atlassian does not allow a licensed app to be shared by install link, so one app cannot serve both judges and buyers.
+- **What:** `scripts/marketplace.sh` builds the listed copy (own app id, licensing on, no test harness). An inactive licence makes it read-only; reminders for running clocks continue.
+- **Rejected:** licensing the current app, which would break the judges' install link.
+
+### 2026-12-22: Panel and overview check the person's Jira permissions
+- **Why:** the app writes as itself, and preparing the security answers showed that the panel relied on Jira showing it only to people who can see the work item. Someone with view-only access could have recorded a decision.
+- **What:** every panel change needs edit access to the case project (planning a fix also create access in the firmware project); the overview needs browse access. The Rovo and MCP actions already did this.

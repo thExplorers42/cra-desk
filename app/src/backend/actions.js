@@ -17,6 +17,8 @@ import { caseView, draftContext, applyDecisions, setFieldValue, CaseError, DECIS
 import { draftStage, SRP_PORTAL_URL } from '../engine/drafts.js';
 import { VEX_JUSTIFICATIONS } from '../engine/exposure.js';
 import { accessVerdict } from '../engine/access.js';
+import { permissionsOf } from './permissions.js';
+import { unlicensed, UNLICENSED, WRITING_ACTIONS } from '../engine/licence.js';
 
 const CVE_RE = /^CVE-\d{4}-\d{4,7}$/;
 const SOURCES_NOTE = 'Verdicts come from the CVE record of the CNA and NVD configurations, matched to the SBOMs in Assets. This product uses the NVD API but is not endorsed or certified by the NVD.';
@@ -31,21 +33,6 @@ function callerOf(payload, context) {
   if (context && context.accountId) return { accountId: context.accountId, from: 'context' };
   if (payload && payload.context && payload.context.accountId) return { accountId: payload.context.accountId, from: 'payload context' };
   return { accountId: null, from: 'none' };
-}
-
-/** The person's own Jira permissions on the two CRA projects, in one bulk check. */
-async function permissionsOf(cfg, accountId) {
-  const { service, firmware } = cfg.projects;
-  const r = await jira('POST', route`/rest/api/3/permissions/check`, {
-    accountId,
-    projectPermissions: [
-      { permissions: ['BROWSE_PROJECTS'], projects: [service, firmware].filter(Boolean).map((x) => Number(x.id)) },
-      { permissions: ['EDIT_ISSUES'], projects: [Number(service.id)] },
-      ...(firmware ? [{ permissions: ['CREATE_ISSUES'], projects: [Number(firmware.id)] }] : []),
-    ],
-  });
-  const has = (permission, project) => !!project && (r.projectPermissions || []).some((x) => x.permission === permission && (x.projects || []).map(String).includes(String(project.id)));
-  return { browseService: has('BROWSE_PROJECTS', service), editService: has('EDIT_ISSUES', service), browseFirmware: has('BROWSE_PROJECTS', firmware), createFirmware: has('CREATE_ISSUES', firmware) };
 }
 
 /** For the log: which access the person has, never who they are. */
@@ -96,6 +83,7 @@ function action(name, fn) {
         console.log(`action ${name}: ${ACCESS === 'enforce' ? 'refused' : 'would be refused'} (${seen})`);
         if (ACCESS === 'enforce') return { error: verdict.reason };
       }
+      if (WRITING_ACTIONS.has(name) && unlicensed(context)) return { error: UNLICENSED };
       const out = await fn(inputOf(payload), { accountId: caller.accountId, caseData: ACCESS === 'enforce' ? verdict.caseData : true });
       console.log(`action ${name}: ${out && out.error ? `error: ${out.error}` : 'ok'} (${seen}, ${Date.now() - started} ms)`);
       return out;

@@ -312,3 +312,11 @@ test('the screens carry no demo wording', async () => {
     assert.ok(!/\bdemo product|\bhackathon\b|\bsample\b/i.test(text), `${screen} has demo wording`);
   }
 });
+
+test('the Marketplace copy says so when the licence has ended; the shared copy shows nothing', async () => {
+  const calls = async () => new Promise(() => {});
+  const off = await render('overview', calls, { license: { active: false } });
+  assert.match(textOf(off.r.toJSON()), /no active licence on this site/);
+  const none = await render('overview', calls, {});
+  assert.doesNotMatch(textOf(none.r.toJSON()), /licence/);
+});

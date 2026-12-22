@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, TimePicker, Tooltip, User, xcss,
 } from '@forge/react';
 import { events } from '@forge/bridge';
-import { call, Section, Muted, Lines, Loading, ErrorBox, StateLozenge, FirmwareLozenge, Timeline, useTour, fmt, fmtDay, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
+import { call, LicenceNotice, Section, Muted, Lines, Loading, ErrorBox, StateLozenge, FirmwareLozenge, Timeline, useTour, fmt, fmtDay, plural, DATE_PICKER_FORMAT, TIME_PICKER_FORMAT } from './common.jsx';
 import { computeStages, wallClockToIso } from '../engine/deadlines.js';
 import { planFixSummary } from '../engine/fixplan.js';
 import { exposureLine, shortVerdict, sharedCodeReason, wholeSentences } from '../engine/exposureview.js';
@@ -882,6 +882,7 @@ const App = () => {
 
 ForgeReconciler.render(
   <React.StrictMode>
+    <LicenceNotice />
     <App />
   </React.StrictMode>,
 );

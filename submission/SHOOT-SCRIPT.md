@@ -25,7 +25,7 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | 12 | 2:32–2:41 | The fix ships | Jira release, final-report date | The last clock starts |
 | 13 | 2:41–2:55 | Close | Overview, architecture, end card | The line to remember |
 
-Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 8, 9 or 11: they carry the story and both bonus prizes.
+Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 8, 9 or 11: they carry the story, the agent and MCP.
 
 ---
 
@@ -95,6 +95,8 @@ Cut to black for one second of silence.
 2. Open the **Fix** tab. Under Branch Router, click **Plan the fix**, then **Create task in CRA2**.
 3. Hold on "Fix task CRA2-1, fix version "Branch Router 3.1"".
 
+**Or let the agent do it** (stronger if the take is clean): in Rovo chat with **Early Warning analyst**, type `Work this case with me, step by step.`, then `The plan is right. Go ahead with your steps.` Click **Confirm selected** on each of the three review cards: link the report, record the decisions, plan the fix. Skip "Link as evidence" in shot 4 if you do this. Real run: [proof](proof/rovo-chat-production-2026-12-22.md).
+
 **Say:** "Being on an exploited list doesn't start the legal clock. So I confirm what's affected, and plan the fix. The list starts the investigation."
 
 ### Shot 8 · Start the clock (1:32–1:47)
@@ -105,7 +107,7 @@ Cut to black for one second of silence.
 
 **Say:** "Hacked devices at a customer? Now I'm certain." *(click, silence)* "I start the clock. Twenty-four hours, seventy-two hours, and a final report once the fix is out."
 
-### Shot 9 · Rovo drafts, then waits (1:47–2:07) · Best Agents
+### Shot 9 · Rovo drafts, then waits (1:47–2:07) · the agent
 **Do:**
 1. Click **Ask Rovo**, open the agent list and choose **Early Warning analyst**.
 2. Paste: `Draft the general information, severity and impact fields for the Branch Router vulnerability notification on CRA-5.`
@@ -125,7 +127,7 @@ Cut to black for one second of silence.
 **Say:** "The early warning is already filled in. I file it myself on ENISA's platform, and record the reference."
 **Do not** open or type anything on ENISA's site.
 
-### Shot 11 · The build agent asks (2:18–2:32) · Best app with Atlassian MCP
+### Shot 11 · The build agent asks (2:18–2:32) · MCP
 **Page:** Claude Code in a dark terminal, large font, already connected (see the checklist).
 **Do:** paste: `We want to ship Branch Router 3.1. Ask the Early Warning release gate whether it may ship.`
 Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say PASS, with no exploited vulnerability found. Leave a second of silence on it.
@@ -143,6 +145,7 @@ Approve the `release-gate` call if asked. Hold 3 s on the answer. It should say 
 2. [architecture.png](architecture.png), full screen, 5 s.
 3. End card, 4 s: [shoot-props/card-end.png](shoot-props/card-end.png), full screen (**Early Warning** · for Jira Service Management · github.com/thexplorers42/cra-desk).
 
+**Caption over the architecture, once the listing is submitted:** Paid app, submitted to the Atlassian Marketplace
 **Say:** "Every deadline in one place. The list starts the investigation. I start the clock." *(beat)* "And tonight, I go home."
 
 ---

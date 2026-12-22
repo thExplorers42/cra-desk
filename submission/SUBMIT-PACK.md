@@ -6,7 +6,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 |---|---|
 | Elevator pitch | **Hacked routers. 24 hours to warn the EU.** |
 | Category | Apps for Specialized Industries |
-| Bonus prizes | Best app with Atlassian MCP (lead), Best Agents |
+| Bonus prizes | Best Marketplace published app (the form takes one) |
 | Video | **VIDEO: none yet** (the film is being made separately) |
 | Install link | [Install Early Warning (production)](https://developer.atlassian.com/console/install/8b82e05d-d44b-4004-9b05-4ef5263cfb8c?signature=AYABeEG8HeUob3itSeVXmAmfP4AAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBgb9Gk5aGrNTNIsLpHU5ixQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDLDJgUBYaugLBUbuAAIBEIA77wi4DJVTGK%2FU2FdShtMR%2Bvqxni4S8OuttHfUfxJ7AdlQotVp56UhqrDZetcyViFYZfqzyJ3KCZa%2BjGQAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE777NFbzbbYYzFlZlF9xDRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMVgkY1VzL1O1mbhU4AgEQgDs%2BOO7jGURifDkh7NjFG001csh%2BxT05B8gzYAl18jBqJOYor9YfPYTtA2s%2BXG0VyYM5z4UC1hdrikySEQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAd5S6ocdzQ940yw9f0zXxSUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzEYH82RQKaIW%2BzKXcCARCAO3%2BqQkt639CwGj0b1JoSxyZyLdAVyZmZQeTTcGkSaIRwAg9Xv8sLuGfV%2F3CI3pnp14v2GxejNX70prWeAgAAAAAMAAAQAAAAAAAAAAAAAAAAAIcPaat5gMLIyHRVIEKolWH%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL1IVo2aJ053zYmUookDUfF5PbhynSvkDWnLkz3QhyO5pvZh7UJhzZqwh4PQPWY5fAFRx6v28PQ9FfmF2WqHlzHYP0%3D&product=jira), DONE (section 5) |
 | Repo | `github.com/thexplorers42/cra-desk`, **PUSH-READY: yes** (section 7) |
@@ -38,29 +38,31 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 
 **Category: Apps for Specialized Industries.** Early Warning serves one regulated industry: makers of connected products sold in the EU, such as routers and gateways. Its user is the product security lead, who has had to meet the reporting duty of Article 14 of the Cyber Resilience Act since 11 Sep 2026.
 
-**Bonus prizes to opt into (an entry wins at most one, so MCP goes first):**
-1. Best app with Atlassian MCP
-2. Best Agents (Rovo)
+**Bonus prize to pick (the form takes one):** Best Marketplace published app. It needs the review-ticket link, so submit the listing first ([marketplace/LISTING.md](marketplace/LISTING.md)). If there is no ticket by the deadline, pick Best Agents.
 
-**Not opted into:**
+**Not picked:**
+- Best Agents and Best app with Atlassian MCP: both work and the story shows them, but the form takes one choice.
 - Teamwork Graph: the app neither writes to nor reads from the Teamwork Graph.
-- Best Marketplace published app: the app is not published or submitted for listing.
 
-### Write-up: Best app with Atlassian MCP (paste)
+### Write-up: Best Marketplace published app (paste)
 
-> Early Warning's `rovo:mcp` module exposes six read-only tools through the Atlassian MCP server: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. The main client is a build engineer's coding agent. Before a release, it sends the firmware's full SBOM (CycloneDX or SPDX JSON) to `release-gate` and gets pass, review or fail, with each exploited CVE and the version that fixes it. Every call runs as the signed-in person (OAuth) and is checked against that person's Jira permissions. On 21 Dec 2026 a real MCP client called all six tools. On the production installation, the gate answered PASS for Branch Router 3.1's 17 KB OpenWrt SBOM, and FAIL for 3.0 on three exploited kernel CVEs, each answer in under a second. An open-source `SKILL.md` (MIT) teaches third-party agents to use the gate.
->
-> **Judges: switch on the MCP tools first.** Go to admin.atlassian.com › Apps › Sites › your site › Connected apps › Early Warning › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. Then connect a client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
+> Since 11 September 2026, makers of connected products sold in the EU have 24 hours to send an early warning once they learn a flaw in their product is being exploited. Fines reach EUR 15 million or 2.5% of turnover. The product security lead owns that duty and needs a tool for it. Early Warning is submitted as a paid Jira app: a separate licensed copy with its own app id, so the judges' install link stays free. When a licence ends the app turns read-only, but deadlines stay visible and reminders for running clocks keep coming. No customer data leaves Atlassian, and every change checks the person's own Jira permissions. Review ticket: [add link]
 
-### Write-up: Best Agents (paste)
+### Write-up: Best Agents (fallback)
 
-> The Early Warning analyst (`rovo:agent`) works from the same facts as the case panel, through eight `action` modules and a reusable `rovo:skill` (cra-article-14-triage, MIT). It does four things:
+> The Early Warning analyst (`rovo:agent`) works from the same facts as the case panel, through ten `action` modules and two reusable `rovo:skill` modules (MIT). Ask it to work a case and it reads the facts, shows a plan, links the customer's report, records the decision for each product and creates the fix task in Jira. Rovo asks you to confirm each write. Every write returns the steps still open, who takes each one, and the action with its inputs, so other agents can follow the same path. It also:
 > - explains a case version by version, with sources;
 > - answers questions such as "is Edge Gateway 4.1 affected?" from the live CVE record;
 > - lists the deadlines due next;
 > - drafts the narrative fields of ENISA's reporting form.
 >
-> It saves drafts only when the person says so, after Rovo's own review card. In the case panel, the drafts carry an "Agent draft" label and can be edited or reverted. It never records awareness or a submission, and every action first checks the caller's Jira permissions. On 21 Dec 2026, in Rovo chat, it explained the CVE-2026-52910 case and drafted three notification fields, which it saved only after the person confirmed. `forge logs` shows each call made with that person's account.
+> It saves drafts only when the person says so, after Rovo's own review card. In the case panel, the drafts carry an "Agent draft" label and can be edited or reverted. It never records awareness or a submission, and every action first checks the caller's Jira permissions. On 22 Dec 2026, on production, it worked the CVE-2026-52910 case in Rovo chat: after three confirmed review cards the report was linked, three decisions were recorded and the fix task was created. `forge logs` shows each call made as that person.
+
+### MCP notes for judges (in the story; use only if the form has a field for it)
+
+> Early Warning's `rovo:mcp` module exposes six read-only tools through the Atlassian MCP server: `release-gate`, `check-exposure`, `list-deadlines`, `get-case`, `find-cases` and `draft-srp-fields`. The main client is a build engineer's coding agent. Before a release, it sends the firmware's full SBOM (CycloneDX or SPDX JSON) to `release-gate` and gets pass, review or fail, with each exploited CVE and the version that fixes it. Every call runs as the signed-in person (OAuth) and is checked against that person's Jira permissions. On 22 Dec 2026 a real MCP client called all six tools on the production installation. The gate answered PASS for Branch Router 3.1's 17 KB OpenWrt SBOM, and FAIL for 3.0 on three exploited kernel CVEs, each answer in under a second. An open-source `SKILL.md` (MIT) teaches third-party agents to use the gate.
+>
+> **Judges: switch on the MCP tools first.** Go to admin.atlassian.com › Apps › Sites › your site › Connected apps › Early Warning › View app details. Under "Expose tools to MCP-compatible apps", choose Enable tools, then Enable. Then connect a client to `https://mcp.atlassian.com/forge/8b82e05d-d44b-4004-9b05-4ef5263cfb8c`.
 
 ---
 
@@ -94,16 +96,16 @@ Every night, Early Warning checks newly exploited vulnerabilities against the SB
 
 ### How we built it
 
-A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with eight actions, and `rovo:mcp`. Its engine is JavaScript with 90 tests.
+A Forge app (UI Kit) in Jira Service Management, Assets and Jira: three screens, triggers, a job queue, Forge KVS, a Rovo agent with ten actions and two skills, and `rovo:mcp`. Its engine is JavaScript with 107 tests.
 
-![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the Early Warning analyst agent) and the app's MCP server (6 read-only tools). The Early Warning Forge app contains 8 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
+![Architecture. People (customers, the product security lead, the firmware team, and build agents or AI clients) work in Jira Service Management (project CRA), Assets (schema CRAD), Jira (project CRA2), Rovo (the Early Warning analyst agent) and the app's MCP server (6 read-only tools). The Early Warning Forge app contains 10 actions, jobs on a Forge queue, UI Kit screens, the engine, Forge KVS and triggers. It reads public data (CISA KEV, ENISA EUVD, NVD, cve.org). ENISA's Single Reporting Platform is a web form with no API, filled in by hand.](devpost/diagram-architecture.png)
 
 ### How it meets the Forge requirement
 
 Early Warning is built entirely on Forge (`app/manifest.yml`, runtime `nodejs24.x`, UI Kit with native rendering). It integrates with Jira Service Management, Assets, Jira and Rovo:
 - `jira:adminPage` (setup, example products, firmware upload, release gate), `jiraServiceManagement:queuePage` ("CRA overview"), `jira:issuePanel` ("CRA case") and two `jira:customField` ("CRA status", "CRA next deadline");
 - two `scheduledTrigger` (nightly check, hourly reminders), two `trigger` (work item created, version released) and a `consumer` on a Forge queue for jobs;
-- `rovo:agent`, `rovo:skill` and eight `action` modules, plus `rovo:mcp` with six read-only tools.
+- `rovo:agent`, two `rovo:skill` and ten `action` modules, plus `rovo:mcp` with six read-only tools.
 
 Its data lives in Jira, JSM, Assets and Forge KVS. Its only outbound calls are GET requests for public vulnerability data (CISA, ENISA EUVD, NVD, cve.org). No customer data leaves Atlassian.
 
@@ -305,7 +307,7 @@ Gallery 4 puts two real Rovo panels side by side, each cropped from a full frame
 - [ ] Devpost:
   - create the project with its name and elevator pitch;
   - paste the story, then upload the thumbnail and the seven gallery images and swap the story's image paths for their CDN URLs;
-  - add the built-with tags, the links (install, repo, video), the category, both bonus prizes with their write-ups, and the required answers;
+  - add the built-with tags, the links (install, repo, video), the category, the bonus prize (Best Marketplace published app) with its write-up and ticket link, and the required answers;
   - tick the rules boxes, submit, and confirm "Submitted" appears exactly once.
 - [ ] Review the AI-assistance wording in the story and in README.md.
 - [ ] Optional: tick "Show for all work items" on the demo site's CRA case panel (BLOCKERS.md 3).
@@ -330,11 +332,11 @@ Every number in this pack, and where it comes from. Paths are relative to the re
 | 17 KB OpenWrt SBOM for Branch Router 3.1 | MCP write-up, gallery 5 | `mcp-release-gate-transcript-2026-12-21.txt` line 3 |
 | Branch Router 3.0 FAIL on three exploited kernel CVEs, each with its fixed version | MCP write-up, gallery 5 | `mcp-release-gate-transcript-2026-12-21.txt` lines 21–36 |
 | "Each answer in under a second" (719 ms and 367 ms) | MCP write-up | `mcp-release-gate-transcript-2026-12-21.txt` lines 35, 37 |
-| A real MCP client called all six tools as the signed-in person | MCP write-up | `submission/proof/forge-logs-mcp-client-2026-12-21.txt` (incl. line 24, draft-srp-fields) |
-| Rovo: explained the case, drafted three fields, saved after confirmation, each call with the person's account | Agents write-up | `submission/proof/rovo-chat-2026-12-21.md` lines 5–6, 15–25; production repeat in `production-walk-2026-12-21.txt` |
+| A real MCP client called all six tools as the signed-in person | MCP write-up | `submission/proof/mcp-client-production-2026-12-22.txt` |
+| Rovo: linked the report, recorded three decisions, planned the fix, each after a confirmed card | Agents write-up | `submission/proof/rovo-chat-production-2026-12-22.md` |
 | JSM customer and no-account calls refused | Accomplishments | `submission/proof/access-check-2026-12-21.txt` lines 18–20 |
-| 8 actions, 6 MCP tools, 2 custom fields, 2 scheduled triggers, 2 triggers, the module list | story, write-ups | `app/manifest.yml` |
-| 90 tests | story, section 7 | `cd app && npm test`, run on 21 Dec 2026: 90 pass, 0 fail; `README.md` |
+| 10 actions, 2 skills, 6 MCP tools, 2 custom fields, 2 scheduled triggers, 2 triggers, the module list | story, write-ups | `app/manifest.yml` |
+| 107 tests | story, section 7 | `cd app && npm test`, run on 22 Dec 2026: 107 pass, 0 fail; `README.md` |
 | Journey 10 of 10 PASS in 63 s (final code) and 46 s (fresh install) | Accomplishments | `submission/proof/golden-journey-2026-12-21-v5.27.txt` line 14; `golden-journey-2026-12-21.txt` line 13 |
 | 3 products, 7 firmware versions | images, JUDGE-INSTALL | `demo-load-steps-2026-12-21.txt` lines 6–13 |
 | First commit 20 Dec 2026 (23:05 UTC) | AI assistance | `git log --reverse` |

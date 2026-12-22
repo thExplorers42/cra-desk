@@ -55,3 +55,23 @@ test('planning a fix also needs permission to create work items in the firmware 
   assert.match(v.reason, new RegExp(projects.firmware));
   assert.equal(accessVerdict('link-evidence', 'a1', { ...agent, createFirmware: false }, projects).allow, true);
 });
+
+test('screens: reading needs browse, changing needs edit, planning also needs create in the firmware project', () => {
+  const projects = { service: 'CRA', firmware: 'CRA2' };
+  const v = (need, perms) => accessVerdict(need, 'someone', perms, projects).allow;
+  assert.equal(v('screen-read', { browseService: false, browseFirmware: true }), false);
+  assert.equal(v('screen-read', { browseService: true }), true);
+  assert.equal(v('screen-write', { browseService: true, editService: false }), false);
+  assert.equal(v('screen-write', { browseService: true, editService: true }), true);
+  assert.equal(v('screen-plan', { editService: true, createFirmware: false }), false);
+  assert.equal(v('screen-plan', { editService: true, createFirmware: true }), true);
+  assert.equal(accessVerdict('screen-write', null, { editService: true }, projects).allow, false);
+});
+
+test('every resolver that changes a case is guarded', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  const lines = src.split('\n').filter((l) => /^resolver\.define\(.*panel\./.test(l));
+  const open = lines.filter((l) => !/change\(panel\./.test(l)).map((l) => l.match(/define\('(\w+)'/)[1]);
+  assert.deepEqual(open.sort(), ['getCase', 'getDraft']);
+});

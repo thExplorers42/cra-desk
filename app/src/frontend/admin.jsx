@@ -5,7 +5,7 @@ import ForgeReconcilerModule, {
   Modal, ModalBody, ModalFooter, ModalHeader, ModalTitle, ModalTransition, SectionMessage, Select, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text,
   Textfield, UserPicker, RequiredAsterisk, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Lines, Pair, card, Loading, ErrorBox, JobProgress, Stats, useTour, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
+import { call, LicenceNotice, Section, Muted, Lines, Pair, card, Loading, ErrorBox, JobProgress, Stats, useTour, waitForJob, FirmwareLozenge, fileText, fmt, fmtDay, ago, plural, DATE_PICKER_FORMAT } from './common.jsx';
 import { parseSbom } from '../engine/sbom.js';
 
 // @forge/react is CommonJS; this works whichever way the bundler resolves the default import.
@@ -559,6 +559,7 @@ const App = () => {
 
 ForgeReconciler.render(
   <React.StrictMode>
+    <LicenceNotice />
     <App />
   </React.StrictMode>,
 );

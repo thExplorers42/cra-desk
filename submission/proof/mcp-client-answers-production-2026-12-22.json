@@ -1,0 +1,607 @@
+[
+ {
+  "tool": "find-cases",
+  "arguments": {
+   "cveId": "CVE-2026-52910"
+  },
+  "answer": {
+   "count": 1,
+   "cases": [
+    {
+     "key": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "title": "CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected",
+     "state": "Reporting · early warning due",
+     "affected": [
+      "Edge Gateway 3.4",
+      "Branch Router 2.8",
+      "Branch Router 3.0",
+      "Wi-Fi 6 Access Point 1.2"
+     ],
+     "nextDeadline": "Early warning due 23 Dec 2026, 01:19 CET (00:19 UTC)"
+    }
+   ]
+  }
+ },
+ {
+  "tool": "get-case",
+  "arguments": {
+   "issueKey": "CRA-5"
+  },
+  "answer": {
+   "key": "CRA-5",
+   "cveId": "CVE-2026-52910",
+   "euvdId": "EUVD-2026-38034",
+   "title": "CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected",
+   "state": "Reporting · early warning due",
+   "vulnerability": {
+    "name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+    "component": "Linux kernel",
+    "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+    "cvss": {
+     "score": 7.8,
+     "severity": "HIGH",
+     "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    "listedBy": [
+     "CISA KEV"
+    ],
+    "onListSince": "2026-12-09"
+   },
+   "suggestion": "4 of 6 shipped versions affected.",
+   "rows": [
+    {
+     "product": "Edge Gateway",
+     "firmwareVersion": "3.4",
+     "firmwareStatus": "On the market",
+     "component": "kernel 5.15.189",
+     "verdict": "in the affected range",
+     "explanation": "kernel 5.15.189 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "basis": "CVE record of the CNA",
+     "codePresence": {
+      "confidence": "high",
+      "reasons": [
+       "net/core/filter.c is core networking, which is built into every Linux kernel."
+      ]
+     },
+     "suggestion": "Affected: the version is inside the affected range.",
+     "decision": {
+      "status": "Affected",
+      "by": "712020:34ffd423-7368-4159-8870-a3756221ac54",
+      "at": "2026-12-22T00:16:43.899Z"
+     }
+    },
+    {
+     "product": "Edge Gateway",
+     "firmwareVersion": "4.1",
+     "firmwareStatus": "On the market",
+     "component": "kernel 6.6.144",
+     "verdict": "not affected",
+     "explanation": "kernel 6.6.144 is marked unaffected in the Linux record (fixed from 6.6.143).",
+     "fixedIn": "6.6.143",
+     "basis": "CVE record of the CNA",
+     "suggestion": "Not affected: the version is outside the affected range."
+    },
+    {
+     "product": "Branch Router",
+     "firmwareVersion": "2.8",
+     "firmwareStatus": "On the market",
+     "component": "kernel 5.15.167",
+     "verdict": "in the affected range",
+     "explanation": "kernel 5.15.167 is affected according to the Linux record: below the fix for the 5.15 branch (5.15.210).",
+     "fixedIn": "5.15.210",
+     "basis": "CVE record of the CNA",
+     "codePresence": {
+      "confidence": "high",
+      "reasons": [
+       "net/core/filter.c is core networking, which is built into every Linux kernel."
+      ]
+     },
+     "suggestion": "Affected: the version is inside the affected range.",
+     "decision": {
+      "status": "Affected",
+      "by": "712020:34ffd423-7368-4159-8870-a3756221ac54",
+      "at": "2026-12-22T00:16:45.221Z"
+     }
+    },
+    {
+     "product": "Branch Router",
+     "firmwareVersion": "3.0",
+     "firmwareStatus": "On the market",
+     "component": "kernel 6.12.71",
+     "verdict": "in the affected range",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.94).",
+     "fixedIn": "6.12.94",
+     "basis": "CVE record of the CNA",
+     "codePresence": {
+      "confidence": "high",
+      "reasons": [
+       "net/core/filter.c is core networking, which is built into every Linux kernel."
+      ]
+     },
+     "suggestion": "Affected: the version is inside the affected range.",
+     "decision": {
+      "status": "Affected",
+      "by": "712020:34ffd423-7368-4159-8870-a3756221ac54",
+      "at": "2026-12-22T00:16:45.221Z"
+     }
+    },
+    {
+     "product": "Branch Router",
+     "firmwareVersion": "3.1",
+     "firmwareStatus": "In development",
+     "component": "kernel 6.12.122",
+     "verdict": "not affected",
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "basis": "CVE record of the CNA",
+     "suggestion": "Not affected: the version is outside the affected range."
+    },
+    {
+     "product": "Wi-Fi 6 Access Point",
+     "firmwareVersion": "1.2",
+     "firmwareStatus": "On the market",
+     "component": "kernel 6.6.73",
+     "verdict": "in the affected range",
+     "explanation": "kernel 6.6.73 is affected according to the Linux record: below the fix for the 6.6 branch (6.6.143).",
+     "fixedIn": "6.6.143",
+     "basis": "CVE record of the CNA",
+     "codePresence": {
+      "confidence": "high",
+      "reasons": [
+       "net/core/filter.c is core networking, which is built into every Linux kernel."
+      ]
+     },
+     "suggestion": "Affected: the version is inside the affected range.",
+     "decision": {
+      "status": "Affected",
+      "by": "712020:34ffd423-7368-4159-8870-a3756221ac54",
+      "at": "2026-12-22T00:16:46.418Z"
+     }
+    },
+    {
+     "product": "Wi-Fi 6 Access Point",
+     "firmwareVersion": "1.6",
+     "firmwareStatus": "On the market",
+     "component": "kernel 6.12.122",
+     "verdict": "not affected",
+     "explanation": "kernel 6.12.122 is marked unaffected in the Linux record (fixed from 6.12.94).",
+     "fixedIn": "6.12.94",
+     "basis": "CVE record of the CNA",
+     "suggestion": "Not affected: the version is outside the affected range."
+    }
+   ],
+   "fixes": [
+    {
+     "product": "Edge Gateway",
+     "affectedVersions": [
+      "3.4"
+     ],
+     "fixedUpstreamIn": [
+      "5.15.210"
+     ],
+     "firmwareWithFix": "Edge Gateway 4.1 (on the market)"
+    },
+    {
+     "product": "Branch Router",
+     "affectedVersions": [
+      "2.8",
+      "3.0"
+     ],
+     "fixedUpstreamIn": [
+      "5.15.210",
+      "6.12.94"
+     ],
+     "firmwareWithFix": "Branch Router 3.1 (in development)",
+     "plan": {
+      "firmwareVersion": "3.1",
+      "task": "CRA2-1"
+     }
+    },
+    {
+     "product": "Wi-Fi 6 Access Point",
+     "affectedVersions": [
+      "1.2"
+     ],
+     "fixedUpstreamIn": [
+      "6.6.143"
+     ],
+     "firmwareWithFix": "Wi-Fi 6 Access Point 1.6 (on the market)"
+    }
+   ],
+   "notifications": [
+    {
+     "product": "Branch Router",
+     "type": "Actively exploited vulnerability",
+     "awareness": "22 Dec 2026, 01:19 CET (00:19 UTC)",
+     "stages": [
+      {
+       "stage": "Early warning",
+       "due": "23 Dec 2026, 01:19 CET (00:19 UTC)",
+       "state": "open",
+       "timeLeft": "23 h 59 min left"
+      },
+      {
+       "stage": "Vulnerability notification",
+       "due": "25 Dec 2026, 01:19 CET (00:19 UTC)",
+       "state": "open",
+       "timeLeft": "2 days 23 h left"
+      },
+      {
+       "stage": "Final report",
+       "waitingFor": "a corrective or mitigating measure to become available",
+       "state": "waiting"
+      }
+     ]
+    }
+   ],
+   "evidence": [
+    {
+     "key": "CRA-6",
+     "summary": "Two Branch Router units on firmware 3.0 were rooted",
+     "excerpt": "Two of our Branch Router units running firmware 3.0 were compromised last night. Our SOC found an unknown binary in /tmp running as root and outbound connections to an address we do not know. We isolated both units. A third unit on firmware 2.8 shows the same binary. The national CERT bulletin mentions a Linux kernel flaw that is being exploited (CVE-2026-52910). Is our firmware affected, and is…"
+    }
+   ],
+   "possibleEvidence": [],
+   "openSteps": [
+    {
+     "step": "Record the fix as available for Edge Gateway: firmware 4.1 already contains it",
+     "who": "a person, in the CRA case panel"
+    },
+    {
+     "step": "Record the fix as available for Wi-Fi 6 Access Point: firmware 1.6 already contains it",
+     "who": "a person, in the CRA case panel"
+    },
+    {
+     "step": "Draft the early warning text for Branch Router, due 23 Dec 2026, 01:19 CET (00:19 UTC)",
+     "who": "the agent, after the person confirms",
+     "tool": "draft-srp-fields",
+     "inputs": {
+      "product": "Branch Router",
+      "stage": "ew"
+     }
+    },
+    {
+     "step": "Submit the early warning for Branch Router on the ENISA platform and record it",
+     "who": "a person, in the CRA case panel"
+    }
+   ],
+   "recentHistory": [
+    {
+     "at": "2026-12-22T00:19:38.276Z",
+     "what": "Recorded awareness of an actively exploited vulnerability at 22 Dec 2026, 01:19 CET (00:19 UTC) for Branch Router (2.8, 3.0). Basis: CRA-6: customer reports two Branch Router units on firmware 3.0 rooted."
+    },
+    {
+     "at": "2026-12-22T00:17:11.443Z",
+     "what": "Planned the fix for Branch Router: CRA2-1 \"Branch Router 3.1: ship with the fixed Linux kernel 6.12.122 (CVE-2026-52910)\", fix version \"Branch Router 3.1\" in CRA2 through a Rovo agent."
+    },
+    {
+     "at": "2026-12-22T00:16:46.418Z",
+     "what": "Recorded Wi-Fi 6 Access Point 1.2: affected."
+    },
+    {
+     "at": "2026-12-22T00:16:45.221Z",
+     "what": "Recorded Branch Router 2.8: affected; Branch Router 3.0: affected."
+    },
+    {
+     "at": "2026-12-22T00:16:43.917Z",
+     "what": "Recorded Edge Gateway 3.4: affected."
+    },
+    {
+     "at": "2026-12-22T00:16:18.126Z",
+     "what": "Linked CRA-6 \"Two Branch Router units on firmware 3.0 were rooted\" as evidence through a Rovo agent."
+    },
+    {
+     "at": "2026-12-21T23:55:55.468Z",
+     "what": "New report CRA-6 \"Two Branch Router units on firmware 3.0 were rooted\" may be evidence: it mentions CVE-2026-52910; names Branch Router (affected firmware Branch Router 2.8, Branch Router 3.0); describes exploitation (\"exploited\", \"rooted\", \"compromised\")."
+    },
+    {
+     "at": "2026-12-21T23:38:26.621Z",
+     "what": "Opened by the Early Warning check: CVE-2026-52910 is on the exploited list (CISA KEV, added 2026-12-09) and touches firmware you ship. No legal clock has started."
+    }
+   ],
+   "sources": "Verdicts come from the CVE record of the CNA and NVD configurations, matched to the SBOMs in Assets. This product uses the NVD API but is not endorsed or certified by the NVD."
+  }
+ },
+ {
+  "tool": "check-exposure",
+  "arguments": {
+   "cveId": "CVE-2026-52910",
+   "product": "Edge Gateway",
+   "version": "4.1"
+  },
+  "answer": {
+   "cveId": "CVE-2026-52910",
+   "onExploitedList": true,
+   "listedBy": [
+    "CISA KEV"
+   ],
+   "case": {
+    "key": "CRA-5",
+    "title": "CVE-2026-52910 · Linux kernel · 4 of 6 shipped versions affected",
+    "state": "Reporting · early warning due"
+   },
+   "component": "Linux kernel",
+   "rows": [
+    {
+     "product": "Edge Gateway",
+     "firmwareVersion": "4.1",
+     "firmwareStatus": "On the market",
+     "component": "kernel 6.6.144",
+     "verdict": "not affected",
+     "explanation": "kernel 6.6.144 is marked unaffected in the Linux record (fixed from 6.6.143).",
+     "fixedIn": "6.6.143",
+     "basis": "CVE record of the CNA",
+     "suggestion": "Not affected: the version is outside the affected range."
+    }
+   ],
+   "sources": "Verdicts come from the CVE record of the CNA and NVD configurations, matched to the SBOMs in Assets. This product uses the NVD API but is not endorsed or certified by the NVD."
+  }
+ },
+ {
+  "tool": "release-gate",
+  "arguments": {
+   "sbom": "<OpenWrt 25.12.7 ramips/mt7621 CycloneDX SBOM, 17 KB>",
+   "product": "Branch Router 3.1"
+  },
+  "answer": {
+   "subject": "Branch Router 3.1 (from the SBOM provided)",
+   "result": "pass",
+   "summary": "PASS: no exploited vulnerability found. 13 identified products (46 packages) checked against 1896 exploited CVEs (data as of 2026-12-21). 84 packages without a CPE were not checked. 29 exploited CVEs have no product data in NVD yet.",
+   "findings": [],
+   "review": [],
+   "checked": [
+    "BusyBox 1.37.0",
+    "dnsmasq 2.93",
+    "Dropbear SSH 2026.95",
+    "hostapd 2025.08.26~ca266cc2",
+    "jansson 2.14.1",
+    "Linux kernel 6.12.122",
+    "json-c 0.18",
+    "Mbed TLS 3.6.8",
+    "libmnl 1.0.5",
+    "libnftnl 1.3.1",
+    "point-to-point protocol 2.5.2",
+    "mtd-utils 2.3.0",
+    "zlib 1.3.2"
+   ],
+   "notChecked": {
+    "packages": 84,
+    "examples": [
+     "apk-mbedtls 3.0.5",
+     "attendedsysupgrade-common 10",
+     "base-files 1722~be3d18fc70",
+     "ca-bundle 20261130",
+     "cgi-io 2026.07.21~31cb3c89",
+     "firewall4 2025.03.17~b6e51575",
+     "fstools 2026.05.23~16718b6e",
+     "fwtool 2025.10.03~04cd252e",
+     "getrandom 2025.10.30~6f78fa49",
+     "jshn 2026.11.02~ff13b89e",
+     "jsonfilter 2026.03.16~b9034210",
+     "kmod-gpio-button-hotplug 6.12.122"
+    ],
+    "reason": "No CPE in the SBOM, so these packages cannot be matched to vulnerability records.",
+    "exploitedWithoutProductData": 29
+   },
+   "data": {
+    "exploitedCves": 1896,
+    "asOf": "2026-12-21T00:09:21.829Z",
+    "origin": "bundled snapshot"
+   }
+  }
+ },
+ {
+  "tool": "release-gate",
+  "arguments": {
+   "product": "Branch Router",
+   "version": "3.0"
+  },
+  "answer": {
+   "subject": "Branch Router 3.0",
+   "result": "fail",
+   "summary": "FAIL: 3 exploited vulnerabilities affect this build: CVE-2026-46300, CVE-2026-52910, CVE-2026-53362. 13 identified products (46 packages) checked against 1896 exploited CVEs (data as of 2026-12-21). 84 packages without a CPE were not checked. 29 exploited CVEs have no product data in NVD yet.",
+   "findings": [
+    {
+     "cveId": "CVE-2026-46300",
+     "component": "Linux kernel 6.12.71",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.91).",
+     "fixedIn": "6.12.91",
+     "basis": "CNA record",
+     "onListSince": "2026-10-28"
+    },
+    {
+     "cveId": "CVE-2026-52910",
+     "component": "Linux kernel 6.12.71",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.94).",
+     "fixedIn": "6.12.94",
+     "basis": "CNA record",
+     "onListSince": "2026-12-09"
+    },
+    {
+     "cveId": "CVE-2026-53362",
+     "component": "Linux kernel 6.12.71",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.95).",
+     "fixedIn": "6.12.95",
+     "basis": "CNA record",
+     "onListSince": "2026-08-27"
+    }
+   ],
+   "review": [
+    {
+     "cveId": "CVE-2026-31431",
+     "component": "Linux kernel 6.12.71",
+     "reason": "in range, but vulnerable code not present is likely",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.85)."
+    },
+    {
+     "cveId": "CVE-2026-53266",
+     "component": "Linux kernel 6.12.71",
+     "reason": "in range, but vulnerable code not present is likely",
+     "explanation": "kernel 6.12.71 is affected according to the Linux record: below the fix for the 6.12 branch (6.12.94)."
+    }
+   ],
+   "checked": [
+    "BusyBox 1.37.0",
+    "dnsmasq 2.91",
+    "Dropbear SSH 2025.89",
+    "hostapd 2025.08.26~ca266cc2",
+    "jansson 2.14.1",
+    "Linux kernel 6.12.71",
+    "json-c 0.18",
+    "Mbed TLS 3.6.5",
+    "libmnl 1.0.5",
+    "libnftnl 1.3.1",
+    "point-to-point protocol 2.5.2",
+    "mtd-utils 2.3.0",
+    "zlib 1.3.1"
+   ],
+   "notChecked": {
+    "packages": 84,
+    "examples": [
+     "apk-mbedtls 3.0.2",
+     "attendedsysupgrade-common 9",
+     "base-files 1693~f919e7899d",
+     "ca-bundle 20250419",
+     "cgi-io 2025.12.11~658b14bd",
+     "firewall4 2025.03.17~b6e51575",
+     "fstools 2026.02.15~8d377aa6",
+     "fwtool 2025.10.03~04cd252e",
+     "getrandom 2025.10.30~6f78fa49",
+     "jshn 2026.02.13~1aa36ee7",
+     "jsonfilter 2025.10.04~f4fe702d",
+     "kmod-gpio-button-hotplug 6.12.71"
+    ],
+    "reason": "No CPE in the SBOM, so these packages cannot be matched to vulnerability records.",
+    "exploitedWithoutProductData": 29
+   },
+   "data": {
+    "exploitedCves": 1896,
+    "asOf": "2026-12-21T00:09:21.829Z",
+    "origin": "bundled snapshot"
+   }
+  }
+ },
+ {
+  "tool": "list-deadlines",
+  "arguments": {},
+  "answer": {
+   "timeZone": "Europe/Berlin",
+   "due": [
+    {
+     "case": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "product": "Branch Router",
+     "stage": "Early warning",
+     "due": "23 Dec 2026, 01:19 CET (00:19 UTC)",
+     "timeLeft": "23 h 59 min left",
+     "overdue": false
+    },
+    {
+     "case": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "product": "Branch Router",
+     "stage": "Vulnerability notification",
+     "due": "25 Dec 2026, 01:19 CET (00:19 UTC)",
+     "timeLeft": "2 days 23 h left",
+     "overdue": false
+    }
+   ],
+   "waiting": [
+    {
+     "case": "CRA-5",
+     "cveId": "CVE-2026-52910",
+     "product": "Branch Router",
+     "stage": "Final report",
+     "waitingFor": "a corrective or mitigating measure to become available"
+    }
+   ],
+   "note": "Deadlines are calculated from the awareness time recorded on each case. You remain responsible for deciding and submitting on the ENISA Single Reporting Platform."
+  }
+ },
+ {
+  "tool": "draft-srp-fields",
+  "arguments": {
+   "issueKey": "CRA-5",
+   "product": "Branch Router",
+   "stage": "notification"
+  },
+  "answer": {
+   "case": "CRA-5",
+   "product": "Branch Router",
+   "stage": "notification",
+   "fields": [
+    {
+     "id": "16",
+     "label": "Corrective or mitigating measures taken",
+     "requirement": "Optional",
+     "value": "Preparing firmware 3.1 with Linux kernel 6.12.122.",
+     "source": "Fix task CRA2-1",
+     "missing": false,
+     "agentMayDraft": true
+    },
+    {
+     "id": "v21",
+     "label": "General information",
+     "requirement": "Required",
+     "value": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution. Affected: Branch Router firmware 2.8 (Linux kernel 5.15.167), 3.0 (Linux kernel 6.12.71). Fixed upstream in Linux kernel 5.15.210, 6.12.94.",
+     "source": "Exploited-list description, CVE record and Assets",
+     "missing": false,
+     "agentMayDraft": true
+    },
+    {
+     "id": "v23",
+     "label": "Details about the security update/corrective measure available",
+     "requirement": "Optional",
+     "value": "Firmware 3.1 updates the Linux kernel to 6.12.122.",
+     "source": "Fix task CRA2-1",
+     "missing": false,
+     "agentMayDraft": true
+    },
+    {
+     "id": "v24",
+     "label": "Description of the severity of the vulnerability",
+     "requirement": "Optional",
+     "value": "CVSS base score 7.8 (CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H), from the CVE record (Linux). Exploitation is confirmed in the affected product.",
+     "source": "the CVE record (Linux)",
+     "missing": false,
+     "agentMayDraft": true
+    }
+   ],
+   "missing": [],
+   "facts": {
+    "cveId": "CVE-2026-52910",
+    "vulnerability": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+    "description": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.",
+    "cvss": {
+     "score": 7.8,
+     "severity": "HIGH",
+     "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    },
+    "affectedVersions": [
+     "Branch Router 2.8 (Linux kernel 5.15.167)",
+     "Branch Router 3.0 (Linux kernel 6.12.71)"
+    ],
+    "evidence": [
+     "CRA-6: customer reports two Branch Router units on firmware 3.0 rooted.",
+     "CRA-6: Two Branch Router units on firmware 3.0 were rooted. Two of our Branch Router units running firmware 3.0 were compromised last night. Our SOC found an unknown binary in /tmp running as root and outbound connections to an address we do not know. We isolated both units. A third unit on firmware 2.8 shows the same binary. The national CERT bulletin mentions a Linux kernel flaw that is being exploited (CVE-2026-52910). Is our firmware affected, and is…"
+    ],
+    "fix": {
+     "by": "712020:34ffd423-7368-4159-8870-a3756221ac54",
+     "componentVersion": "6.12.122",
+     "firmwareVersion": "3.1",
+     "product": "Branch Router",
+     "status": "planned",
+     "taskId": "67159",
+     "taskKey": "CRA2-1",
+     "updatedAt": "2026-12-22T00:17:11.442Z",
+     "versionId": "10115",
+     "versionName": "Branch Router 3.1"
+    }
+   },
+   "instructions": "Draft only fields where agentMayDraft is true, from the facts given. Keep within maxLength. Show the draft to the person; save it with save-field-draft only after they confirm. Never invent dates, identifiers or Member States.",
+   "srpPortal": "https://portal.cra-srp.enisa.europa.eu/"
+  }
+ }
+]

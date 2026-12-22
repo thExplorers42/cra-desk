@@ -65,6 +65,27 @@ Built for Atlassian Codegeist 2026 on Forge. The film script is in [submission/D
 
 Every step lands in the case's History, with who and when.
 
+## Bonus: Best Marketplace published app
+
+Makers of connected products must now warn the EU within 24 hours, by law, and the fines reach EUR 15 million. That is a duty with a named owner and a budget, so Early Warning is built to be sold:
+
+- **A separate paid copy** is registered for the Marketplace and deployed ([submission/marketplace/](submission/marketplace/)). `scripts/marketplace.sh` builds it from this code with licensing on and the test harness removed. The install link in this README stays free for judges and testers.
+- **A licence that fails safely.** When it ends, nothing new can be recorded, but cases, deadlines and drafts stay readable and reminders for running clocks keep coming.
+- **Ready for a security review:** no server of ours, no customer data leaving Atlassian, and every change checks the person's own Jira permissions first.
+
+Review ticket: _pending_
+
+## Extra: a Rovo agent that works the case
+
+The **Early Warning analyst** (`rovo:agent`) works a case with you in Rovo chat. It reads the case, shows a plan, links the customer report, records the decisions and creates the fix task. Rovo asks you to confirm every write.
+
+- **10 actions other agents can call.** Six read and four write (`link-evidence`, `record-decision`, `plan-fix`, `save-field-draft`). Each checks your Jira access first.
+- **The app says what is next.** `get-case` and the three case writes return `openSteps`: what is open, who does it, and which action with which inputs. An agent does not have to know the process.
+- **2 reusable skills** ([app/skills/](app/skills/)): `work-exposure-case` and `cra-article-14-triage`.
+- **Some steps have no action on purpose.** Recording awareness and recording a submission start or end legal clocks, so only a person can do them, in the case panel.
+
+A real run on production: [submission/proof/rovo-chat-production-2026-12-22.md](submission/proof/rovo-chat-production-2026-12-22.md).
+
 ## How it works
 
 ```mermaid
@@ -84,7 +105,7 @@ flowchart LR
         mcp["MCP server of the app: 6 read-only tools"]
     end
     subgraph forge["Early Warning, a Forge app"]
-        actions["8 actions for Rovo, 6 of them also MCP tools"]
+        actions["10 actions for Rovo, 6 of them also MCP tools"]
         jobs["Jobs on a Forge queue: setup, checks, firmware upload"]
         ui["UI Kit: admin page, CRA overview, CRA case panel"]
         engine["Engine: SBOM matching, Article 14 deadlines, SRP field drafts, release gate"]
@@ -167,7 +188,7 @@ npm install
 forge register            # gives the app your own id in manifest.yml
 forge deploy -e development
 forge install -e development --site <your-site>.atlassian.net --product jira
-npm test                  # 90 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
+npm test                  # 107 tests: version ranges, SBOM parsing, code presence, deadlines, drafts, ADF, UI render
 ```
 
 Then follow the install steps above. `forge lint` should report no issues.

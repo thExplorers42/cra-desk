@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { events, invoke } from '@forge/bridge';
+import { events, invoke, view } from '@forge/bridge';
 import { Box, Button, ButtonGroup, Frame, Inline, Lozenge, SectionMessage, SectionMessageAction, Spinner, Stack, Text, Heading, useTheme, xcss } from '@forge/react';
+import { unlicensed, UNLICENSED } from '../engine/licence.js';
 
 /** Call a resolver; resolvers answer { error } for problems a person can act on. */
 export async function call(name, payload) {
@@ -95,6 +96,13 @@ export const ErrorBox = ({ error, title = 'That did not work', onRetry }) =>
       <Text>{String(error)}</Text>
     </SectionMessage>
   ) : null;
+
+/** Marketplace copy only: says why buttons answer with an error when the subscription has ended. */
+export function LicenceNotice() {
+  const [off, setOff] = useState(false);
+  useEffect(() => { view.getContext().then((c) => setOff(unlicensed(c))).catch(() => {}); }, []);
+  return off ? <SectionMessage appearance="warning" title="No active licence"><Text>{UNLICENSED}</Text></SectionMessage> : null;
+}
 
 export const CASE_STATE = {
   needs_assessment: { label: 'Needs assessment', appearance: 'inprogress' },

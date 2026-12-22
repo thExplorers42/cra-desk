@@ -14,7 +14,7 @@ Since 11 September 2026, EU law gives router makers 24 hours to send a warning o
   ![A case suggesting "not affected" because the risky code is not in the parts list](devpost/gallery-2-noise-removed.png)
 - The 24-hour and 72-hour countdowns start only when a person says "we know".
   ![Countdowns for the early warning and the 72-hour notification, with the final report waiting for a fix](devpost/gallery-3-clocks.png)
-- An AI helper in Rovo, Atlassian's assistant, explains the case and drafts the report, then asks before saving.
+- An AI helper in Rovo, Atlassian's assistant, explains the case, links the customer's report, records your decisions, plans the fix and drafts the text. It asks before every change.
   ![The Rovo agent explaining a case, and a review card shown before it saves a draft](devpost/gallery-4-rovo-agent.png)
 - Other AI tools can ask "is this firmware safe to ship?" and get pass, review or fail.
   ![A terminal where one firmware version passes and another fails with three known holes](devpost/gallery-5-mcp-release-gate.png)
@@ -36,4 +36,4 @@ It is a Forge app (Atlassian's app platform) that works inside Jira Service Mana
 
 ## Category and bonus
 
-Category: Apps for Specialized Industries. Bonus prizes: Best app with Atlassian MCP, and Best Agents.
+Category: Apps for Specialized Industries. Bonus prize: Best Marketplace published app. EU law makes this a paid job for every maker of connected products, so a licensed copy is ready for the Marketplace. Review ticket: *(add the link after submission)*

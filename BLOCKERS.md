@@ -51,3 +51,9 @@ Each entry: what is blocked, why only a human can do it, exact steps. Status as 
   - the gallery in `submission/gallery/`: seven cropped real frames with captions, no account names (image 7 is the MCP transcript on the production installation);
   - proof of the real Rovo and MCP runs in `submission/proof/`.
 - **Still human:** the production distribution link for the Devpost "Install link", the film upload, and the Devpost form.
+
+## Marketplace listing (account owner)
+- **Status:** the paid copy, texts and answers are ready (`submission/marketplace/`). Not submitted.
+- **Needs a person:** a Marketplace partner profile with a company email address, accepting the partner agreement, and bank details. Atlassian's identity check follows the submission.
+- **Then:** submit at marketplace.atlassian.com/manage/apps/create with LISTING.md, and put the ticket link in README, DEVPOST, DEVPOST-SHORT, SUBMIT-PACK and LISTING.md.
+- **Before the first customer:** wire up Atlassian's personal-data reporting API.

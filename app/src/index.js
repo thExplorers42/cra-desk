@@ -8,6 +8,8 @@ import * as panel from './backend/panel.js';
 import * as overview from './backend/overview.js';
 import * as actions from './backend/actions.js';
 import { tourState, markTourSeen } from './backend/tour.js';
+import { licensed } from './engine/licence.js';
+import { refusal } from './backend/permissions.js';
 
 // The admin page is one page in two places: Get started / Configure, and Jira settings > Apps.
 const ADMIN_MODULES = new Set(['cra-desk-admin', 'cra-desk-settings']);
@@ -34,35 +36,41 @@ function onIssue(fn) {
   };
 }
 
+/** Run fn only when the person asking may do this in Jira (see src/engine/access.js). */
+const allowed = (need, fn) => async (req) => (await refusal(need, req.context.accountId)) || fn(req);
+
+/** A change made in the case panel: an active licence (paid copy only) and edit access to the case project. */
+const change = (fn, need = 'screen-write') => licensed(allowed(need, onIssue(fn)));
+
 const resolver = new Resolver();
 // admin page
 resolver.define('adminStatus', adminOnly(() => adminStatus()));
-resolver.define('saveOrganisation', adminOnly((p, accountId) => saveOrganisation(p, accountId)));
-resolver.define('startJob', adminOnly((p, accountId) => startAdminJob(p, accountId)));
+resolver.define('saveOrganisation', licensed(adminOnly((p, accountId) => saveOrganisation(p, accountId))));
+resolver.define('startJob', licensed(adminOnly((p, accountId) => startAdminJob(p, accountId))));
 resolver.define('jobStatus', adminOnly((p) => jobStatus(p)));
 resolver.define('previewGate', adminOnly((p) => previewGate(p)));
 // issue panel
 resolver.define('getCase', onIssue(panel.getCase));
 resolver.define('getDraft', onIssue(panel.getDraft));
-resolver.define('decide', onIssue(panel.decide));
-resolver.define('undoDecision', onIssue(panel.undoDecision));
-resolver.define('planFix', onIssue(panel.planFix));
-resolver.define('recordAwareness', onIssue(panel.recordAwareness));
-resolver.define('withdrawNotification', onIssue(panel.withdrawNotification));
-resolver.define('recordSubmission', onIssue(panel.recordSubmission));
-resolver.define('undoSubmission', onIssue(panel.undoSubmission));
-resolver.define('saveField', onIssue(panel.saveField));
-resolver.define('revertField', onIssue(panel.revertField));
-resolver.define('recordFixAvailable', onIssue(panel.recordFixAvailable));
-resolver.define('undoFix', onIssue(panel.undoFix));
-resolver.define('linkEvidence', onIssue(panel.linkEvidence));
-resolver.define('dismissSuggestion', onIssue(panel.dismissSuggestion));
-resolver.define('closeCase', onIssue(panel.closeCase));
-resolver.define('reopenCase', onIssue(panel.reopenCase));
+resolver.define('decide', change(panel.decide));
+resolver.define('undoDecision', change(panel.undoDecision));
+resolver.define('planFix', change(panel.planFix, 'screen-plan'));
+resolver.define('recordAwareness', change(panel.recordAwareness));
+resolver.define('withdrawNotification', change(panel.withdrawNotification));
+resolver.define('recordSubmission', change(panel.recordSubmission));
+resolver.define('undoSubmission', change(panel.undoSubmission));
+resolver.define('saveField', change(panel.saveField));
+resolver.define('revertField', change(panel.revertField));
+resolver.define('recordFixAvailable', change(panel.recordFixAvailable));
+resolver.define('undoFix', change(panel.undoFix));
+resolver.define('linkEvidence', change(panel.linkEvidence));
+resolver.define('dismissSuggestion', change(panel.dismissSuggestion));
+resolver.define('closeCase', change(panel.closeCase));
+resolver.define('reopenCase', change(panel.reopenCase));
 // queue page
-resolver.define('overview', async (req) => overview.getOverview({ accountId: req.context.accountId }));
-resolver.define('overviewCheckNow', async (req) => overview.checkNow({ accountId: req.context.accountId }));
-resolver.define('overviewJob', async (req) => overview.jobState(req.payload || {}));
+resolver.define('overview', allowed('screen-read', async () => overview.getOverview()));
+resolver.define('overviewCheckNow', licensed(allowed('screen-write', async (req) => overview.checkNow({ accountId: req.context.accountId }))));
+resolver.define('overviewJob', allowed('screen-read', async (req) => overview.jobState(req.payload || {})));
 
 // first-run tour, per person and screen
 resolver.define('tour', async (req) => tourState({ accountId: req.context.accountId }));

@@ -3,7 +3,7 @@ import { router } from '@forge/bridge';
 import ForgeReconcilerModule, {
   Box, Button, ButtonGroup, DynamicTable, EmptyState, Inline, Link, LoadingButton, SectionMessage, Stack, Strong, Text, Tooltip, useProductContext, xcss,
 } from '@forge/react';
-import { call, Section, Muted, Lines, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, Stats, Timeline, useTour, waitForJob, fmtDay, ago, plural } from './common.jsx';
+import { call, LicenceNotice, Section, Muted, Lines, Loading, ErrorBox, StateLozenge, FirmwareLozenge, JobProgress, Stats, Timeline, useTour, waitForJob, fmtDay, ago, plural } from './common.jsx';
 
 const ForgeReconciler = ForgeReconcilerModule.default ?? ForgeReconcilerModule;
 
@@ -154,6 +154,7 @@ const App = () => {
 
 ForgeReconciler.render(
   <React.StrictMode>
+    <LicenceNotice />
     <App />
   </React.StrictMode>,
 );

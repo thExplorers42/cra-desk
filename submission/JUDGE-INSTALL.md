@@ -55,6 +55,7 @@ Every consequential step asks for confirmation and can be undone: **Undo** a dec
 
 ## 5. The Rovo agent: "Early Warning analyst"
 Open Rovo chat, choose **Early Warning analyst** (or open it from the case), and try:
+- `Work this case with me, step by step.` from the CVE-2026-52910 case, after you create the report in step 4 and instead of clicking through steps 5 and 6. The agent shows a plan, links the customer report, records the suggested decisions and plans the fixes. Rovo asks you to confirm each change.
 - `Explain the case for CVE-2026-52910.` The agent uses get-case and gives the verdict per version, with sources.
 - `Is Edge Gateway 4.1 affected by CVE-2026-52910?` This uses check-exposure, which reads the live CVE record.
 - After step 7: `Draft the general information, severity and impact fields for the Branch Router vulnerability notification on the CVE-2026-52910 case.` The agent uses draft-srp-fields and shows the drafts. Answer `Save them.` and it calls save-field-draft. In the panel, those fields now carry the **Agent draft** label, which you can edit or revert.

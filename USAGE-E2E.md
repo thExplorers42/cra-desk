@@ -143,8 +143,8 @@ Open Rovo chat (**Ask Rovo** at the top of Jira), choose **Early Warning analyst
 
 ![Rovo asks before the agent saves anything](submission/gallery/04-rovo-confirm.png)
 
-- **It can:** explain a case, check exposure, list deadlines, find cases, run the release gate, draft SRP fields, save a confirmed draft, and record a decision when you ask it to (with a VEX justification for "not affected").
-- **A person confirms:** every write. Saving a draft and recording a decision are update actions, so Rovo asks before running them. Saved drafts carry the **Agent draft** label in the panel's Prepare dialog, where you can **Edit** or **Revert** them; a decision made through the agent is labelled so and has **Undo**.
+- **It can:** work a case step by step (link the report, record the decisions, plan the fix), explain a case, check exposure, list deadlines, find cases, run the release gate, draft SRP fields, save a confirmed draft, and record a decision when you ask it to (with a VEX justification for "not affected").
+- **A person confirms:** every write. Linking a report, recording a decision, planning a fix and saving a draft change data, so Rovo asks before running them. Saved drafts carry the **Agent draft** label in the panel's Prepare dialog, where you can **Edit** or **Revert** them; a decision made through the agent is labelled so and has **Undo**.
 - **It never:** records awareness, decides on its own, or claims anything was submitted to ENISA. Case answers follow your own Jira access.
 
 ## 5. MCP: for a build engineer's agent and other AI clients
