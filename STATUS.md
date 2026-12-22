@@ -1,6 +1,8 @@
 # STATUS: cra-desk
 
-**IN PROGRESS** (21 Dec): UI upgrade and rename from CRA Desk to **Early Warning**. Live on production 2.12.0; 97 tests pass, lint clean. The new screens were checked on production in light mode (admin, overview, case panel, timeline, tours). Left: final gallery images, final reset, and removing the test-harness key. Older entries below keep the old name.
+**DONE** (22 Dec 2026, 00:55 UTC, production 2.21.0): Early Warning. 107 tests pass. UI polish passed on production in light mode; dark mode was not checked. Demo site reset to its starting state; the test-harness key is removed (harness answers 404). Rovo and MCP were re-run on production (`submission/proof/`).
+
+**Still open, owner only:** the Marketplace listing is not submitted; the two screens are in BLOCKERS.md. The film is the owner's to record from `submission/SHOOT-SCRIPT.md`. Older entries below keep the old name.
 
 **Phase:** done (DONE.md). The final judge review (REVIEW-FINAL.md) was worked through on 21 Dec, 06:40–09:00 UTC: DONE.md, "Final review pass". The human steps are listed there and in BLOCKERS.md. Phases 5 to 8 are done and verified on the demo site. Since then: a UI pass with a local Atlaskit preview, a real-browser pass in the shared signed-in Safari window (fixes listed in DECISIONS.md and DONE.md), Mermaid diagrams in the README and the Devpost text, and a faster demo reset that keeps the MCP setting. On 21 Dec, 13:32–14:05 UTC, the **production** installation was walked by hand for the `ignoreSelf` check (DONE.md, "Production walk").
 

@@ -2,9 +2,11 @@
 
 Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of **22 Dec 2026, 20:00 UTC**. Nothing has been published yet: there is no public repo, no video and no Devpost entry. Steps marked **HUMAN** need the user.
 
+**The form is filled from `apps/tools/devpost-fill/cra-desk/`** (story, images, tags, links, answers), written on 22 Dec. Where this file differs, that folder wins.
+
 | | |
 |---|---|
-| Elevator pitch | **Hacked routers. 24 hours to warn the EU.** |
+| Elevator pitch | **Hackers find your router before you do.** |
 | Category | Apps for Specialized Industries |
 | Bonus prizes | Best Marketplace published app (the form takes one) |
 | Video | **VIDEO: none yet** (the film is being made separately) |
@@ -30,7 +32,7 @@ Every field below is ready to paste. Prepared on 21 Dec 2026 for the deadline of
 | 6 | The list starts the investigation. You start the clock. | 9 | The app's own tagline. It is precise, but it explains the twist instead of teasing it, so it works better as the film's last line. |
 | 7 | Rooted at 17:50. Early warning due in 24 hours. | 9 | From the first script ("ten to six"). The film no longer names a time, so it would not match the video. |
 
-**Pick: 1, "Hacked routers. 24 hours to warn the EU."**
+**Final pick:** "Hackers find your router before you do." It keeps the clock for the story.
 
 ---
 
@@ -217,7 +219,7 @@ Don't use "Friday, ten to six": the film no longer names a day or a time. Keep t
 - Visibility: **Public**. The rules say "public on YouTube", while the hackathon-submit skill's default is Unlisted.
 - "No, it's not made for kids".
 - Altered or synthetic content: the footage is real screen recording, and the narrator is a fictional person with an AI voice (no real person's voice is cloned). The user decides how to answer.
-- Thumbnail: [`devpost/youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) (0.25 MB), unless the film comes with its own `submission/film/thumbnail.png`.
+- Thumbnail: [`devpost/thumbnail-youtube.png`](devpost/thumbnail-youtube.png)
 - After the upload, add the link to Devpost's video field and to the README under "Built for Atlassian Codegeist 2026 on Forge." (`Demo video: https://youtu.be/<id>`).
 
 ---
@@ -261,12 +263,12 @@ gh repo view thexplorers42/cra-desk --json owner -q .owner.login   # must print 
 
 ## 8. Images (`submission/devpost/`)
 
-All are real screens of Early Warning on the demo site, or real transcripts and diagrams. There is no fake UI. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
+All are real screens of Early Warning on the demo site, or real transcripts and diagrams. There is no fake UI; the two thumbnails are drawn. Each was checked at 320 px wide, and OCR found no account name, email or site host. The only names visible are fictional: the demo customer and the demo maker's products.
 
 | File | Size | Use | What it is |
 |---|---|---|---|
-| [`devpost-thumbnail-1500x1000.png`](devpost/devpost-thumbnail-1500x1000.png) | 1500×1000, 0.57 MB | Devpost thumbnail | "Early Warning" with the hook "Hacked routers. 24 hours to warn the EU." next to two real screens (exposure map and deadline clock) |
-| [`youtube-thumbnail-1280x720.png`](devpost/youtube-thumbnail-1280x720.png) | 1280×720, 0.25 MB | YouTube thumbnail | The real customer report from the film's recording ("Two Branch Router units on firmware 3.0 were rooted"), with "24 hours to warn the EU. Is it our firmware?" It does not give the twist away |
+| [`thumbnail.png`](devpost/thumbnail.png) | 1500×1000 | Devpost thumbnail | "Early Warning" in a comic style: a router shouting "24h!" and a warning sent in time |
+| [`thumbnail-youtube.png`](devpost/thumbnail-youtube.png) | 1280×720 | YouTube thumbnail | The same art, 16:9 |
 | [`gallery-1-answer-first.png`](devpost/gallery-1-answer-first.png) | 1400×1515, 0.36 MB | Gallery and story | "The case opens with the answer": the Exposure tab for CVE-2026-52910 |
 | [`gallery-2-noise-removed.png`](devpost/gallery-2-noise-removed.png) | 1400×1525, 0.41 MB | Gallery and story | "The noise, removed": CVE-2026-53266, ebtables not shipped |
 | [`gallery-3-clocks.png`](devpost/gallery-3-clocks.png) | 1400×1132, 0.20 MB | Gallery and story | "The clocks start when a person says so": the countdown and the deadline timeline |

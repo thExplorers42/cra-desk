@@ -53,6 +53,8 @@ Each entry: what is blocked, why only a human can do it, exact steps. Status as 
 - **Still human:** the production distribution link for the Devpost "Install link", the film upload, and the Devpost form.
 
 ## Marketplace listing (account owner)
-- **Status:** the paid copy, texts and answers are ready (`submission/marketplace/`). Not submitted.
-- **Needs a person:** a Marketplace partner profile with a company email address, accepting the partner agreement, and bank details. Atlassian's identity check follows the submission.
-- **Then:** submit at marketplace.atlassian.com/manage/apps/create with LISTING.md, and put the ticket link in README, DEVPOST, DEVPOST-SHORT, SUBMIT-PACK and LISTING.md.
+- **Status (22 Dec, 00:50 UTC):** not submitted. The paid copy, texts, images and answers are ready (`submission/marketplace/`), and sharing is on for the listed copy.
+- **Owner, screen 1:** developer console, space "thexplorers42" (`a46cc4a7-f595-4dad-ace4-fa2c30022504`), "Complete your Developer Space setup": add the admin and billing admin. The Marketplace vendor belongs to this space; our app is in "codegeist" and can only be transferred by an admin of both.
+- **Owner, screen 2:** marketplace.atlassian.com/manage/vendors/350686116/addons, "Verify your identity": the 8-digit code Atlassian emails.
+- **Owner, later:** any agreement, bank or tax details, and Atlassian's identity check.
+- **Then:** transfer the listed copy, submit at marketplace.atlassian.com/manage/apps/create with LISTING.md, and put the ticket link in README, DEVPOST, DEVPOST-SHORT, SUBMIT-PACK and LISTING.md.

@@ -11,10 +11,14 @@ cleanup() {
   "$F" variables unset -e production --non-interactive CRA_HARNESS_KEY > /dev/null 2>&1 || true
   deploy
   if "$F" variables list -e production 2>/dev/null | grep -q CRA_HARNESS_KEY; then echo "WARNING: CRA_HARNESS_KEY is still set in production"; exit 1; fi
-  sleep 10
-  code="$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "x-cra-harness: $(tr -d '\n' < .secrets/harness.key)" -H 'Content-Type: application/json' --data '{"op":"status"}' "$(cat .secrets/url-test-harness)")"
+  # The old version can keep answering for a short while after the deploy.
+  for _ in $(seq 1 18); do
+    code="$(curl -s -o /dev/null -w '%{http_code}' -X POST -H "x-cra-harness: $(tr -d '\n' < .secrets/harness.key)" -H 'Content-Type: application/json' --data '{"op":"status"}' "$(cat .secrets/url-test-harness)")"
+    [[ "$code" == 404 ]] && break
+    sleep 5
+  done
   echo "harness answers $code (404 is right)"
-  [[ "$code" == 404 ]]
+  [[ "$code" == 404 ]] || exit 1
 }
 trap cleanup EXIT
 echo "== Setting the harness key"

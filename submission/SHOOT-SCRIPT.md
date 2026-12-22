@@ -15,9 +15,9 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | 2 | 0:09–0:22 | "any update??" | Prop B: the group chat, on a phone | Is it our code? |
 | 3 | 0:22–0:38 | The tracker | Prop C: the spreadsheet, then a quote | 24 hours, a web form |
 | 4 | 0:38–0:50 | The twist | The same report, in Jira | The answer was already there |
-| 5 | 0:50–1:07 | How it knew | CRA-5, Exposure map | Four of six versions |
-| 6 | 1:07–1:17 | The noise | CRA overview, firmware grid | The other four cases |
-| 7 | 1:17–1:32 | Decide and plan | CRA-5, two dialogs | The list starts no clock |
+| 5 | 0:50–1:12 | The product, and how it knew | Marketplace banner, then CRA-5, Exposure map | Any maker can add it to Jira |
+| 6 | 1:12–1:18 | The noise | CRA overview, firmware grid | The other four cases |
+| 7 | 1:18–1:32 | Decide and plan | CRA-5, two dialogs | The list starts no clock |
 | 8 | 1:32–1:47 | Start the clock | Record awareness, then the timeline | I start the clock |
 | 9 | 1:47–2:07 | Rovo drafts | Rovo chat and its review card | It asks before it saves |
 | 10 | 2:07–2:18 | File it | Early warning: Prepare, Record | I file it myself |
@@ -25,7 +25,7 @@ Record it top to bottom. **Say** is the voice-over, word for word. **Do** is exa
 | 12 | 2:32–2:41 | The fix ships | Jira release, final-report date | The last clock starts |
 | 13 | 2:41–2:55 | Close | Overview, architecture, end card | The line to remember |
 
-Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 8, 9 or 11: they carry the story, the agent and MCP.
+Running long? Cut shot 6 first, then the end of shot 12. Never cut 4, 5, 8, 9 or 11: they carry the story, the product, the agent and MCP.
 
 ---
 
@@ -78,17 +78,22 @@ Cut to black for one second of silence.
 **Do:** start with the request's title on screen, then scroll to the **CRA case** panel. Hold 3 s on "May be evidence for CRA-5". Click **Link as evidence**.
 **Say:** "Same email. But this time it lands in Jira, in Early Warning." *(beat)* "And the answer was already there."
 
-### Shot 5 · How it knew (0:50–1:07)
+### Shot 5 · The product, and how it knew (0:50–1:12) · Marketplace
+**First, 5 s:** the listing banner full screen, [banner-1120x548.png](marketplace/banner-1120x548.png).
+**Say:** "Early Warning is an app for Jira, for every maker with this duty."
+**Caption, only once Atlassian has given a review ticket:** Submitted to the Atlassian Marketplace
+
+**Then:**
 **Page:** `/browse/CRA-5`, **CRA case** panel, **Exposure** tab.
 **Do:** hold on "4 in range · 2 have the fix · 1 not shipped yet" and the red and green map (6 s). Scroll slowly to the table and rest on Branch Router 3.0.
 **Say:** "Every night it checks newly exploited vulnerabilities against the parts list of every firmware we ship. This one hits four of our six shipped versions. Two already have the fix. And it shows why."
 
-### Shot 6 · The noise, removed (1:07–1:17)
+### Shot 6 · The noise, removed (1:12–1:18)
 **Page:** CRA vulnerability desk › Queues › Apps › **CRA overview**.
 **Do:** start on the four tiles, then scroll to **Exposure by firmware**. Hold on the grid: CRA-5 in red, the others grey, "Likely not affected".
-**Say:** "It clears the noise too. In the other four cases, the vulnerable code most likely isn't in our builds, or can't be reached."
+**Say:** "It clears the noise too. In the other four cases, we're most likely not affected."
 
-### Shot 7 · Decide, and plan the fix (1:17–1:32)
+### Shot 7 · Decide, and plan the fix (1:18–1:32)
 **Page:** CRA-5.
 **Do:**
 1. On the card "4 versions to decide", click **Review and confirm**, then **Record these decisions**.
@@ -214,5 +219,7 @@ About this film
 
 Data: CISA Known Exploited Vulnerabilities catalog (CC0 1.0). ENISA EUVD (no endorsement implied). This product uses the NVD API but is not endorsed or certified by the NVD. CVE records © The MITRE Corporation. OpenWrt release SBOMs from downloads.openwrt.org.
 ```
+
+**Thumbnail:** [thumbnail-youtube.png](devpost/thumbnail-youtube.png) (1280×720).
 
 **Settings:** Public, under 5 minutes, "not made for kids". Add the music credit if the track needs one. Then put the video link in Devpost and the README.

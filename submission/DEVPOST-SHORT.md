@@ -1,6 +1,6 @@
 # Early Warning
 
-Is the hacked router yours? Know by morning.
+Hackers find your router before you do.
 
 ## The problem
 
