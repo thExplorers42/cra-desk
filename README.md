@@ -75,6 +75,8 @@ Makers of connected products must now warn the EU within 24 hours, by law, and t
 
 Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
 
+Price: free for up to 3 Jira Service Management agents, then from $3 per agent a month, falling with size.
+
 ## Extra: a Rovo agent that works the case
 
 The **Early Warning analyst** (`rovo:agent`) works a case with you in Rovo chat. It reads the case, shows a plan, links the customer report, records the decisions and creates the fix task. Rovo asks you to confirm every write.

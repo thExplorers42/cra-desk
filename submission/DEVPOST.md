@@ -187,6 +187,7 @@ Since 11 September 2026, every maker of connected products sold in the EU has 24
 - **Listed as a paid app.** Atlassian does not let a licensed app be shared by install link, so the listing is a separate copy with its own app id, built by one script from the same code. Judges keep the free install link.
 - **A licence that fails safely.** When a subscription ends the app becomes read-only. Cases, deadlines and drafts stay readable, and reminders for clocks that already run keep coming: we never switch off a legal deadline.
 - **Built for a buyer's security review.** No server of ours, no customer data leaving Atlassian, four named hosts for public data, and a permission check before every change.
+- **Priced to start small.** Free for up to 3 Jira Service Management agents, then from $3 per agent a month, falling with size.
 - **Listing kit:** texts, images, pricing and the security answers are in [submission/marketplace/](https://github.com/thexplorers42/cra-desk/blob/main/submission/marketplace/LISTING.md).
 
 Submitted to the Atlassian Marketplace on 22 December 2026, pending approval. Review ticket: [ECOHELP-201245](https://ecosystem.atlassian.net/browse/ECOHELP-201245)
